@@ -1,0 +1,547 @@
+<?php
+/**
+ * WooCommerce integration: product cards, add to bag, shop layout, gift option at
+ * checkout, Buy now, bag count, thank-you page.
+ *
+ * @package goldenmonths
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/* -------------------------------------------------------------------------
+ * Layout wrappers
+ * ---------------------------------------------------------------------- */
+
+remove_action( 'woocommerce_before_main_content', 'woocommerce_output_content_wrapper', 10 );
+remove_action( 'woocommerce_after_main_content', 'woocommerce_output_content_wrapper_end', 10 );
+remove_action( 'woocommerce_before_main_content', 'woocommerce_breadcrumb', 20 );
+remove_action( 'woocommerce_sidebar', 'woocommerce_get_sidebar', 10 );
+remove_action( 'woocommerce_cart_collaterals', 'woocommerce_cross_sell_display' );
+add_action( 'woocommerce_after_cart', 'woocommerce_cross_sell_display' );
+
+add_filter( 'woocommerce_cross_sells_columns', fn() => 4 );
+add_filter( 'woocommerce_cross_sells_total', fn() => 4 );
+
+// Product summary: our template prints these itself; the hook stays for plugins and structured data.
+foreach ( array(
+	array( 'woocommerce_template_single_title', 5 ),
+	array( 'woocommerce_template_single_rating', 10 ),
+	array( 'woocommerce_template_single_price', 10 ),
+	array( 'woocommerce_template_single_excerpt', 20 ),
+	array( 'woocommerce_template_single_add_to_cart', 30 ),
+	array( 'woocommerce_template_single_meta', 40 ),
+	array( 'woocommerce_template_single_sharing', 50 ),
+) as $gm_hook ) {
+	remove_action( 'woocommerce_single_product_summary', $gm_hook[0], $gm_hook[1] );
+}
+remove_action( 'woocommerce_after_single_product_summary', 'woocommerce_output_product_data_tabs', 10 );
+remove_action( 'woocommerce_after_single_product_summary', 'woocommerce_upsell_display', 15 );
+remove_action( 'woocommerce_after_single_product_summary', 'woocommerce_output_related_products', 20 );
+remove_action( 'woocommerce_before_single_product_summary', 'woocommerce_show_product_sale_flash', 10 );
+remove_action( 'woocommerce_before_single_product_summary', 'woocommerce_show_product_images', 20 );
+
+/* -------------------------------------------------------------------------
+ * Product helpers
+ * ---------------------------------------------------------------------- */
+
+/**
+ * Price markup in the design style (₹2,999 ₹3,499 struck).
+ *
+ * @param WC_Product $product Product.
+ * @return string
+ */
+function gm_product_price_html( $product ) {
+	if ( $product->is_type( 'variable' ) ) {
+		$min = $product->get_variation_price( 'min', true );
+		$max = $product->get_variation_price( 'max', true );
+		$out = '<b class="price-now">' . esc_html( gm_money( $min ) ) . '</b>';
+		if ( $min !== $max ) {
+			$out = '<span class="small">' . esc_html__( 'From', 'goldenmonths' ) . '</span> ' . $out;
+		}
+		return $out;
+	}
+	$price   = wc_get_price_to_display( $product );
+	$regular = wc_get_price_to_display( $product, array( 'price' => $product->get_regular_price() ) );
+	if ( '' === $product->get_price() ) {
+		return '';
+	}
+	return gm_price_pair( gm_money( $price ), ( $product->is_on_sale() && $regular > $price ) ? gm_money( $regular ) : '' );
+}
+
+/**
+ * Analytics item data for a product (GA4 format), used by assets/js/site.js.
+ *
+ * @param WC_Product $product Product.
+ * @return string JSON.
+ */
+function gm_item_json( $product ) {
+	$cats = wc_get_product_category_list( $product->get_id(), '|' );
+	return wp_json_encode(
+		array(
+			'item_id'       => $product->get_sku() ? $product->get_sku() : (string) $product->get_id(),
+			'item_name'     => $product->get_name(),
+			'item_category' => $cats ? wp_strip_all_tags( explode( '|', $cats )[0] ) : '',
+			'price'         => (float) wc_get_price_to_display( $product ),
+		)
+	);
+}
+
+/**
+ * Add to bag button that works with WooCommerce's AJAX add to cart.
+ *
+ * @param WC_Product $product Product.
+ * @param string     $class   Button class.
+ * @param string     $label   Button text.
+ * @return string
+ */
+function gm_add_to_cart_button( $product, $class = 'btn2', $label = '' ) {
+	$label = $label ? $label : __( 'Add to bag', 'goldenmonths' );
+	if ( ! $product->is_in_stock() ) {
+		return '<span class="' . esc_attr( $class ) . ' is-disabled" aria-disabled="true">' . esc_html__( 'Sold out', 'goldenmonths' ) . '</span>';
+	}
+	if ( ! $product->is_type( 'simple' ) || ! $product->is_purchasable() ) {
+		return '<a class="' . esc_attr( $class ) . '" href="' . esc_url( $product->get_permalink() ) . '">' . esc_html__( 'Choose options', 'goldenmonths' ) . '</a>';
+	}
+	return sprintf(
+		'<a href="%1$s" data-quantity="1" data-product_id="%2$d" data-product_sku="%3$s" data-gm-item="%4$s" class="%5$s add_to_cart_button ajax_add_to_cart" aria-label="%6$s" rel="nofollow">%7$s</a>',
+		esc_url( $product->add_to_cart_url() ),
+		$product->get_id(),
+		esc_attr( $product->get_sku() ),
+		esc_attr( gm_item_json( $product ) ),
+		esc_attr( $class ),
+		esc_attr( sprintf( /* translators: %s: product name */ __( 'Add %s to your bag', 'goldenmonths' ), $product->get_name() ) ),
+		esc_html( $label )
+	);
+}
+
+/**
+ * Wishlist heart button.
+ *
+ * @param int    $product_id Product id.
+ * @param string $class      Extra class.
+ * @return string
+ */
+function gm_wishlist_button( $product_id, $class = 'wish-btn' ) {
+	$on = in_array( (int) $product_id, gm_wishlist_ids(), true );
+	return '<button type="button" class="' . esc_attr( $class ) . ( $on ? ' on' : '' ) . '" data-wish="' . (int) $product_id . '" aria-pressed="' . ( $on ? 'true' : 'false' ) . '" aria-label="' . esc_attr( $on ? __( 'Remove from wishlist', 'goldenmonths' ) : __( 'Add to wishlist', 'goldenmonths' ) ) . '">' . gm_icon( 'heart', 18 ) . '</button>';
+}
+
+/**
+ * The first category name that is not "Recovery kits" (used as the need label on cards).
+ *
+ * @param WC_Product $product Product.
+ * @return string
+ */
+function gm_product_need_label( $product ) {
+	$terms = get_the_terms( $product->get_id(), 'product_cat' );
+	if ( ! $terms || is_wp_error( $terms ) ) {
+		return '';
+	}
+	foreach ( $terms as $t ) {
+		if ( 'uncategorized' !== $t->slug ) {
+			return $t->name;
+		}
+	}
+	return '';
+}
+
+/**
+ * Product card used in every grid.
+ *
+ * @param WC_Product $product Product.
+ * @param array      $args    category (label), link_title.
+ * @return string
+ */
+function gm_product_card( $product, $args = array() ) {
+	$label = $args['category'] ?? gm_product_need_label( $product );
+	$url   = $product->get_permalink();
+	$img   = $product->get_image_id()
+		? wp_get_attachment_image( $product->get_image_id(), 'gm-card', false, array( 'class' => 'card-img', 'alt' => $product->get_name() ) )
+		: '<span class="card-img ph">' . esc_html__( 'Photo coming soon', 'goldenmonths' ) . '</span>';
+	$badge = get_post_meta( $product->get_id(), '_gm_badge', true );
+	$count = $product->get_review_count();
+
+	$out  = '<article class="product-card">';
+	$out .= '<div class="card-media"><a href="' . esc_url( $url ) . '" tabindex="-1" aria-hidden="true">' . $img . '</a>';
+	if ( $badge ) {
+		$out .= '<span class="tag card-badge">' . esc_html( $badge ) . '</span>';
+	}
+	$out .= gm_wishlist_button( $product->get_id() ) . '</div>';
+	if ( $label ) {
+		$out .= '<span class="small card-cat">' . esc_html( $label ) . '</span>';
+	}
+	$out .= '<h3 class="card-title"><a href="' . esc_url( $url ) . '">' . esc_html( $product->get_name() ) . '</a></h3>';
+	if ( $count ) {
+		$out .= '<span class="small card-rating">' . gm_stars( $product->get_average_rating() ) . ' ' . esc_html( sprintf( /* translators: %d: count */ _n( '%d review', '%d reviews', $count, 'goldenmonths' ), $count ) ) . '</span>';
+	}
+	$out .= '<span class="price">' . gm_product_price_html( $product ) . '</span>';
+	$out .= gm_add_to_cart_button( $product, 'btn2 btn-sm card-btn' );
+	return $out . '</article>';
+}
+
+/**
+ * Sort products by total sales, highest first.
+ *
+ * @param WC_Product[] $products Products.
+ * @return WC_Product[]
+ */
+function gm_sort_by_sales( $products ) {
+	usort( $products, fn( $a, $b ) => (int) $b->get_total_sales() <=> (int) $a->get_total_sales() );
+	return $products;
+}
+
+/**
+ * Products for the Product grid section.
+ *
+ * @param array $a Block attributes.
+ * @return WC_Product[]
+ */
+function gm_query_products( $a ) {
+	$limit = max( 1, min( 24, (int) $a['count'] ) );
+	$args  = array( 'status' => 'publish', 'limit' => $limit, 'visibility' => 'catalog' );
+	$kits  = get_term_by( 'slug', 'recovery-kits', 'product_cat' );
+	switch ( $a['source'] ) {
+		case 'manual':
+			$ids = array_map( 'intval', (array) $a['ids'] );
+			if ( ! $ids ) {
+				return array();
+			}
+			$args['include'] = $ids;
+			$args['orderby'] = 'include';
+			$args['limit']   = count( $ids );
+			return wc_get_products( $args );
+		case 'featured':
+			$args['featured'] = true;
+			break;
+		case 'on_sale':
+			$args['include'] = wc_get_product_ids_on_sale() ? wc_get_product_ids_on_sale() : array( 0 );
+			break;
+		case 'latest':
+			$args['orderby'] = 'date';
+			$args['order']   = 'DESC';
+			break;
+		case 'category':
+			$term = get_term( (int) $a['category'], 'product_cat' );
+			if ( ! $term || is_wp_error( $term ) ) {
+				return array();
+			}
+			$args['category'] = array( $term->slug );
+			break;
+		default:
+			$args['orderby'] = 'popularity';
+	}
+	if ( ! empty( $a['exclude_kits'] ) && $kits && 'category' !== $a['source'] ) {
+		$args['limit'] = 50;
+		$products      = wc_get_products( $args );
+		$products      = array_filter( $products, fn( $p ) => ! has_term( $kits->term_id, 'product_cat', $p->get_id() ) );
+		$products      = 'popularity' === ( $args['orderby'] ?? '' ) || 'best_selling' === $a['source'] ? gm_sort_by_sales( $products ) : array_values( $products );
+		return array_slice( $products, 0, $limit );
+	}
+	$products = wc_get_products( $args );
+	return 'best_selling' === $a['source'] ? gm_sort_by_sales( $products ) : $products;
+}
+
+// WooCommerce's "popularity" orderby for wc_get_products.
+add_filter(
+	'woocommerce_product_data_store_cpt_get_products_query',
+	function ( $query, $query_vars ) {
+		if ( isset( $query_vars['orderby'] ) && 'popularity' === $query_vars['orderby'] ) {
+			$query['orderby']  = 'meta_value_num';
+			$query['meta_key'] = 'total_sales'; // phpcs:ignore WordPress.DB.SlowDBQuery
+			$query['order']    = 'DESC';
+		}
+		return $query;
+	},
+	10,
+	2
+);
+
+/* -------------------------------------------------------------------------
+ * Header bag count (updates after AJAX add to bag)
+ * ---------------------------------------------------------------------- */
+
+/**
+ * Bag link with count.
+ *
+ * @return string
+ */
+function gm_bag_link() {
+	$count = WC()->cart ? WC()->cart->get_cart_contents_count() : 0;
+	return '<a class="icon-btn bag-link" href="' . esc_url( wc_get_cart_url() ) . '" aria-label="' . esc_attr( sprintf( /* translators: %d: count */ _n( 'Bag, %d item', 'Bag, %d items', $count, 'goldenmonths' ), $count ) ) . '">' . gm_icon( 'bag' ) . ( $count ? '<span class="bag-count">' . (int) $count . '</span>' : '' ) . '</a>';
+}
+
+add_filter(
+	'woocommerce_add_to_cart_fragments',
+	function ( $fragments ) {
+		$fragments['a.bag-link'] = gm_bag_link();
+		return $fragments;
+	}
+);
+
+/* -------------------------------------------------------------------------
+ * Buy now (add to bag and go straight to checkout)
+ * ---------------------------------------------------------------------- */
+
+add_filter(
+	'woocommerce_add_to_cart_redirect',
+	function ( $url ) {
+		if ( ! empty( $_REQUEST['gm_buy_now'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+			wc_clear_notices();
+			return wc_get_checkout_url();
+		}
+		return $url;
+	}
+);
+
+/* -------------------------------------------------------------------------
+ * Gift option at checkout
+ * ---------------------------------------------------------------------- */
+
+add_action(
+	'woocommerce_after_order_notes',
+	function ( $checkout ) {
+		if ( ! gm_opt( 'gift_enable' ) ) {
+			return;
+		}
+		echo '<div class="gift-fields card">';
+		woocommerce_form_field(
+			'gm_is_gift',
+			array(
+				'type'        => 'checkbox',
+				'class'       => array( 'form-row-wide', 'gm-gift-toggle' ),
+				'label'       => esc_html( gm_opt( 'gift_label' ) ),
+				'description' => esc_html( gm_opt( 'gift_help' ) ),
+			),
+			$checkout->get_value( 'gm_is_gift' )
+		);
+		woocommerce_form_field(
+			'gm_gift_note',
+			array(
+				'type'              => 'textarea',
+				'class'             => array( 'form-row-wide', 'gm-gift-note' ),
+				'label'             => esc_html( gm_opt( 'gift_note_label' ) ),
+				'custom_attributes' => array( 'maxlength' => 300 ),
+			),
+			$checkout->get_value( 'gm_gift_note' )
+		);
+		echo '</div>';
+	}
+);
+
+add_action(
+	'woocommerce_checkout_create_order',
+	function ( $order, $data ) {
+		// phpcs:disable WordPress.Security.NonceVerification -- WooCommerce verifies the checkout nonce.
+		if ( ! empty( $_POST['gm_is_gift'] ) ) {
+			$order->update_meta_data( '_gm_is_gift', 'yes' );
+			$order->update_meta_data( '_gm_gift_note', sanitize_textarea_field( wp_unslash( $_POST['gm_gift_note'] ?? '' ) ) );
+		}
+		// phpcs:enable
+	},
+	10,
+	2
+);
+
+add_action(
+	'woocommerce_admin_order_data_after_shipping_address',
+	function ( $order ) {
+		if ( 'yes' !== $order->get_meta( '_gm_is_gift' ) ) {
+			return;
+		}
+		echo '<p><strong>' . esc_html__( 'Gift order: leave prices and invoice out of the box.', 'goldenmonths' ) . '</strong></p>';
+		$note = $order->get_meta( '_gm_gift_note' );
+		if ( $note ) {
+			echo '<p><strong>' . esc_html__( 'Gift note:', 'goldenmonths' ) . '</strong><br>' . nl2br( esc_html( $note ) ) . '</p>';
+		}
+	}
+);
+
+add_filter(
+	'woocommerce_email_order_meta_fields',
+	function ( $fields, $sent_to_admin, $order ) {
+		if ( 'yes' === $order->get_meta( '_gm_is_gift' ) ) {
+			$fields['gm_gift'] = array( 'label' => __( 'Gift', 'goldenmonths' ), 'value' => __( 'Yes, no prices in the box', 'goldenmonths' ) );
+			if ( $order->get_meta( '_gm_gift_note' ) ) {
+				$fields['gm_gift_note'] = array( 'label' => __( 'Gift note', 'goldenmonths' ), 'value' => $order->get_meta( '_gm_gift_note' ) );
+			}
+		}
+		return $fields;
+	},
+	10,
+	3
+);
+
+/* -------------------------------------------------------------------------
+ * Thank-you page
+ * ---------------------------------------------------------------------- */
+
+add_filter(
+	'woocommerce_thankyou_order_received_text',
+	function ( $text, $order ) {
+		if ( ! $order ) {
+			return $text;
+		}
+		$name = $order->get_billing_first_name();
+		return $name
+			? sprintf( /* translators: %s: first name */ esc_html__( 'Thank you, %s. Your order is in.', 'goldenmonths' ), esc_html( $name ) )
+			: esc_html__( 'Thank you. Your order is in.', 'goldenmonths' );
+	},
+	10,
+	2
+);
+
+add_action(
+	'woocommerce_thankyou',
+	function () {
+		$steps = gm_lines( gm_opt( 'thanks_next' ) );
+		if ( ! $steps ) {
+			return;
+		}
+		echo '<section class="card next-steps"><h2 class="h3">' . esc_html__( 'What happens next', 'goldenmonths' ) . '</h2><ol class="next-list">';
+		foreach ( $steps as $i => $line ) {
+			list( $title, $text ) = gm_pair( $line );
+			echo '<li><span class="step-num">' . (int) ( $i + 1 ) . '</span><span><b>' . esc_html( $title ) . '</b>' . ( $text ? '<span class="small">' . esc_html( $text ) . '</span>' : '' ) . '</span></li>';
+		}
+		echo '</ol></section>';
+	},
+	5
+);
+
+/* -------------------------------------------------------------------------
+ * My account: add Wishlist and Track order links
+ * ---------------------------------------------------------------------- */
+
+add_filter(
+	'woocommerce_account_menu_items',
+	function ( $items ) {
+		$new = array();
+		foreach ( $items as $key => $label ) {
+			$new[ $key ] = $label;
+			if ( 'orders' === $key ) {
+				if ( gm_page_url( 'wishlist' ) ) {
+					$new['gm-wishlist'] = __( 'Wishlist', 'goldenmonths' );
+				}
+				if ( gm_page_url( 'track-order' ) ) {
+					$new['gm-track'] = __( 'Track an order', 'goldenmonths' );
+				}
+			}
+		}
+		return $new;
+	}
+);
+
+add_filter(
+	'woocommerce_get_endpoint_url',
+	function ( $url, $endpoint ) {
+		if ( 'gm-wishlist' === $endpoint ) {
+			return gm_page_url( 'wishlist' );
+		}
+		if ( 'gm-track' === $endpoint ) {
+			return gm_page_url( 'track-order' );
+		}
+		return $url;
+	},
+	10,
+	2
+);
+
+/**
+ * Permalink of a page by slug, or empty.
+ *
+ * @param string $slug Page slug.
+ * @return string
+ */
+function gm_page_url( $slug ) {
+	$page = get_page_by_path( $slug );
+	return $page ? get_permalink( $page ) : '';
+}
+
+// Fewer, clearer checkout fields for India.
+add_filter(
+	'woocommerce_checkout_fields',
+	function ( $fields ) {
+		unset( $fields['billing']['billing_company'], $fields['shipping']['shipping_company'] );
+		if ( isset( $fields['billing']['billing_phone'] ) ) {
+			$fields['billing']['billing_phone']['label']    = __( 'Mobile number (for delivery updates)', 'goldenmonths' );
+			$fields['billing']['billing_phone']['required'] = true;
+			$fields['billing']['billing_phone']['priority'] = 25;
+		}
+		if ( isset( $fields['billing']['billing_postcode'] ) ) {
+			$fields['billing']['billing_postcode']['label'] = __( 'Pincode', 'goldenmonths' );
+		}
+		if ( isset( $fields['shipping']['shipping_postcode'] ) ) {
+			$fields['shipping']['shipping_postcode']['label'] = __( 'Pincode', 'goldenmonths' );
+		}
+		if ( isset( $fields['order']['order_comments'] ) ) {
+			$fields['order']['order_comments']['label']       = __( 'Delivery instructions (optional)', 'goldenmonths' );
+			$fields['order']['order_comments']['placeholder'] = __( 'E.g. hospital ward and room, or a landmark', 'goldenmonths' );
+		}
+		return $fields;
+	}
+);
+
+add_filter( 'woocommerce_product_description_heading', '__return_empty_string' );
+add_filter( 'woocommerce_show_page_title', '__return_false' );
+
+/* -------------------------------------------------------------------------
+ * Product page buttons: "Add to bag" and "Buy now"
+ * ---------------------------------------------------------------------- */
+
+add_filter( 'woocommerce_product_single_add_to_cart_text', fn() => __( 'Add to bag', 'goldenmonths' ) );
+add_filter(
+	'woocommerce_product_add_to_cart_text',
+	function ( $text, $product ) {
+		return $product->is_type( 'simple' ) && $product->is_purchasable() && $product->is_in_stock() ? __( 'Add to bag', 'goldenmonths' ) : $text;
+	},
+	10,
+	2
+);
+
+add_action(
+	'woocommerce_before_add_to_cart_button',
+	function () {
+		global $product;
+		if ( $product && $product->is_type( 'simple' ) ) {
+			// Lets "Buy now" submit the product id too.
+			echo '<input type="hidden" name="add-to-cart" value="' . (int) $product->get_id() . '">';
+		}
+	}
+);
+
+add_action(
+	'woocommerce_after_add_to_cart_button',
+	function () {
+		echo '<button type="submit" name="gm_buy_now" value="1" class="btn2 buy-now">' . esc_html__( 'Buy now', 'goldenmonths' ) . '</button>';
+	}
+);
+
+add_filter( 'woocommerce_add_to_cart_message_html', function ( $message, $products ) {
+	$names = array();
+	foreach ( (array) $products as $id => $qty ) {
+		$names[] = get_the_title( $id );
+	}
+	return sprintf(
+		'<span>%s</span> <a class="btn btn-sm" href="%s">%s</a>',
+		esc_html( sprintf( /* translators: %s: product names */ __( 'Added to your bag: %s', 'goldenmonths' ), implode( ', ', $names ) ) ),
+		esc_url( wc_get_checkout_url() ),
+		esc_html__( 'Checkout', 'goldenmonths' )
+	);
+}, 10, 2 );
+
+add_filter( 'woocommerce_cart_item_removed_title', fn( $t ) => $t );
+add_filter( 'gettext', function ( $translated, $text, $domain ) {
+	if ( 'woocommerce' !== $domain ) {
+		return $translated;
+	}
+	$map = array(
+		'Cart'                   => __( 'Bag', 'goldenmonths' ),
+		'Cart totals'            => __( 'Order summary', 'goldenmonths' ),
+		'Proceed to checkout'    => __( 'Checkout securely', 'goldenmonths' ),
+		'Update cart'            => __( 'Update bag', 'goldenmonths' ),
+		'Your cart is currently empty.' => __( 'Your bag is empty.', 'goldenmonths' ),
+		'You may be interested in&hellip;' => __( 'Add to your order', 'goldenmonths' ),
+		'View cart'              => __( 'View bag', 'goldenmonths' ),
+		'Postcode / ZIP'         => __( 'Pincode', 'goldenmonths' ),
+	);
+	return $map[ $text ] ?? $translated;
+}, 10, 3 );
