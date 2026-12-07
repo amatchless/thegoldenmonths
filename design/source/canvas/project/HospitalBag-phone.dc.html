@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hospital bag list (phone)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&amp;family=Figtree:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FDF6F3}
+a{color:#7F6020}a:hover{color:#5E4718}
+.wrap{max-width:1280px;margin:0 auto;padding:0 32px;box-sizing:border-box}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;background:#C9A04E;color:#4B3030;font:500 15px Figtree,sans-serif;text-decoration:none;border:0;cursor:pointer;box-sizing:border-box}
+.btn:hover{background:#D4AE5E;color:#4B3030}
+.btn2{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;border:1px solid #4B3030;color:#4B3030;font:500 15px Figtree,sans-serif;text-decoration:none;background:transparent;cursor:pointer;box-sizing:border-box}
+.btn2:hover{background:#F6DFDF;color:#4B3030}
+.btn,.btn2{transition:background-color .15s ease-out,color .15s ease-out}
+.btn:active,.btn2:active{transform:scale(.98)}
+.btn:focus-visible,.btn2:focus-visible,a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #7F6020;outline-offset:2px}
+.eyebrow{font:500 15px Figtree,sans-serif;color:#7F6020;margin:0}
+.h1{margin:0;font:400 72px/1.0 Fraunces,serif;letter-spacing:-.02em;color:#4B3030}
+.h1p{margin:0;font:400 56px/1.05 Fraunces,serif;letter-spacing:-.02em;color:#4B3030}
+.h2{font:400 44px/1.08 Fraunces,serif;color:#4B3030;margin:0;letter-spacing:-.01em}
+.h3{font:400 28px/1.15 Fraunces,serif;color:#4B3030;margin:0}
+.lede{margin:0;font-size:19px;line-height:1.55;color:#6E5050}
+.body{margin:0;font-size:16px;line-height:1.65;color:#6E5050}
+.small{font-size:13px;color:#745959}
+.crumbs{display:flex;gap:8px;flex-wrap:wrap;font-size:13px;color:#745959;margin:0;padding:0;list-style:none}
+.crumbs a{color:#745959}
+.icon-btn{width:44px;height:44px;border:0;background:transparent;color:#4B3030;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;transition:background-color .15s ease-out;cursor:pointer}
+.icon-btn:hover{background:#F6DFDF}
+.menu-btn{display:none}
+.navlink{color:#4B3030;text-decoration:none;padding:8px 0;border-bottom:2px solid transparent}
+.navlink.on{border-bottom-color:#C9A04E}
+.card{background:#FFFFFF;border:1px solid #EBCFCF;border-radius:20px;padding:24px;box-sizing:border-box}
+.pill{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #9C7E7E;background:transparent;color:#4B3030;font:500 14px Figtree,sans-serif;text-decoration:none;white-space:nowrap;box-sizing:border-box}
+.pill.on{background:#4B3030;border-color:#4B3030;color:#FDF6F3}
+.field{display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:500;color:#4B3030;min-width:0}
+.input{min-height:48px;border:1px solid #9C7E7E;border-radius:12px;background:#FFFFFF;padding:0 16px;font:400 16px Figtree,sans-serif;color:#4B3030;box-sizing:border-box;width:100%}
+textarea.input{padding:12px 16px;min-height:96px;resize:vertical}
+.hint{font-size:13px;font-weight:400;color:#745959}
+.check{display:flex;gap:12px;align-items:flex-start;font-size:15px;color:#4B3030;min-height:44px;padding-top:12px;box-sizing:border-box}
+.check input{width:20px;height:20px;accent-color:#7F6020;margin:0;flex:none}
+.opt{display:flex;gap:16px;align-items:flex-start;padding:20px;border:1px solid #9C7E7E;border-radius:16px;background:#FFFFFF;cursor:pointer}
+.opt.on{border:2px solid #7F6020;padding:19px}
+.opt input{width:20px;height:20px;accent-color:#7F6020;margin:2px 0 0;flex:none}
+details.acc{border-bottom:1px solid #EBCFCF}
+details.acc summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;padding:12px 0;font:500 17px Figtree,sans-serif;color:#4B3030;cursor:pointer;box-sizing:border-box}
+details.acc summary::-webkit-details-marker{display:none}
+details.acc summary::after{content:"+";font:400 24px Figtree,sans-serif;color:#7F6020}
+details.acc[open] summary::after{content:"\2212"}
+details.acc .acc-body{padding:0 0 20px;font-size:15px;line-height:1.65;color:#6E5050}
+.ph{background:#F6DFDF;color:#745959;display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;padding:12px;box-sizing:border-box}
+.stepper{display:inline-flex;align-items:center;border:1px solid #9C7E7E;border-radius:999px;height:44px;background:#FFFFFF}
+.stepper button{width:44px;height:42px;border:0;background:transparent;color:#4B3030;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.stepper span{min-width:28px;text-align:center;font-weight:500}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:13px;background:#F6DFDF;color:#4B3030;border-radius:8px;padding:4px 10px}
+.only-sm{display:none!important}
+.subnav-row{display:flex;flex-direction:column;gap:4px}
+.side{flex:0 1 360px;min-width:0}
+.main{flex:999 1 560px;min-width:0}
+@media (max-width:900px){.mainnav{display:none!important}.menu-btn{display:inline-flex}.logo-name{font-size:20px!important}.hide-sm{display:none!important}}
+@media (max-width:700px){.h2{font-size:32px}.h1{font-size:44px;line-height:1.05}.h1p{font-size:38px;line-height:1.08}.h3{font-size:24px}.lede{font-size:17px}.wrap{padding:0 16px}.only-sm{display:flex!important}.hide-xs{display:none!important}.sec{padding-top:48px!important;padding-bottom:48px!important}.subnav{flex-basis:100%!important}.subnav-row{flex-direction:row;overflow-x:auto;padding-bottom:4px}.subnav .signout{display:none!important}.tile{min-height:0!important}.card{padding:20px}}
+</style>
+</helmet>
+<div style="font-family: Figtree, sans-serif; color: #4B3030; background: #FDF6F3; min-width: 0; font-variant-numeric: tabular-nums">
+<div style="background: #4B3030; color: #FDF6F3; font-size: 13px; text-align: center; padding: 10px 16px">Free delivery on kits · Cash on delivery · 7-day easy returns</div>
+<header style="border-bottom: 1px solid #EBCFCF; background: #FDF6F3">
+<div class="wrap" style="display: flex; align-items: center; gap: 24px; min-height: 76px">
+<a href="Main.dc.html" style="text-decoration: none; color: #4B3030; display: flex; flex-direction: column; line-height: 1">
+<span class="logo-name" style="font: 600 24px Fraunces, serif; letter-spacing: -.01em">The Golden Months</span>
+<span style="font-size: 13px; color: #7F6020; margin-top: 4px">Postpartum care, sorted</span>
+</a>
+<nav aria-label="Main" class="mainnav" style="display: flex; gap: 28px; flex: 1; justify-content: center; flex-wrap: wrap; font-weight: 500; font-size: 15px">
+<a href="Shop.dc.html" class="navlink">Shop by need</a>
+<a href="Product.dc.html" class="navlink">Recovery kits</a>
+<a href="GiftAMother.dc.html" class="navlink">Gift a mother</a>
+<a href="HospitalBag.dc.html" class="navlink on" aria-current="page">Hospital bag list</a>
+<a href="Guides.dc.html" class="navlink">Guides</a>
+</nav>
+<div style="display: flex; gap: 4px; margin-left: auto">
+<button aria-label="Search" class="icon-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg></button>
+<a href="Account.dc.html" aria-label="Account" class="icon-btn hide-sm"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg></a>
+<a href="Wishlist.dc.html" aria-label="Wishlist" class="icon-btn hide-sm"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg></a>
+<a href="Cart.dc.html" aria-label="Bag, 0 items" class="icon-btn" style="position: relative"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"></path><path d="M9 8a3 3 0 0 1 6 0"></path></svg></a>
+<button aria-label="Menu" class="icon-btn menu-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+</div>
+</div>
+</header>
+<section class="sec" style="padding: 56px 0 64px">
+<div class="wrap" style="display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<p class="eyebrow">Free checklist</p>
+<h1 class="h1">The hospital bag list, sorted</h1>
+<p class="lede">What to pack for you, for baby, and the papers you’ll be asked for. Tick it off here, or get it on WhatsApp with a reminder before your due date.</p>
+<form style="display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-end; max-width: 560px">
+<label class="field" style="flex: 1 1 180px">WhatsApp number<input class="input" type="tel" placeholder="+91" style="border-radius: 999px"></label>
+<label class="field" style="flex: 1 1 160px">Due date (optional)<input class="input" type="date" style="border-radius: 999px"></label>
+<button type="submit" class="btn">Send me the list</button>
+</form>
+<span class="small">We’ll message you twice, then stop. Reply STOP any time.</span>
+</div>
+<img src="/_blob/d0c1344f89d6675651591404843def52" alt="An expecting mother resting in bed, with care products on the bedside table" style="display: block; flex: 1 1 420px; min-width: 0; width: 100%; height: 520px; object-fit: cover; border-radius: 280px 280px 28px 28px">
+</div>
+</section>
+
+<section class="sec" style="padding: 64px 0 80px; background: #F6DFDF">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap"><h2 class="h2">The list</h2><a href="#" class="btn2"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"></path><path d="M4 6h.01M4 12h.01M4 18h.01"></path></svg>Download as PDF</a></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; align-items: start">
+<section class="card" style="display: flex; flex-direction: column; gap: 8px"><h2 class="h3" style="font-size: 24px">For you</h2><ul style="list-style: none; margin: 0; padding: 0"><li><label class="check" style="padding-top: 8px; min-height: 40px"><input type="checkbox"><span style="flex: 1">Maternity pads, extra-long</span><span class="tag" style="white-space: nowrap">In the Basic Kit</span></label></li><li><label class="check" style="padding-top: 8px; min-height: 40px"><input type="checkbox"><span style="flex: 1">Disposable panties</span><span class="tag" style="white-space: nowrap">In the Basic Kit</span></label></li><li><label class="check" style="padding-top: 8px; min-height: 40px"><input type="checkbox"><span style="flex: 1">Peri wash bottle</span><span class="tag" style="white-space: nowrap">In the Basic Kit</span></label></li><li><label class="check" style="padding-top: 8px; min-height: 40px"><input type="checkbox"><span style="flex: 1">Toilet seat sanitiser</span><span class="tag" style="white-space: nowrap">In the Basic Kit</span></label></li><li><label class="check" style="padding-top: 8px; min-height: 40px"><input type="checkbox"><span style="flex: 1">Wipes</span><span class="tag" style="white-space: nowrap">In the Basic Kit</span></label></li><li><label class="check" style="padding-top: 8px; min-height: 40px"><input type="checkbox"><span style="flex: 1">Loose, front-opening nightwear</span></label></li><li><label class="check" style="padding-top: 8px; min-height: 40px"><input type="checkbox"><span style="flex: 1">Nursing bras</span></label></li><li><label class="check" style="padding-top: 8px; min-height: 40px"><input type="checkbox"><span style="flex: 1">Slippers and warm socks</span></label></li><li><label class="check" style="padding-top: 8px; min-height: 40px"><input type="checkbox"><span style="flex: 1">Toothbrush, lip balm, hair ties</span></label></li><li><label class="check" style="padding-top: 8px; min-height: 40px"><input type="checkbox"><span style="flex: 1">Phone charger with a long cable</span></label></li></ul></section>
+<div style="display: flex; flex-direction: column; gap: 16px"><section class="card" style="display: flex; flex-direction: column; gap: 8px"><h2 class="h3" style="font-size: 24px">For baby</h2><ul style="list-style: none; margin: 0; padding: 0"><li><label class="check" style="padding-top: 8px; min-height: 40px"><input type="checkbox"><span style="flex: 1">Newborn onesies, 3 to 4</span></label></li><li><label class="check" style="padding-top: 8px; min-height: 40px"><input type="checkbox"><span style="flex: 1">Swaddle or soft blanket</span></label></li><li><label class="check" style="padding-top: 8px; min-height: 40px"><input type="checkbox"><span style="flex: 1">Cap, mittens and socks</span></label></li><li><label class="check" style="padding-top: 8px; min-height: 40px"><input type="checkbox"><span style="flex: 1">Newborn diapers</span></label></li><li><label class="check" style="padding-top: 8px; min-height: 40px"><input type="checkbox"><span style="flex: 1">Outfit for going home</span></label></li></ul></section><section class="card" style="display: flex; flex-direction: column; gap: 8px"><h2 class="h3" style="font-size: 24px">Papers</h2><ul style="list-style: none; margin: 0; padding: 0"><li><label class="check" style="padding-top: 8px; min-height: 40px"><input type="checkbox"><span style="flex: 1">Hospital file and ID</span></label></li><li><label class="check" style="padding-top: 8px; min-height: 40px"><input type="checkbox"><span style="flex: 1">Insurance papers</span></label></li><li><label class="check" style="padding-top: 8px; min-height: 40px"><input type="checkbox"><span style="flex: 1">Your doctor’s and hospital’s numbers</span></label></li></ul></section></div>
+</div>
+<span class="small">[Client to review the list. Items marked “In the Basic Kit” must match the final kit contents.]</span>
+</div>
+</section>
+
+<section class="sec" style="padding: 80px 0">
+<div class="wrap" style="display: flex; flex-wrap: wrap; gap: 24px; align-items: center; background: #4B3030; color: #FDF6F3; border-radius: 28px; padding: 0; overflow: hidden">
+<img src="/_blob/a7aae21691d89203a4866e070f91a439" alt="Basic Maternity Kit, open gift box" style="display: block; flex: 1 1 420px; min-width: 0; height: 360px; object-fit: cover">
+<div style="flex: 1 1 420px; min-width: 0; padding: 40px; display: flex; flex-direction: column; gap: 16px; box-sizing: border-box">
+<span style="font-size: 15px; font-weight: 500; color: #D9B76A">Pack half the list in one go</span>
+<span style="font: 400 36px/1.15 Fraunces, serif">The Basic Kit covers everything for you marked above</span>
+<span style="font-size: 16px; color: #F6DFDF">₹2,999 · free delivery · cash on delivery</span>
+<a href="Product.dc.html" class="btn" style="align-self: flex-start">Add the Basic Kit</a>
+</div>
+</div>
+</section>
+<footer style="background: #4B3030; color: #F6DFDF; padding: 56px 0 32px; font-size: 14px">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 40px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 12px"><span style="font: 600 24px Fraunces, serif; color: #FDF6F3">The Golden Months</span><span>Postpartum recovery kits made for mothers, by a mother.</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><b style="color: #FDF6F3; font-weight: 500">Shop</b><a href="Product.dc.html" style="color: #F6DFDF">Recovery kits</a><a href="Shop.dc.html" style="color: #F6DFDF">Shop by need</a><a href="GiftAMother.dc.html" style="color: #F6DFDF">Gifts</a></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><b style="color: #FDF6F3; font-weight: 500">Help</b><a href="TrackOrder.dc.html" style="color: #F6DFDF">Track my order</a><a href="Policy.dc.html" style="color: #F6DFDF">Shipping &amp; returns</a><a href="Help.dc.html" style="color: #F6DFDF">FAQs</a><a href="OurStory.dc.html" style="color: #F6DFDF">Our story</a></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><b style="color: #FDF6F3; font-weight: 500">Talk to us</b><span>WhatsApp +91 98702 54391</span><span>Mon–Sat, 10 AM to 7 PM</span><span>New Delhi 110030</span></div>
+</div>
+<div style="border-top: 1px solid #6A4A4A; padding-top: 20px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 13px"><span>© 2026 The Golden Months™</span><span><a href="Policy.dc.html" style="color: #F6DFDF">Privacy</a> · <a href="Policy.dc.html" style="color: #F6DFDF">Terms</a> · Secure payments by Razorpay · Shipping by Shiprocket</span></div>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":3706}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
