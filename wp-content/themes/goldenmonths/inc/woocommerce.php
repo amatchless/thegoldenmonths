@@ -514,12 +514,71 @@ add_filter(
 			$fields['shipping']['shipping_postcode']['label'] = __( 'Pincode', 'goldenmonths' );
 		}
 		if ( isset( $fields['order']['order_comments'] ) ) {
-			$fields['order']['order_comments']['label']       = __( 'Delivery instructions (optional)', 'goldenmonths' );
+			$fields['order']['order_comments']['label']       = __( 'Delivery instructions', 'goldenmonths' );
 			$fields['order']['order_comments']['placeholder'] = __( 'E.g. hospital ward and room, or a landmark', 'goldenmonths' );
 		}
 		return $fields;
 	}
 );
+
+// Phone is required and comes right after the name. WooCommerce's address
+// script re-applies the default address fields, so set it there too.
+add_filter( 'pre_option_woocommerce_checkout_phone_field', fn() => 'required' );
+add_filter(
+	'woocommerce_default_address_fields',
+	function ( $fields ) {
+		if ( isset( $fields['phone'] ) ) {
+			$fields['phone']['label']    = __( 'Mobile number (for delivery updates)', 'goldenmonths' );
+			$fields['phone']['required'] = true;
+			$fields['phone']['priority'] = 25;
+		}
+		if ( isset( $fields['postcode'] ) ) {
+			$fields['postcode']['label'] = __( 'Pincode', 'goldenmonths' );
+		}
+		return $fields;
+	}
+);
+add_filter(
+	'woocommerce_get_country_locale',
+	function ( $locale ) {
+		$locale['IN']['postcode']['label'] = __( 'Pincode', 'goldenmonths' );
+		return $locale;
+	}
+);
+
+// Checkout: payment sits in the left column as step 3, the summary stays on the right.
+remove_action( 'woocommerce_checkout_order_review', 'woocommerce_checkout_payment', 20 );
+add_action(
+	'woocommerce_checkout_after_customer_details',
+	function () {
+		echo '<div class="checkout-step checkout-pay"><h3>' . esc_html__( 'Payment', 'goldenmonths' ) . '</h3>';
+		woocommerce_checkout_payment();
+		echo '</div>';
+	}
+);
+add_action(
+	'woocommerce_checkout_order_review',
+	function () {
+		echo '<ul class="bag-trust checkout-trust">';
+		echo '<li>' . gm_icon( 'lock', 20 ) . '<span>' . esc_html__( 'Payments are processed by Razorpay. We never see your card details.', 'goldenmonths' ) . '</span></li>'; // phpcs:ignore WordPress.Security.EscapeOutput
+		echo '<li>' . gm_icon( 'chat', 20 ) . '<span>' . esc_html__( 'Stuck?', 'goldenmonths' ) . ' <a class="link" href="' . esc_url( gm_whatsapp_url() ) . '">' . esc_html__( 'WhatsApp us', 'goldenmonths' ) . '</a></span></li>'; // phpcs:ignore WordPress.Security.EscapeOutput
+		echo '</ul>';
+	},
+	30
+);
+// Small photo beside each item in the checkout summary.
+add_filter(
+	'woocommerce_cart_item_name',
+	function ( $name, $item ) {
+		if ( ! is_checkout() || empty( $item['data'] ) ) {
+			return $name;
+		}
+		return '<span class="co-item"><span class="co-thumb">' . $item['data']->get_image( 'thumbnail' ) . '<span class="co-qty">' . (int) $item['quantity'] . '</span></span><span class="co-name">' . $name . '</span></span>';
+	},
+	10,
+	2
+);
+add_filter( 'woocommerce_order_button_text', fn() => __( 'Place order securely', 'goldenmonths' ) );
 
 add_filter( 'woocommerce_product_description_heading', '__return_empty_string' );
 add_filter( 'woocommerce_show_page_title', '__return_false' );
@@ -583,6 +642,11 @@ add_filter( 'gettext', function ( $translated, $text, $domain ) {
 		'You may be interested in&hellip;' => __( 'Add to your order', 'goldenmonths' ),
 		'View cart'              => __( 'View bag', 'goldenmonths' ),
 		'Postcode / ZIP'         => __( 'Pincode', 'goldenmonths' ),
+		'PIN Code'               => __( 'Pincode', 'goldenmonths' ),
+		'Billing details'        => __( 'Delivery address', 'goldenmonths' ),
+		'Billing &amp; Shipping' => __( 'Delivery address', 'goldenmonths' ),
+		'Additional information' => __( 'Delivery notes', 'goldenmonths' ),
+		'Your order'             => __( 'Your order', 'goldenmonths' ),
 	);
 	return $map[ $text ] ?? $translated;
 }, 10, 3 );

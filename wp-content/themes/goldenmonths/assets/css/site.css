@@ -172,7 +172,7 @@ body.no-scroll { overflow: hidden; }
 	min-height: 48px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--white);
 	padding: 0 16px; font: 400 16px var(--sans); color: var(--cocoa); width: 100%;
 }
-textarea.input, .woocommerce form .form-row textarea { padding: 12px 16px; min-height: 96px; resize: vertical; }
+textarea.input, .woocommerce form .form-row textarea, .woocommerce-page form .form-row textarea.input-text { padding: 12px 16px; min-height: 96px; resize: vertical; }
 .input:focus, .woocommerce form .form-row .input-text:focus { outline: 2px solid var(--ink); outline-offset: 0; border-color: var(--ink); }
 .check { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; color: var(--cocoa); min-height: 44px; padding-top: 12px; cursor: pointer; }
 .check input { width: 20px; height: 20px; accent-color: var(--ink); margin: 0; flex: none; }
