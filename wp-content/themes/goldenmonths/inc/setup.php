@@ -196,3 +196,14 @@ function gm_menu_links( $location, $class = '' ) {
 	}
 	return true;
 }
+
+// While the site is hidden from search engines (Settings > Reading), also send a
+// noindex header, so it holds even if an SEO plugin changes the robots meta tag.
+add_action(
+	'send_headers',
+	function () {
+		if ( '0' === (string) get_option( 'blog_public' ) && ! headers_sent() ) {
+			header( 'X-Robots-Tag: noindex, nofollow', true );
+		}
+	}
+);
