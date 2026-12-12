@@ -82,6 +82,7 @@ add_action(
 				'free_ship_min'     => array( 'text', __( 'Free delivery from (₹, before GST). Change it in WooCommerce > Settings > Shipping too.', 'goldenmonths' ) ),
 				'bag_free_note'     => array( 'text', __( 'Bag page: banner when the order ships free (leave empty to hide)', 'goldenmonths' ) ),
 				'bag_progress_note' => array( 'text', __( 'Bag page: banner below the free-delivery amount. {amount} is the amount still to add.', 'goldenmonths' ) ),
+				'wish_login_note'   => array( 'text', __( 'Wishlist: message asking shoppers to sign in before saving products', 'goldenmonths' ) ),
 				'bag_pay_note'      => array( 'text', __( 'Bag page: line under the checkout button', 'goldenmonths' ) ),
 				'bag_suggest_title' => array( 'text', __( 'Bag page: heading above suggested products', 'goldenmonths' ) ),
 				'gift_enable'     => array( 'checkbox', __( 'Show the gift option at checkout', 'goldenmonths' ) ),

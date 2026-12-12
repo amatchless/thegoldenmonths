@@ -54,7 +54,7 @@ if ( $gm_announce ) :
 			<?php if ( class_exists( 'WooCommerce' ) ) : ?>
 				<a class="icon-btn hide-sm" href="<?php echo esc_url( wc_get_page_permalink( 'myaccount' ) ); ?>" aria-label="<?php echo esc_attr( is_user_logged_in() ? __( 'My account', 'goldenmonths' ) : __( 'Sign in', 'goldenmonths' ) ); ?>"><?php echo gm_icon( 'account' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></a>
 				<?php if ( gm_page_url( 'wishlist' ) ) : ?>
-					<a class="icon-btn hide-sm wish-link" href="<?php echo esc_url( gm_page_url( 'wishlist' ) ); ?>" aria-label="<?php esc_attr_e( 'Wishlist', 'goldenmonths' ); ?>"><?php echo gm_icon( 'heart' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></a>
+					<a class="icon-btn hide-sm wish-link" href="<?php echo esc_url( gm_page_url( 'wishlist' ) ); ?>" aria-label="<?php esc_attr_e( 'Wishlist', 'goldenmonths' ); ?>"><?php echo gm_icon( 'heart' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><?php $gm_wn = count( gm_wishlist_ids() ); ?><span class="bag-count wish-count" data-wish-count<?php echo $gm_wn ? '' : ' hidden'; ?>><?php echo (int) $gm_wn; ?></span></a>
 				<?php endif; ?>
 				<?php echo gm_bag_link(); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 			<?php endif; ?>

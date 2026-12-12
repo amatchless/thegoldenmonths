@@ -59,39 +59,43 @@
 		}
 	});
 
-	/* Wishlist ------------------------------------------------------------- */
-	var COOKIE = 'gm_wishlist';
-	function readWish() {
-		var m = document.cookie.match(/(?:^|; )gm_wishlist=([^;]*)/);
-		return m ? decodeURIComponent(m[1]).split(',').filter(Boolean) : [];
+	/* Wishlist (signed-in customers only) ------------------------------- */
+	function setWishCount(n) {
+		$$('[data-wish-count]').forEach(function (c) { c.textContent = n; c.hidden = !n; });
+		$$('.wish-link').forEach(function (l) { l.setAttribute('aria-label', S.i18n.wishlist + (n ? ', ' + n : '')); });
 	}
-	function writeWish(ids) {
-		document.cookie = COOKIE + '=' + encodeURIComponent(ids.join(',')) + ';path=/;max-age=' + (60 * 60 * 24 * 365) + ';SameSite=Lax';
-		if (document.body.classList.contains('logged-in') && S.ajax) {
-			var fd = new FormData();
-			fd.append('action', 'gm_wishlist');
-			fd.append('nonce', S.nonce);
-			fd.append('ids', ids.join(','));
-			fetch(S.ajax, { method: 'POST', body: fd, credentials: 'same-origin' });
-		}
-	}
-	// Seed the cookie from server state (signed-in customers) so the hearts match.
-	$$('[data-wish].on').forEach(function (b) {
-		var ids = readWish();
-		if (ids.indexOf(b.dataset.wish) === -1) { ids.push(b.dataset.wish); document.cookie = COOKIE + '=' + ids.join(',') + ';path=/;max-age=31536000;SameSite=Lax'; }
-	});
-	document.addEventListener('click', function (e) {
-		var b = e.target.closest('[data-wish]');
-		if (!b) { return; }
-		e.preventDefault();
-		var id = b.dataset.wish, ids = readWish(), i = ids.indexOf(id), on = i === -1;
-		if (on) { ids.push(id); } else { ids.splice(i, 1); }
-		writeWish(ids);
+	function paintWish(id, on) {
 		$$('[data-wish="' + id + '"]').forEach(function (x) {
 			x.classList.toggle('on', on);
 			x.setAttribute('aria-pressed', String(on));
 			x.setAttribute('aria-label', on ? S.i18n.wishRemove : S.i18n.wishAdd);
 		});
+	}
+	document.addEventListener('click', function (e) {
+		var b = e.target.closest('[data-wish]');
+		if (!b) { return; }
+		e.preventDefault();
+		var id = b.dataset.wish;
+		if (!S.loggedIn) {
+			// Remember the product and the page, then ask them to sign in.
+			document.cookie = 'gm_wish_pending=' + id + ';path=/;max-age=3600;SameSite=Lax';
+			document.cookie = 'gm_wish_back=' + encodeURIComponent(location.href) + ';path=/;max-age=3600;SameSite=Lax';
+			location.href = S.loginUrl;
+			return;
+		}
+		var on = !b.classList.contains('on');
+		paintWish(id, on);
+		var fd = new FormData();
+		fd.append('action', 'gm_wishlist');
+		fd.append('nonce', S.nonce);
+		fd.append('id', id);
+		if (on) { fd.append('on', '1'); }
+		fetch(S.ajax, { method: 'POST', body: fd, credentials: 'same-origin' })
+			.then(function (r) { return r.json(); })
+			.then(function (r) {
+				if (r && r.success) { setWishCount(r.data.count); } else { paintWish(id, !on); }
+			})
+			.catch(function () { paintWish(id, !on); });
 		if (!on && b.closest('[data-wishlist-grid]')) {
 			var card = b.closest('.product-card');
 			if (card) { card.remove(); }

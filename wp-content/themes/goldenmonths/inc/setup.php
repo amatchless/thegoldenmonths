@@ -87,6 +87,8 @@ add_action(
 				'nonce'     => wp_create_nonce( 'gm_site' ),
 				'currency'  => function_exists( 'get_woocommerce_currency' ) ? get_woocommerce_currency() : 'INR',
 				'currencySymbol' => function_exists( 'get_woocommerce_currency_symbol' ) ? html_entity_decode( get_woocommerce_currency_symbol() ) : '₹',
+				'loggedIn'  => is_user_logged_in(),
+				'loginUrl'  => function_exists( 'gm_wishlist_login_url' ) ? gm_wishlist_login_url() : '',
 				'cartUrl'   => function_exists( 'wc_get_cart_url' ) ? wc_get_cart_url() : '',
 				'pincode'   => array(
 					'ok'      => gm_opt( 'pincode_ok' ),
@@ -95,6 +97,7 @@ add_action(
 				),
 				'i18n'      => array(
 					'added'      => __( 'Added to your bag', 'goldenmonths' ),
+					'wishlist'   => __( 'Wishlist', 'goldenmonths' ),
 					'wishAdd'    => __( 'Add to wishlist', 'goldenmonths' ),
 					'wishRemove' => __( 'Remove from wishlist', 'goldenmonths' ),
 				),

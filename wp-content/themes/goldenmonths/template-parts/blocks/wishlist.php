@@ -20,7 +20,9 @@ $products = array_filter( array_map( 'wc_get_product', $ids ) );
 			<h1 class="h1p"><?php echo esc_html( $a['heading'] ); ?></h1>
 			<?php if ( $a['text'] && $products ) : ?><p class="lede"><?php echo esc_html( $a['text'] ); ?></p><?php endif; ?>
 		</div>
-		<?php if ( $products ) : ?>
+		<?php if ( ! is_user_logged_in() ) : ?>
+			<div class="banner banner-blush"><p class="body"><?php echo esc_html( gm_opt( 'wish_login_note' ) ); ?></p><a class="btn" href="<?php echo esc_url( gm_wishlist_login_url() ); ?>"><?php esc_html_e( 'Sign in', 'goldenmonths' ); ?></a></div>
+		<?php elseif ( $products ) : ?>
 			<div class="product-grid product-grid-fill" data-wishlist-grid>
 				<?php
 				foreach ( $products as $product ) {
