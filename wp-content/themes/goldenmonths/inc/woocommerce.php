@@ -716,14 +716,26 @@ add_filter(
 );
 
 // When the order qualifies for free delivery, show only that option.
-add_filter(
-	'woocommerce_package_rates',
-	function ( $rates ) {
-		$free = array_filter( $rates, fn( $r ) => 'free_shipping' === $r->method_id );
-		return $free ? $free : $rates;
-	},
-	100
-);
+// Runs twice: before shipping plugins such as Shiprocket (which drop every
+// rate but their own) and again last, adding a free rate if one was removed.
+function gm_free_delivery_rates( $rates ) {
+	$min = (float) gm_opt( 'free_ship_min' );
+	if ( $min <= 0 || ! WC()->cart ) {
+		return $rates;
+	}
+	$sum = (float) WC()->cart->get_subtotal() - (float) WC()->cart->get_discount_total();
+	if ( $sum < $min ) {
+		return array_filter( $rates, fn( $r ) => 'free_shipping' !== $r->method_id );
+	}
+	$free = array_filter( $rates, fn( $r ) => 'free_shipping' === $r->method_id );
+	if ( ! $free ) {
+		$rate = new WC_Shipping_Rate( 'free_shipping:gm', __( 'Free delivery', 'goldenmonths' ), 0, array(), 'free_shipping' );
+		$free = array( $rate->get_id() => $rate );
+	}
+	return $free;
+}
+add_filter( 'woocommerce_package_rates', 'gm_free_delivery_rates', 9 );
+add_filter( 'woocommerce_package_rates', 'gm_free_delivery_rates', PHP_INT_MAX );
 
 // The bag doesn't need WooCommerce's "calculate shipping" form: delivery is
 // worked out from the address at checkout.
