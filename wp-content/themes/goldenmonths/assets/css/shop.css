@@ -211,7 +211,10 @@ form.checkout #customer_details .col-1, .woocommerce-additional-fields, .checkou
 .woocommerce-billing-fields h3::before, .woocommerce-additional-fields h3::before, .checkout-pay h3::before { counter-increment: gmstep; content: counter(gmstep); flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--gold); color: var(--cocoa); font: 500 15px/32px var(--sans); text-align: center; }
 form.checkout { counter-reset: gmstep; }
 form.checkout #customer_details { counter-reset: none; }
-.woocommerce-shipping-fields h3 { font: 500 16px var(--sans); margin: 0 0 16px; }
+.woocommerce-shipping-fields { background: var(--white); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 20px 24px; margin-bottom: 24px; }
+.woocommerce-shipping-fields h3 { font: 500 16px var(--sans); margin: 0; }
+.woocommerce-shipping-fields .shipping_address { padding-top: 20px; }
+.woocommerce-shipping-fields:not(:has(h3)) { display: none; }
 #ship-to-different-address { font: 500 16px var(--sans) !important; }
 #ship-to-different-address label { display: flex; gap: 12px; align-items: center; cursor: pointer; }
 #billing_country_field:has(.country_to_state--single), #shipping_country_field:has(.country_to_state--single), #billing_country_field:has(input[type=hidden]), #shipping_country_field:has(input[type=hidden]) { display: none !important; }
