@@ -50,6 +50,23 @@ function gm_option_defaults() {
 		'lead_email'          => '',
 		'whatsapp_list_note'  => 'We’ll message you twice, then stop. Reply STOP any time.',
 		'checklist_pdf'       => '',
+		'bundle_enable'       => 1,
+		'bundle_percent'      => '5',
+		'bundle_heading'      => 'Frequently bought together',
+		'bundle_note'         => 'Add one or more and get {percent}% off your whole order.',
+		'bundle_button'       => 'Add selected to bag',
+		'bundle_label'        => 'Bought-together offer',
+		'bundle_kit_cat'      => 'recovery-kits',
+		'popup_enable'        => 1,
+		'popup_delay'         => '12',
+		'popup_eyebrow'       => 'For mothers-to-be',
+		'popup_heading'       => 'Delivering your baby soon?',
+		'popup_text'          => 'Tell us your delivery date and spin the wheel for a gift for your recovery.',
+		'popup_button'        => 'Spin the wheel',
+		'popup_note'          => 'We’ll send your gift code and the hospital bag list on WhatsApp. No spam.',
+		'popup_prizes'        => "5% off|TGM5|40\n10% off|TGM10|30\n₹250 off kits|TGM250|20\n15% off|TGM15|10",
+		'popup_won'           => 'You won {prize}!',
+		'popup_won_text'      => 'Use code {code} at checkout. We’ve saved it to your bag, so it applies as soon as you add something.',
 	);
 }
 

@@ -19,7 +19,7 @@ def ourstory():
 <h2 class="h2">What nobody told her</h2>
 <p class="body" style="font-size: 18px">Nobody prepared Namita for what came after birth. The first bathroom visit. The cramps when the nerve block wore off. A core that felt completely unsupported. She was sent home with a baby and a list of things to buy for him, and nothing for herself.</p>
 <p class="body" style="font-size: 18px">[Client to supply: two or three paragraphs in Namita’s own words, from the story page on the old site. Keep it first person if she prefers.]</p>
-<p style="margin: 8px 0 0; font: 400 32px/1.25 Fraunces, serif; color: #4B3030">“Every product in our kits exists because I needed it and didn’t have it.”</p>
+<p style="margin: 8px 0 0; font: 500 36px/1.25 Cormorant Garamond,serif; color: #4B3030">“Every product in our kits exists because I needed it and didn’t have it.”</p>
 <span style="font-size: 15px; font-weight: 500">Namita, founder · mother of two</span>
 </div>
 </section>
@@ -40,7 +40,7 @@ def ourstory():
 <img src="{IMG["kit_note"]}" alt="The note inside every kit: You just did something Godly!" style="display: block; flex: 1 1 520px; min-width: 0; height: 420px; object-fit: cover; border-radius: 28px">
 <div style="flex: 1 1 380px; min-width: 0; background: #4B3030; color: #FDF6F3; border-radius: 28px; padding: 40px; display: flex; flex-direction: column; gap: 16px; justify-content: center; box-sizing: border-box">
 <span style="font-size: 15px; font-weight: 500; color: #D9B76A">Inside every lid</span>
-<span style="font: 400 36px/1.15 Fraunces, serif">“You just did something Godly!”</span>
+<span style="font: 500 40px/1.15 Cormorant Garamond,serif">“You just did something Godly!”</span>
 <span style="font-size: 16px; color: #F6DFDF; line-height: 1.6">“This box is not for the baby. It is for you. Rest. Heal. Let us mother you now.”</span>
 <a href="Product.dc.html" class="btn" style="align-self: flex-start; margin-top: 8px">See the kits</a>
 </div>
@@ -52,9 +52,9 @@ def ourstory():
 def help_page():
     tiles = [("truck", "Track my order", "Live status from the courier", "TrackOrder.dc.html"),
              ("box", "Shipping", "Free on kits · [3–6 days: confirm]", "Policy.dc.html"),
-             ("return", "Returns &amp; exchanges", "Within 7 days of delivery", "Policy.dc.html"),
+             ("return", "Returns and exchanges", "Within 7 days of delivery", "Policy.dc.html"),
              ("chat", "Talk to us", "WhatsApp, Mon–Sat, 10 AM to 7 PM", "#contact")]
-    t = "".join(f'<a href="{h}" class="card tile" style="display: flex; flex-direction: column; gap: 12px; text-decoration: none; color: #4B3030; min-height: 160px"><span style="color: #7F6020; display: flex">{ic(i, 28)}</span><b style="font: 400 24px/1.15 Fraunces, serif">{a}</b><span class="small" style="margin-top: auto">{b}</span></a>' for i, a, b, h in tiles)
+    t = "".join(f'<a href="{h}" class="card tile" style="display: flex; flex-direction: column; gap: 12px; text-decoration: none; color: #4B3030; min-height: 160px"><span style="color: #7F6020; display: flex">{ic(i, 28)}</span><b style="font: 500 27px/1.15 Cormorant Garamond,serif">{a}</b><span class="small" style="margin-top: auto">{b}</span></a>' for i, a, b, h in tiles)
 
     def grp(title, qs):
         return f'<section style="display: flex; flex-direction: column; gap: 8px"><h2 class="h3">{title}</h2><div>{"".join(acc(q, a, i == 0) for i, (q, a) in enumerate(qs))}</div></section>'
@@ -87,7 +87,7 @@ def help_page():
 
 <aside id="contact" class="side" style="flex-basis: 400px; display: flex; flex-direction: column; gap: 16px">
 <div style="background: #4B3030; color: #FDF6F3; border-radius: 28px; padding: 32px; display: flex; flex-direction: column; gap: 16px">
-<span style="font: 400 28px/1.15 Fraunces, serif">Talk to us</span>
+<span style="font: 500 31px/1.15 Cormorant Garamond,serif">Talk to us</span>
 <a href="#" class="btn" style="align-self: flex-start">{ic("chat", 20)}WhatsApp +91 98702 54391</a>
 <ul style="list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 12px; font-size: 15px; color: #F6DFDF">
 <li style="display: flex; gap: 12px"><span style="color: #D9B76A; display: flex">{ic("phone", 20)}</span>Call +91 12931 60239</li>
@@ -122,7 +122,7 @@ GUIDES = [
 
 def gcard(g, h=220):
     img, t, cat, rt, alt = g
-    return f'<a href="GuidePost.dc.html" style="text-decoration: none; color: #4B3030; display: flex; flex-direction: column; gap: 12px; min-width: 0"><img src="{IMG[img]}" alt="{alt}" style="display: block; object-fit: cover; width: 100%; height: {h}px; border-radius: 20px"><span class="small">{cat} · {rt}</span><span style="font: 400 24px/1.25 Fraunces, serif">{t}</span></a>'
+    return f'<a href="GuidePost.dc.html" style="text-decoration: none; color: #4B3030; display: flex; flex-direction: column; gap: 12px; min-width: 0"><img src="{IMG[img]}" alt="{alt}" style="display: block; object-fit: cover; width: 100%; height: {h}px; border-radius: 20px"><span class="small">{cat} · {rt}</span><span style="font: 500 27px/1.25 Cormorant Garamond,serif">{t}</span></a>'
 
 
 def guides():
@@ -178,7 +178,7 @@ def guidepost():
         ("Sit for 10 to 15 minutes", "Let the water cover the perineal area. Breathe, rest, and don’t rush."),
         ("Pat dry gently", "Use a clean, soft towel and pat, don’t rub. Then put on a fresh pad."),
     ]
-    st = "".join(f'<li style="display: flex; gap: 16px; padding: 16px 0; border-bottom: 1px solid #EBCFCF"><span style="font: 400 28px/1 Fraunces, serif; color: #7F6020; width: 28px; flex: none">{i+1}</span><span style="display: flex; flex-direction: column; gap: 4px"><b style="font-weight: 500; font-size: 17px">{a}</b><span style="font-size: 16px; line-height: 1.6; color: #6E5050">{b}</span></span></li>' for i, (a, b) in enumerate(steps))
+    st = "".join(f'<li style="display: flex; gap: 16px; padding: 16px 0; border-bottom: 1px solid #EBCFCF"><span style="font: 500 31px/1 Cormorant Garamond,serif; color: #7F6020; width: 28px; flex: none">{i+1}</span><span style="display: flex; flex-direction: column; gap: 4px"><b style="font-weight: 500; font-size: 17px">{a}</b><span style="font-size: 16px; line-height: 1.6; color: #6E5050">{b}</span></span></li>' for i, (a, b) in enumerate(steps))
     para = 'style="margin: 0; font-size: 18px; line-height: 1.7; color: #4B3030"'
     return f'''{header("Guides")}
 <article>
@@ -201,7 +201,7 @@ def guidepost():
 <nav aria-label="In this guide" style="display: flex; flex-direction: column; gap: 8px; border-top: 2px solid #C9A04E; padding-top: 16px"><b style="font-weight: 500; font-size: 14px">In this guide</b><ol style="margin: 0; padding-left: 20px">{toc_html}</ol></nav>
 <div class="card hide-xs" style="display: flex; flex-direction: column; gap: 12px; padding: 16px">
 <img src="{IMG["sitz"]}" alt="" style="display: block; width: 100%; height: 160px; object-fit: cover; border-radius: 12px">
-<b style="font-weight: 500; font-size: 15px">Epsom Salt &amp; Rose Petal Sitz Bath</b>
+<b style="font-weight: 500; font-size: 15px">Epsom Salt and Rose Petal Sitz Bath</b>
 {price(410, 499, 15)}
 <a href="Cart.dc.html" class="btn2" style="min-height: 44px">Add to bag</a>
 </div>
@@ -252,7 +252,7 @@ def gift():
     how = [("1", "Pick a kit", "Basic for the essentials, Premium for the full set."),
            ("2", "Write your note", "We print it and tuck it inside the lid."),
            ("3", "We deliver to her door", "Gift-boxed, with no prices or invoice inside.")]
-    h = "".join(f'<div style="display: flex; flex-direction: column; gap: 12px; border-top: 2px solid #C9A04E; padding-top: 20px"><span style="font: 400 40px/1 Fraunces, serif; color: #7F6020">{n}</span><h3 class="h3" style="font-size: 24px">{a}</h3><p class="body" style="font-size: 15px">{b}</p></div>' for n, a, b in how)
+    h = "".join(f'<div style="display: flex; flex-direction: column; gap: 12px; border-top: 2px solid #C9A04E; padding-top: 20px"><span style="font: 500 45px/1 Cormorant Garamond,serif; color: #7F6020">{n}</span><h3 class="h3" style="font-size: 24px">{a}</h3><p class="body" style="font-size: 15px">{b}</p></div>' for n, a, b in how)
 
     def kit(img, alt, name, sub, p, mrp, dark=False):
         bg = "background: #4B3030; color: #FDF6F3" if dark else "background: #FFFFFF; border: 1px solid #EBCFCF"
@@ -261,7 +261,7 @@ def gift():
         return f'''<article style="flex: 1 1 420px; min-width: 0; border-radius: 28px; overflow: hidden; display: flex; flex-direction: column; {bg}">
 <img src="{IMG[img]}" alt="{alt}" style="display: block; width: 100%; height: 320px; object-fit: cover">
 <div style="padding: 28px; display: flex; flex-direction: column; gap: 12px">
-<h3 style="margin: 0; font: 400 30px Fraunces, serif">{name}</h3>
+<h3 style="margin: 0; font: 500 34px Cormorant Garamond,serif">{name}</h3>
 <p style="margin: 0; font-size: 15px; color: {sc}">{sub}</p>
 <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 8px"><span style="font-size: 18px"><b style="font-weight: 500">₹{p:,}</b> <s style="color: {sc2}; font-size: 14px">₹{mrp:,}</s></span><a href="Product.dc.html" class="btn">Send as a gift</a></div>
 </div>
@@ -356,7 +356,7 @@ def hospitalbag():
 <img src="{IMG["basic_open"]}" alt="Basic Maternity Kit, open gift box" style="display: block; flex: 1 1 420px; min-width: 0; height: 360px; object-fit: cover">
 <div style="flex: 1 1 420px; min-width: 0; padding: 40px; display: flex; flex-direction: column; gap: 16px; box-sizing: border-box">
 <span style="font-size: 15px; font-weight: 500; color: #D9B76A">Pack half the list in one go</span>
-<span style="font: 400 36px/1.15 Fraunces, serif">The Basic Kit covers everything for you marked above</span>
+<span style="font: 500 40px/1.15 Cormorant Garamond,serif">The Basic Kit covers everything for you marked above</span>
 <span style="font-size: 16px; color: #F6DFDF">₹2,999 · free delivery · cash on delivery</span>
 <a href="Product.dc.html" class="btn" style="align-self: flex-start">Add the Basic Kit</a>
 </div>
@@ -366,14 +366,14 @@ def hospitalbag():
 
 
 def policy():
-    links = [("Shipping &amp; delivery", True), ("Returns &amp; exchanges", False), ("Privacy policy", False), ("Terms of service", False)]
+    links = [("Shipping and delivery", True), ("Returns and exchanges", False), ("Privacy policy", False), ("Terms of service", False)]
     nav = "".join(f'<a href="Policy.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 12px; text-decoration: none; font-weight: 500; font-size: 15px; {"background: #F6DFDF; color: #4B3030" if on else "color: #6E5050"}"{" aria-current=\"page\"" if on else ""}>{t}</a>' for t, on in links)
     p = 'style="margin: 0; font-size: 17px; line-height: 1.7; color: #4B3030"'
-    h2 = 'style="margin: 16px 0 0; font: 400 28px/1.2 Fraunces, serif"'
+    h2 = 'style="margin: 16px 0 0; font: 500 31px/1.2 Cormorant Garamond,serif"'
     return f'''{header(None)}
 <section class="sec" style="padding: 48px 0 96px">
 <div class="wrap" style="display: flex; flex-direction: column; gap: 32px">
-<div style="display: flex; flex-direction: column; gap: 12px">{crumbs(("Home", "Main.dc.html"), ("Help", "Help.dc.html"), ("Shipping &amp; delivery", None))}<h1 class="h1p">Shipping &amp; delivery</h1><span class="small">Last updated [date]</span></div>
+<div style="display: flex; flex-direction: column; gap: 12px">{crumbs(("Home", "Main.dc.html"), ("Help", "Help.dc.html"), ("Shipping and delivery", None))}<h1 class="h1p">Shipping and delivery</h1><span class="small">Last updated [date]</span></div>
 <div style="display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
 <nav aria-label="Policies" class="subnav" style="flex: 1 1 240px; min-width: 0"><div class="subnav-row">{nav}</div></nav>
 <div style="flex: 999 1 560px; min-width: 0; max-width: 720px; display: flex; flex-direction: column; gap: 16px">

@@ -114,6 +114,8 @@ $gm_price   = (float) wc_get_price_to_display( $product );
 						</form>
 					<?php endif; ?>
 
+					<?php echo function_exists( 'gm_bundle_box' ) ? gm_bundle_box( $product ) : ''; // phpcs:ignore WordPress.Security.EscapeOutput ?>
+
 					<?php $gm_points = gm_lines( gm_opt( 'trust_points' ) ); ?>
 					<?php if ( $gm_points ) : ?>
 						<ul class="trust">

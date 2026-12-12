@@ -20,8 +20,10 @@ require GM_DIR . '/inc/wishlist.php';
 require GM_DIR . '/inc/tracking.php';
 require GM_DIR . '/inc/guides.php';
 require GM_DIR . '/inc/seed.php';
+require GM_DIR . '/inc/popup.php';
 
 if ( class_exists( 'WooCommerce' ) ) {
 	require GM_DIR . '/inc/woocommerce.php';
 	require GM_DIR . '/inc/product-fields.php';
+	require GM_DIR . '/inc/bundle.php';
 }

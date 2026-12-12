@@ -298,6 +298,7 @@ function gm_whatsapp_form( $args = array() ) {
 			'button' => __( 'Send me the list', 'goldenmonths' ),
 			'label'  => __( 'WhatsApp number', 'goldenmonths' ),
 			'date'   => false,
+			'name'   => false,
 			'source' => 'checklist',
 			'class'  => '',
 		)
@@ -310,12 +311,17 @@ function gm_whatsapp_form( $args = array() ) {
 		<input type="hidden" name="source" value="<?php echo esc_attr( $args['source'] ); ?>">
 		<?php wp_nonce_field( 'gm_lead', 'gm_nonce' ); ?>
 		<p class="hp" aria-hidden="true"><label>Leave empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></p>
+		<?php if ( $args['name'] ) : ?>
+			<label class="field"><?php esc_html_e( 'Your name', 'goldenmonths' ); ?>
+				<input class="input" type="text" name="name" autocomplete="given-name" required maxlength="80">
+			</label>
+		<?php endif; ?>
 		<label class="field" for="<?php echo esc_attr( $id ); ?>"><?php echo esc_html( $args['label'] ); ?>
 			<input class="input" id="<?php echo esc_attr( $id ); ?>" type="tel" name="phone" placeholder="+91" autocomplete="tel" inputmode="tel" required minlength="10">
 		</label>
-		<?php if ( $args['date'] ) : ?>
-			<label class="field"><?php esc_html_e( 'Due date (optional)', 'goldenmonths' ); ?>
-				<input class="input" type="date" name="due_date">
+		<?php if ( $args['date'] ) : $req = 'required' === $args['date']; ?>
+			<label class="field"><?php echo $req ? esc_html__( 'Delivery date (or due date)', 'goldenmonths' ) : esc_html__( 'Due date (optional)', 'goldenmonths' ); ?>
+				<input class="input" type="date" name="due_date"<?php echo $req ? ' required' : ''; ?>>
 			</label>
 		<?php endif; ?>
 		<button type="submit" class="btn"><?php echo esc_html( $args['button'] ); ?></button>

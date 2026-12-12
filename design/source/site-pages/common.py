@@ -19,7 +19,7 @@ IMG = {
 }
 
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
-         '<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&amp;family=Figtree:wght@400;500;600;700&amp;display=swap" rel="stylesheet">')
+         '<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&amp;family=Figtree:wght@400;500;600;700&amp;display=swap" rel="stylesheet">')
 
 CSS = """
 body{margin:0;background:#FDF6F3}
@@ -33,10 +33,10 @@ a{color:#7F6020}a:hover{color:#5E4718}
 .btn:active,.btn2:active{transform:scale(.98)}
 .btn:focus-visible,.btn2:focus-visible,a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #7F6020;outline-offset:2px}
 .eyebrow{font:500 15px Figtree,sans-serif;color:#7F6020;margin:0}
-.h1{margin:0;font:400 72px/1.0 Fraunces,serif;letter-spacing:-.02em;color:#4B3030}
-.h1p{margin:0;font:400 56px/1.05 Fraunces,serif;letter-spacing:-.02em;color:#4B3030}
-.h2{font:400 44px/1.08 Fraunces,serif;color:#4B3030;margin:0;letter-spacing:-.01em}
-.h3{font:400 28px/1.15 Fraunces,serif;color:#4B3030;margin:0}
+.h1{margin:0;font:500 81px/1.0 Cormorant Garamond,serif;letter-spacing:-.02em;color:#4B3030}
+.h1p{margin:0;font:500 63px/1.05 Cormorant Garamond,serif;letter-spacing:-.02em;color:#4B3030}
+.h2{font:500 49px/1.08 Cormorant Garamond,serif;color:#4B3030;margin:0;letter-spacing:-.01em}
+.h3{font:500 31px/1.15 Cormorant Garamond,serif;color:#4B3030;margin:0}
 .lede{margin:0;font-size:19px;line-height:1.55;color:#6E5050}
 .body{margin:0;font-size:16px;line-height:1.65;color:#6E5050}
 .small{font-size:13px;color:#745959}
@@ -131,7 +131,7 @@ def header(active=None, bag=0):
 <header style="border-bottom: 1px solid #EBCFCF; background: #FDF6F3">
 <div class="wrap" style="display: flex; align-items: center; gap: 24px; min-height: 76px">
 <a href="Main.dc.html" style="text-decoration: none; color: #4B3030; display: flex; flex-direction: column; line-height: 1">
-<span class="logo-name" style="font: 600 24px Fraunces, serif; letter-spacing: -.01em">The Golden Months</span>
+<span class="logo-name" style="font: 600 27px Cormorant Garamond,serif; letter-spacing: -.01em">The Golden Months</span>
 <span style="font-size: 13px; color: #7F6020; margin-top: 4px">Postpartum care, sorted</span>
 </a>
 <nav aria-label="Main" class="mainnav" style="display: flex; gap: 28px; flex: 1; justify-content: center; flex-wrap: wrap; font-weight: 500; font-size: 15px">
@@ -151,7 +151,7 @@ def header(active=None, bag=0):
 def checkout_header():
     return f'''<header style="border-bottom: 1px solid #EBCFCF; background: #FDF6F3">
 <div class="wrap" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 72px">
-<a href="Main.dc.html" style="text-decoration: none; color: #4B3030; font: 600 22px Fraunces, serif; letter-spacing: -.01em">The Golden Months</a>
+<a href="Main.dc.html" style="text-decoration: none; color: #4B3030; font: 600 25px Cormorant Garamond,serif; letter-spacing: -.01em">The Golden Months</a>
 <span style="display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: #6E5050">{ic("lock", 18)}Secure checkout</span>
 </div>
 </header>'''
@@ -160,9 +160,9 @@ def checkout_header():
 FOOTER = '''<footer style="background: #4B3030; color: #F6DFDF; padding: 56px 0 32px; font-size: 14px">
 <div class="wrap" style="display: flex; flex-direction: column; gap: 40px">
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 28px">
-<div style="display: flex; flex-direction: column; gap: 12px"><span style="font: 600 24px Fraunces, serif; color: #FDF6F3">The Golden Months</span><span>Postpartum recovery kits made for mothers, by a mother.</span></div>
+<div style="display: flex; flex-direction: column; gap: 12px"><span style="font: 600 27px Cormorant Garamond,serif; color: #FDF6F3">The Golden Months</span><span>Postpartum recovery kits made for mothers, by a mother.</span></div>
 <div style="display: flex; flex-direction: column; gap: 8px"><b style="color: #FDF6F3; font-weight: 500">Shop</b><a href="Product.dc.html" style="color: #F6DFDF">Recovery kits</a><a href="Shop.dc.html" style="color: #F6DFDF">Shop by need</a><a href="GiftAMother.dc.html" style="color: #F6DFDF">Gifts</a></div>
-<div style="display: flex; flex-direction: column; gap: 8px"><b style="color: #FDF6F3; font-weight: 500">Help</b><a href="TrackOrder.dc.html" style="color: #F6DFDF">Track my order</a><a href="Policy.dc.html" style="color: #F6DFDF">Shipping &amp; returns</a><a href="Help.dc.html" style="color: #F6DFDF">FAQs</a><a href="OurStory.dc.html" style="color: #F6DFDF">Our story</a></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><b style="color: #FDF6F3; font-weight: 500">Help</b><a href="TrackOrder.dc.html" style="color: #F6DFDF">Track my order</a><a href="Policy.dc.html" style="color: #F6DFDF">Shipping and returns</a><a href="Help.dc.html" style="color: #F6DFDF">FAQs</a><a href="OurStory.dc.html" style="color: #F6DFDF">Our story</a></div>
 <div style="display: flex; flex-direction: column; gap: 8px"><b style="color: #FDF6F3; font-weight: 500">Talk to us</b><span>WhatsApp +91 98702 54391</span><span>Mon–Sat, 10 AM to 7 PM</span><span>New Delhi 110030</span></div>
 </div>
 <div style="border-top: 1px solid #6A4A4A; padding-top: 20px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 13px"><span>© 2026 The Golden Months™</span><span><a href="Policy.dc.html" style="color: #F6DFDF">Privacy</a> · <a href="Policy.dc.html" style="color: #F6DFDF">Terms</a> · Secure payments by Razorpay · Shipping by Shiprocket</span></div>
@@ -233,12 +233,12 @@ PRODUCTS = [
     # img, need, name, price, mrp, alt
     ("basic_open", "Recovery kits", "Basic Maternity Kit", 2999, 3499, "Basic Maternity Kit, open gift box"),
     ("premium", "Recovery kits", "Premium Maternity Kit", 4499, 5100, "Premium Maternity Kit, open gift box"),
-    ("belt", "Belly &amp; core", "2-in-1 Abdominal &amp; Pelvis Support Belt", 1499, 1599, "2-in-1 support belt"),
-    ("heat", "Cramps &amp; back pain", "The Golden Months Heating Belt", 999, 1099, "Pink heating belt"),
-    ("tea", "Rest &amp; healing", "The Golden Brew Postpartum Recovery Tea", 699, 750, "The Golden Brew recovery tea tin"),
-    ("sitz", "Bathroom visits", "Epsom Salt &amp; Rose Petal Sitz Bath", 410, 499, "Sitz bath salt jar with rose petals"),
-    (None, "Bathroom visits", "Hand &amp; Facial Wipes, pack of 10", 349, 349, "hand and facial wipes"),
-    (None, "Cramps &amp; back pain", "Epsom Salt Bath Salt with Rose Petals", 310, 349, "Epsom bath salt"),
+    ("belt", "Belly and core", "2-in-1 Abdominal and Pelvis Support Belt", 1499, 1599, "2-in-1 support belt"),
+    ("heat", "Cramps and back pain", "The Golden Months Heating Belt", 999, 1099, "Pink heating belt"),
+    ("tea", "Rest and healing", "The Golden Brew Postpartum Recovery Tea", 699, 750, "The Golden Brew recovery tea tin"),
+    ("sitz", "Bathroom visits", "Epsom Salt and Rose Petal Sitz Bath", 410, 499, "Sitz bath salt jar with rose petals"),
+    (None, "Bathroom visits", "Hand and Facial Wipes, pack of 10", 349, 349, "hand and facial wipes"),
+    (None, "Cramps and back pain", "Epsom Salt Bath Salt with Rose Petals", 310, 349, "Epsom bath salt"),
 ]
 
 

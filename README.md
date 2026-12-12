@@ -22,9 +22,14 @@ Every section on every page is editable in WordPress admin:
 - **Products**: Products > edit. Name, price, photos, short description and upsells are WooCommerce's own fields; the "Product page sections" box holds the badge, kit switcher, what's inside, how to use, the numbered detail list and questions.
 - **Needs (Shop by need)**: Products > Categories. The description is the line under each need.
 - **Guides**: Guides (posts). The excerpt is the intro, the featured image is the hero, and the "Guide details" box sets the reviewer and the product shown beside the article.
-- **Form sign-ups and messages**: Leads.
+- **Form sign-ups and messages**: Leads (the prize wheel entries show the name, number, delivery date and prize).
+- **Frequently bought together**: on single products (never kits), the product page offers up to 3 more products; adding one or more gives a % off the whole order. Pick the products in "Product page sections" (empty = Linked Products > Cross-sells). Turn it on or off, and set the % and wording, in Customize > The Golden Months > Bought-together offer.
+- **Prize wheel popup**: Customize > The Golden Months > Prize wheel popup. Text, delay, and the prizes as `Label | coupon code | chance`. Each code must exist under Marketing > Coupons. It uses the same WhatsApp form as the Hospital bag list page, gives one prize per phone number, and applies the won code to the bag automatically.
+- **Coupons** (including the code printed in the kit booklet): Marketing > Coupons.
 
 First run on a new install: Appearance > Golden Months setup > "Create starter content" (or `wp gm setup`). It builds the pages from the design, menus, categories and the 8 products, and never overwrites anything that already exists.
+
+After deploying a new version, run `wp gm upgrade` (also on that setup screen). It applies content changes between versions, such as renaming "&" to "and" and adding the prize coupons, and is safe to run again.
 
 ## Plugins
 

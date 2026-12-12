@@ -120,10 +120,10 @@ function gm_block_definitions() {
 						),
 						'default' => array(
 							array( 'title' => 'Bathroom visits', 'text' => 'Peri bottle, sitz bath salt, wipes', 'cta' => '3 products →', 'url' => '/product-category/bathroom-visits/', 'dark' => false ),
-							array( 'title' => 'Bleeding & pads', 'text' => 'Maternity pads, disposable panties', 'cta' => 'In every kit →', 'url' => '/product-category/recovery-kits/', 'dark' => false ),
-							array( 'title' => 'Cramps & back pain', 'text' => 'Heating belt, Epsom bath salt', 'cta' => '2 products →', 'url' => '/product-category/cramps-back-pain/', 'dark' => false ),
-							array( 'title' => 'Belly & core', 'text' => '2-in-1 abdominal and pelvis belt', 'cta' => '1 product →', 'url' => '/product-category/belly-core/', 'dark' => false ),
-							array( 'title' => 'Rest & healing', 'text' => 'The Golden Brew recovery tea', 'cta' => '1 product →', 'url' => '/product-category/rest-healing/', 'dark' => false ),
+							array( 'title' => 'Bleeding and pads', 'text' => 'Maternity pads, disposable panties', 'cta' => 'In every kit →', 'url' => '/product-category/recovery-kits/', 'dark' => false ),
+							array( 'title' => 'Cramps and back pain', 'text' => 'Heating belt, Epsom bath salt', 'cta' => '2 products →', 'url' => '/product-category/cramps-back-pain/', 'dark' => false ),
+							array( 'title' => 'Belly and core', 'text' => '2-in-1 abdominal and pelvis belt', 'cta' => '1 product →', 'url' => '/product-category/belly-core/', 'dark' => false ),
+							array( 'title' => 'Rest and healing', 'text' => 'The Golden Brew recovery tea', 'cta' => '1 product →', 'url' => '/product-category/rest-healing/', 'dark' => false ),
 							array( 'title' => 'Not sure? Start with a kit', 'text' => 'Everything above, packed for you', 'cta' => 'Compare kits →', 'url' => '/#kits', 'dark' => true ),
 						),
 					),
@@ -467,7 +467,7 @@ function gm_block_definitions() {
 					'default' => array(
 						array( 'icon' => 'bag', 'title' => 'Track my order', 'text' => 'Live status from the courier', 'url' => '/track-order/' ),
 						array( 'icon' => 'truck', 'title' => 'Shipping', 'text' => 'Free on kits · [3–6 days: confirm]', 'url' => '/shipping-delivery/' ),
-						array( 'icon' => 'return', 'title' => 'Returns & exchanges', 'text' => 'Within 7 days of delivery', 'url' => '/returns-exchanges/' ),
+						array( 'icon' => 'return', 'title' => 'Returns and exchanges', 'text' => 'Within 7 days of delivery', 'url' => '/returns-exchanges/' ),
 						array( 'icon' => 'chat', 'title' => 'Talk to us', 'text' => 'WhatsApp, Mon–Sat, 10 AM to 7 PM', 'url' => '#contact' ),
 					),
 				),

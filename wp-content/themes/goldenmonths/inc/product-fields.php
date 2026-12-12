@@ -18,6 +18,7 @@ function gm_product_fields() {
 		'_gm_badge'           => array( 'text', __( 'Badge on the photo (e.g. Best seller)', 'goldenmonths' ) ),
 		'_gm_choices'         => array( 'products', __( '"Choose your kit" options: products to switch between (include this one)', 'goldenmonths' ) ),
 		'_gm_choice_line'     => array( 'text', __( 'Line under this product in "Choose your kit" (e.g. 7 essentials)', 'goldenmonths' ) ),
+		'_gm_bundle_with'     => array( 'products', __( '"Frequently bought together": up to 3 products offered with this one for the order discount (empty = Linked Products > Cross-sells; never shown on kits)', 'goldenmonths' ) ),
 		'_gm_inside_list'     => array( 'textarea', __( '"What\'s inside" panel: one item per line', 'goldenmonths' ) ),
 		'_gm_inside_note'     => array( 'text', __( '"What\'s inside" panel: small print (e.g. Box size 28 × 20 × 10 cm)', 'goldenmonths' ) ),
 		'_gm_how_to_use'      => array( 'textarea', __( '"How to use it" panel', 'goldenmonths' ) ),

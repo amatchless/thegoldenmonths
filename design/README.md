@@ -43,7 +43,7 @@ Note: on phone screenshots the sticky "Add to bag" bar shows partway down the pa
 ## Design system
 
 - Palette (blush pink and gold): page `#FDF6F3`, blush band `#F6DFDF`, hairline `#EBCFCF`; text cocoa `#4B3030`, `#6E5050`, muted `#745959`; gold `#C9A04E` for buttons (cocoa text, hover `#D4AE5E`) and the timeline; gold ink `#7F6020` for labels and links on light backgrounds; dark bands cocoa `#4B3030` with blush text and light gold `#D9B76A` labels. All text pairs pass 4.5:1.
-- Type: Fraunces (headings) and Figtree (body), weights 400 and 500, tabular figures for prices.
+- Type: Cormorant Garamond (headings, matching the printed booklet) and Figtree (body), weights 400 and 500, tabular figures for prices.
 - Rules: sentence-case labels (no uppercase tracked eyebrows), no italic in headlines, three text roles, 4px spacing grid, phone navigation collapses to a menu button.
 - Imagery: the client's real product photography. Illustration styles (watercolour, route map) and the homepage video were tried and dropped.
 

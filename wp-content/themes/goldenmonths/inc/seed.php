@@ -459,7 +459,7 @@ function gm_run_setup() {
 	$wa      = gm_opt( 'whatsapp' );
 	$summary = '<!-- wp:html --><div class="policy-facts"><span><b>Free</b><span class="small">delivery on kits</span></span><span><b>[3–6 days]</b><span class="small">across India [confirm]</span></span><span><b>COD</b><span class="small">on most pincodes</span></span></div><!-- /wp:html -->';
 	$policies = array(
-		'shipping-delivery' => array( 'Shipping & delivery', gm_seed_core( array(
+		'shipping-delivery' => array( 'Shipping and delivery', gm_seed_core( array(
 			array( 'raw', $summary ),
 			array( 'h2', 'Where we deliver' ),
 			array( 'p', 'We ship across India through Shiprocket and its courier partners. Check your pincode on any product page to see the delivery date and whether cash on delivery is available.' ),
@@ -471,7 +471,7 @@ function gm_run_setup() {
 			array( 'p', 'If your parcel is late or arrives damaged, message us on WhatsApp at ' . esc_html( $wa ) . ' with your order number and a photo. [Client to confirm resolution steps.]' ),
 			array( 'note', '[Legal text to be supplied or approved by the client.]' ),
 		) ) ),
-		'returns-exchanges' => array( 'Returns & exchanges', gm_seed_core( array(
+		'returns-exchanges' => array( 'Returns and exchanges', gm_seed_core( array(
 			array( 'h2', 'What you can return' ),
 			array( 'p', 'Return or exchange unopened items within 7 days of delivery. For hygiene reasons, opened pads, panties and wipes can’t be returned. [Confirm wording.]' ),
 			array( 'h2', 'How to start a return' ),
@@ -564,8 +564,8 @@ function gm_run_setup() {
 		$log
 	);
 	gm_seed_menu( 'Footer: Shop', 'footer_shop', array( array( 'Recovery kits', '/product-category/recovery-kits/' ), array( 'Shop by need', '/shop/' ), array( 'Gifts', '/gift-a-mother/' ), array( 'Our story', '/our-story/' ) ), $log );
-	gm_seed_menu( 'Footer: Help', 'footer_help', array( array( 'Track my order', '/track-order/' ), array( 'Shipping & returns', '/shipping-delivery/' ), array( 'FAQs', '/help/' ) ), $log );
-	gm_seed_menu( 'Policies', 'policies', array( array( 'Shipping & delivery', '/shipping-delivery/' ), array( 'Returns & exchanges', '/returns-exchanges/' ), array( 'Privacy policy', '/privacy-policy/' ), array( 'Terms of service', '/terms/' ) ), $log );
+	gm_seed_menu( 'Footer: Help', 'footer_help', array( array( 'Track my order', '/track-order/' ), array( 'Shipping and returns', '/shipping-delivery/' ), array( 'FAQs', '/help/' ) ), $log );
+	gm_seed_menu( 'Policies', 'policies', array( array( 'Shipping and delivery', '/shipping-delivery/' ), array( 'Returns and exchanges', '/returns-exchanges/' ), array( 'Privacy policy', '/privacy-policy/' ), array( 'Terms of service', '/terms/' ) ), $log );
 
 	// Menu links are site-relative; make them absolute for this install.
 	foreach ( array( 'primary', 'footer_shop', 'footer_help', 'policies' ) as $loc ) {
@@ -580,8 +580,114 @@ function gm_run_setup() {
 		}
 	}
 
+	$log = array_merge( $log, gm_run_upgrade() );
+
 	flush_rewrite_rules();
 	$log[] = 'Done.';
+	return $log;
+}
+
+/**
+ * Changes since the first release, safe to run any number of times
+ * (also runs at the end of setup, and as `wp gm upgrade`).
+ *
+ * @return string[] Log.
+ */
+function gm_run_upgrade() {
+	$log = array();
+
+	// 1. Client asked for "and" instead of "&" in names and titles.
+	$fix = fn( $t ) => str_replace( array( ' &amp; ', ' & ', ' \u0026 ', ' &#038; ' ), ' and ', $t );
+	if ( taxonomy_exists( 'product_cat' ) ) {
+		foreach ( get_terms( array( 'taxonomy' => 'product_cat', 'hide_empty' => false ) ) as $term ) {
+			if ( $fix( $term->name ) !== $term->name ) {
+				wp_update_term( $term->term_id, 'product_cat', array( 'name' => $fix( html_entity_decode( $term->name ) ) ) );
+				$log[] = 'Renamed category: ' . $fix( html_entity_decode( $term->name ) );
+			}
+		}
+	}
+	global $wpdb;
+	$rows = $wpdb->get_results( "SELECT ID, post_title, post_content FROM {$wpdb->posts} WHERE post_type IN ('page','product','nav_menu_item','post') AND post_status IN ('publish','private','draft') AND ( post_title LIKE '% & %' OR post_title LIKE '% &amp; %' OR post_content LIKE '% & %' OR post_content LIKE '% &amp; %' OR post_content LIKE '% \\\\u0026 %' )" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+	foreach ( $rows as $row ) {
+		$title   = $fix( $row->post_title );
+		$content = $fix( $row->post_content );
+		if ( $title !== $row->post_title || $content !== $row->post_content ) {
+			$wpdb->update( $wpdb->posts, array( 'post_title' => $title, 'post_content' => $content ), array( 'ID' => $row->ID ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			clean_post_cache( $row->ID );
+			$log[] = 'Changed "&" to "and" in: ' . $title;
+		}
+	}
+
+	// 2. Sharper photos: replace media copies made from older, smaller theme images.
+	$map = (array) get_option( 'gm_seed_media', array() );
+	foreach ( array( 'kit-open.jpg', 'basic-kit.jpg' ) as $file ) {
+		$id  = (int) ( $map[ $file ] ?? 0 );
+		$src = GM_DIR . '/assets/img/' . $file;
+		$dst = $id ? get_attached_file( $id ) : '';
+		$meta = $id ? wp_get_attachment_metadata( $id ) : array();
+		$size = file_exists( $src ) ? wp_getimagesize( $src ) : false;
+		if ( $dst && $size && ! empty( $meta['width'] ) && (int) $meta['width'] < (int) $size[0] ) {
+			require_once ABSPATH . 'wp-admin/includes/image.php';
+			copy( $src, $dst );
+			wp_update_attachment_metadata( $id, wp_generate_attachment_metadata( $id, $dst ) );
+			$log[] = 'Replaced photo with a sharper copy: ' . $file;
+		}
+	}
+
+	if ( ! class_exists( 'WooCommerce' ) ) {
+		return $log;
+	}
+
+	// 3. "Frequently bought together" suggestions for the single products.
+	$pairs = array(
+		'abdominal-pelvis-support-belt' => array( 'heating-belt', 'golden-brew-recovery-tea' ),
+		'golden-brew-recovery-tea'      => array( 'sitz-bath-salt', 'heating-belt' ),
+		'heating-belt'                  => array( 'epsom-bath-salt', 'golden-brew-recovery-tea' ),
+		'sitz-bath-salt'                => array( 'hand-facial-wipes', 'golden-brew-recovery-tea' ),
+		'epsom-bath-salt'               => array( 'heating-belt', 'sitz-bath-salt' ),
+		'hand-facial-wipes'             => array( 'sitz-bath-salt', 'golden-brew-recovery-tea' ),
+	);
+	foreach ( $pairs as $slug => $with ) {
+		$p = get_page_by_path( $slug, OBJECT, 'product' );
+		if ( ! $p || get_post_meta( $p->ID, '_gm_bundle_with', true ) ) {
+			continue;
+		}
+		$ids = array_values( array_filter( array_map( fn( $s ) => ( $q = get_page_by_path( $s, OBJECT, 'product' ) ) ? $q->ID : 0, $with ) ) );
+		if ( $ids ) {
+			update_post_meta( $p->ID, '_gm_bundle_with', $ids );
+			$log[] = 'Set "Frequently bought together" for: ' . get_the_title( $p );
+		}
+	}
+
+	// 4. Coupons for the prize wheel, and a draft for the booklet code.
+	$kits = get_term_by( 'slug', sanitize_title( gm_opt( 'bundle_kit_cat' ) ), 'product_cat' );
+	$coupons = array(
+		'TGM5'   => array( 'percent', 5, 'Prize wheel: 5% off', 'publish' ),
+		'TGM10'  => array( 'percent', 10, 'Prize wheel: 10% off', 'publish' ),
+		'TGM15'  => array( 'percent', 15, 'Prize wheel: 15% off', 'publish' ),
+		'TGM250' => array( 'fixed_cart', 250, 'Prize wheel: ₹250 off kits', 'publish' ),
+		'BOOKLET' => array( 'percent', 10, 'Code printed in the kit booklet. Change the code and amount to match the booklet, then Publish.', 'draft' ),
+	);
+	foreach ( $coupons as $code => $c ) {
+		if ( $wpdb->get_var( $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE post_type = 'shop_coupon' AND post_status <> 'trash' AND post_title = %s", $code ) ) ) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			continue;
+		}
+		$coupon = new WC_Coupon();
+		$coupon->set_code( $code );
+		$coupon->set_discount_type( $c[0] );
+		$coupon->set_amount( $c[1] );
+		$coupon->set_description( $c[2] );
+		$coupon->set_usage_limit_per_user( 1 );
+		if ( 'TGM250' === $code && $kits ) {
+			$coupon->set_product_categories( array( $kits->term_id ) );
+		}
+		$coupon->save();
+		if ( 'draft' === $c[3] ) {
+			wp_update_post( array( 'ID' => $coupon->get_id(), 'post_status' => 'draft' ) );
+		}
+		$log[] = 'Created coupon: ' . $code . ( 'draft' === $c[3] ? ' (draft)' : '' );
+	}
+
 	return $log;
 }
 
@@ -593,6 +699,15 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
 				WP_CLI::log( $line );
 			}
 			WP_CLI::success( 'Starter content ready.' );
+		}
+	);
+	WP_CLI::add_command(
+		'gm upgrade',
+		function () {
+			foreach ( gm_run_upgrade() as $line ) {
+				WP_CLI::log( $line );
+			}
+			WP_CLI::success( 'Up to date.' );
 		}
 	);
 }

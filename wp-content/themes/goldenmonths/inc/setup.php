@@ -51,10 +51,10 @@ add_action(
 );
 
 /**
- * Google Fonts: Fraunces for headings, Figtree for text.
+ * Google Fonts: Cormorant Garamond for headings (matches the printed booklet), Figtree for text.
  */
 function gm_fonts_url() {
-	return 'https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Figtree:wght@400;500;600&display=swap';
+	return 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Figtree:wght@400;500;600&display=swap';
 }
 
 add_action(
@@ -81,6 +81,7 @@ add_action(
 				'ajax'      => admin_url( 'admin-ajax.php' ),
 				'nonce'     => wp_create_nonce( 'gm_site' ),
 				'currency'  => function_exists( 'get_woocommerce_currency' ) ? get_woocommerce_currency() : 'INR',
+				'currencySymbol' => function_exists( 'get_woocommerce_currency_symbol' ) ? html_entity_decode( get_woocommerce_currency_symbol() ) : '₹',
 				'cartUrl'   => function_exists( 'wc_get_cart_url' ) ? wc_get_cart_url() : '',
 				'pincode'   => array(
 					'ok'      => gm_opt( 'pincode_ok' ),

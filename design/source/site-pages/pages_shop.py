@@ -2,7 +2,7 @@ from common import *
 
 
 def shop():
-    needs = ["All products", "Recovery kits", "Bathroom visits", "Bleeding &amp; pads", "Cramps &amp; back pain", "Belly &amp; core", "Rest &amp; healing"]
+    needs = ["All products", "Recovery kits", "Bathroom visits", "Bleeding and pads", "Cramps and back pain", "Belly and core", "Rest and healing"]
     pills = "".join(f'<a href="#" class="pill{" on" if i == 0 else ""}"{" aria-current=\"true\"" if i == 0 else ""}>{n}</a>' for i, n in enumerate(needs))
     grid = lambda ids: '<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 32px 20px">' + "".join(P(i) for i in ids) + '</div>'
 
@@ -44,16 +44,16 @@ def shop():
 <img src="{IMG["kit_note"]}" alt="Basic Kit open, with the gift note inside the lid" style="display: block; flex: 1 1 420px; min-width: 0; height: 320px; object-fit: cover">
 <div style="flex: 1 1 380px; min-width: 0; padding: 40px; display: flex; flex-direction: column; gap: 16px; justify-content: center; box-sizing: border-box">
 <span style="font-size: 15px; font-weight: 500; color: #D9B76A">Not sure where to start?</span>
-<span style="font: 400 36px/1.1 Fraunces, serif">Get a kit. It covers every need on this page.</span>
+<span style="font: 500 40px/1.1 Cormorant Garamond,serif">Get a kit. It covers every need on this page.</span>
 <span style="font-size: 16px; color: #F6DFDF">Basic Kit from ₹2,999 · Premium Kit ₹4,499 · both gift-boxed</span>
 <span class="btn" style="align-self: flex-start">Compare kits</span>
 </div>
 </a>
 
 {group("Bathroom visits", "For the first tender trips after delivery: gentle cleansing and soothing soaks.", [5, 6], "2 products")}
-{group("Cramps &amp; back pain", "Warmth and a slow soak for after-birth cramps and a sore back.", [3, 7], "2 products")}
-{group("Belly &amp; core", "Support while your core finds its strength again.", [2], "1 product")}
-{group("Rest &amp; healing", "A warm daily ritual for the weeks you’re rebuilding.", [4], "1 product")}
+{group("Cramps and back pain", "Warmth and a slow soak for after-birth cramps and a sore back.", [3, 7], "2 products")}
+{group("Belly and core", "Support while your core finds its strength again.", [2], "1 product")}
+{group("Rest and healing", "A warm daily ritual for the weeks you’re rebuilding.", [4], "1 product")}
 
 <section style="background: #F6DFDF; border-radius: 28px; padding: 40px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between">
 <div style="display: flex; flex-direction: column; gap: 8px; max-width: 560px"><h2 class="h3">Bleeding and pads</h2><p class="body">Maternity pads and disposable panties come in every kit. We don’t sell them on their own yet.</p></div>
@@ -87,7 +87,7 @@ def product():
         f'<button aria-label="Show photo {i+1}: {a}" style="padding: 0; border: {"2px solid #7F6020" if i == 0 else "1px solid #EBCFCF"}; border-radius: 12px; overflow: hidden; background: #F6DFDF; height: 96px; cursor: pointer; min-width: 0"><img src="{IMG[k]}" alt="" style="display: block; width: 100%; height: 100%; object-fit: cover"></button>'
         for i, (k, a) in enumerate(thumbs))
     inside = "".join(
-        f'<li style="display: flex; gap: 16px; padding: 16px 0; border-bottom: 1px solid #EBCFCF"><span style="font: 400 24px/1 Fraunces, serif; color: #7F6020; width: 32px; flex: none">{i+1}</span><span style="display: flex; flex-direction: column; gap: 4px"><b style="font-weight: 500; font-size: 16px">{n}</b><span style="font-size: 15px; color: #6E5050; line-height: 1.55">{d}</span></span></li>'
+        f'<li style="display: flex; gap: 16px; padding: 16px 0; border-bottom: 1px solid #EBCFCF"><span style="font: 500 27px/1 Cormorant Garamond,serif; color: #7F6020; width: 32px; flex: none">{i+1}</span><span style="display: flex; flex-direction: column; gap: 4px"><b style="font-weight: 500; font-size: 16px">{n}</b><span style="font-size: 15px; color: #6E5050; line-height: 1.55">{d}</span></span></li>'
         for i, (n, d) in enumerate(BASIC_ITEMS))
     review = '''<figure style="margin: 0; background: #FFFFFF; border: 1px solid #EBCFCF; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 12px"><span class="small">[Star rating] · [Date]</span><b style="font: 500 17px Figtree, sans-serif">[Review headline]</b><blockquote style="margin: 0; font-size: 15px; line-height: 1.6; color: #6E5050">[Real buyer review, pulled from WooCommerce reviews]</blockquote><figcaption class="small">[Name] · Verified buyer</figcaption></figure>'''
     return f'''{header("Recovery kits")}
@@ -171,7 +171,7 @@ def product():
 <div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
 <p class="eyebrow">Reviews</p>
 <h2 class="h2">What mothers say</h2>
-<span style="font: 400 56px/1 Fraunces, serif">[4.x]</span>
+<span style="font: 500 63px/1 Cormorant Garamond,serif">[4.x]</span>
 <span class="small">[Star rating] · based on [N] verified reviews</span>
 <a href="#" class="btn2" style="align-self: flex-start">Write a review</a>
 <p class="small" style="margin: 0">Only buyers can review. Reviews come from WooCommerce and show the verified buyer label.</p>
@@ -236,7 +236,7 @@ def cart():
 <div style="background: #F6DFDF; border-radius: 16px; padding: 16px 20px; display: flex; gap: 12px; align-items: center; font-size: 15px"><span style="color: #7F6020; display: flex">{ic("truck")}</span>Your kit ships free. [Delivery estimate appears after pincode]</div>
 <ul style="list-style: none; margin: 0; padding: 0; border-top: 1px solid #EBCFCF">
 {line_item(IMG["basic_open"], "Basic Maternity Kit", "7 essentials · gift-boxed", 2999, 3499, 1, "Basic Maternity Kit")}
-{line_item(IMG["heat"], "The Golden Months Heating Belt", "Cramps &amp; back pain", 999, 1099, 1, "Pink heating belt")}
+{line_item(IMG["heat"], "The Golden Months Heating Belt", "Cramps and back pain", 999, 1099, 1, "Pink heating belt")}
 </ul>
 
 <div class="card" style="display: flex; flex-direction: column; gap: 4px; background: #FDF6F3">
@@ -395,12 +395,12 @@ def confirmed():
 <div style="display: flex; flex-wrap: wrap; gap: 24px">
 <div style="flex: 1 1 380px; min-width: 0; background: #4B3030; color: #FDF6F3; border-radius: 28px; padding: 32px; display: flex; flex-direction: column; gap: 12px">
 <span style="font-size: 15px; font-weight: 500; color: #D9B76A">Save your details</span>
-<span style="font: 400 28px/1.15 Fraunces, serif">Create an account to track this order and reorder in one tap</span>
+<span style="font: 500 31px/1.15 Cormorant Garamond,serif">Create an account to track this order and reorder in one tap</span>
 <form style="display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-end; margin-top: 8px"><label class="field" style="flex: 1 1 200px; color: #FDF6F3">Choose a password<input class="input" type="password" style="border: 0"></label><button class="btn" type="submit">Create account</button></form>
 </div>
 <div style="flex: 1 1 380px; min-width: 0; border: 1px solid #EBCFCF; border-radius: 28px; padding: 32px; display: flex; flex-direction: column; gap: 12px">
 <span class="eyebrow">While you wait</span>
-<span style="font: 400 28px/1.15 Fraunces, serif">How to take a sitz bath after delivery</span>
+<span style="font: 500 31px/1.15 Cormorant Garamond,serif">How to take a sitz bath after delivery</span>
 <p class="body" style="font-size: 15px">A 4-minute read on one of the simplest things that helps.</p>
 <a href="GuidePost.dc.html" class="btn2" style="align-self: flex-start">Read the guide</a>
 </div>

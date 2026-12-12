@@ -62,8 +62,9 @@ add_action(
  * @param string $title   Title.
  * @param array  $fields  Label => value.
  * @param string $source  Form name.
+ * @param array  $meta    Extra post meta.
  */
-function gm_store_lead( $title, $fields, $source ) {
+function gm_store_lead( $title, $fields, $source, $meta = array() ) {
 	$body = '';
 	foreach ( $fields as $label => $value ) {
 		if ( '' !== $value ) {
@@ -80,6 +81,11 @@ function gm_store_lead( $title, $fields, $source ) {
 	);
 	if ( $id && ! is_wp_error( $id ) ) {
 		update_post_meta( $id, '_gm_source', $source );
+		foreach ( $meta as $k => $v ) {
+			if ( '' !== $v ) {
+				update_post_meta( $id, $k, $v );
+			}
+		}
 	}
 	$to = gm_opt( 'lead_email' ) ? gm_opt( 'lead_email' ) : get_option( 'admin_email' );
 	wp_mail( $to, sprintf( '[%s] %s', get_bloginfo( 'name' ), $title ), $body );
@@ -91,10 +97,11 @@ function gm_store_lead( $title, $fields, $source ) {
  *
  * @param bool   $ok      Success.
  * @param string $message Message.
+ * @param array  $extra   More data for the site script.
  */
-function gm_form_done( $ok, $message ) {
+function gm_form_done( $ok, $message, $extra = array() ) {
 	if ( wp_doing_ajax() || ( isset( $_SERVER['HTTP_ACCEPT'] ) && false !== strpos( sanitize_text_field( wp_unslash( $_SERVER['HTTP_ACCEPT'] ) ), 'application/json' ) ) ) {
-		wp_send_json( array( 'ok' => $ok, 'message' => $message ), $ok ? 200 : 400 );
+		wp_send_json( array_merge( $extra, array( 'ok' => $ok, 'message' => $message ) ), $ok ? 200 : 400 );
 	}
 	$back = wp_get_referer() ? wp_get_referer() : home_url( '/' );
 	wp_safe_redirect( add_query_arg( 'gm_form', $ok ? 'sent' : 'error', $back ) );
@@ -132,16 +139,36 @@ $gm_lead_handler = function () {
 	if ( strlen( preg_replace( '/\D/', '', $phone ) ) < 10 ) {
 		gm_form_done( false, __( 'Please enter a 10-digit mobile number.', 'goldenmonths' ) );
 	}
-	$due = sanitize_text_field( wp_unslash( $_POST['due_date'] ?? '' ) ); // phpcs:ignore WordPress.Security.NonceVerification
+	// phpcs:disable WordPress.Security.NonceVerification -- checked in gm_form_ok().
+	$due    = sanitize_text_field( wp_unslash( $_POST['due_date'] ?? '' ) );
+	$name   = sanitize_text_field( wp_unslash( $_POST['name'] ?? '' ) );
+	$source = sanitize_key( wp_unslash( $_POST['source'] ?? 'checklist' ) );
+	// phpcs:enable
+	$prize = null;
+	if ( 'popup' === $source ) {
+		if ( ! $name || ! $due ) {
+			gm_form_done( false, __( 'Please fill in your name and delivery date.', 'goldenmonths' ) );
+		}
+		$prize = gm_popup_prize_for( $phone );
+	}
 	gm_store_lead(
-		sprintf( /* translators: %s: phone */ __( 'Checklist request from %s', 'goldenmonths' ), $phone ),
+		$prize
+			? sprintf( /* translators: 1: name, 2: phone */ __( 'Prize wheel: %1$s, %2$s', 'goldenmonths' ), $name, $phone )
+			: sprintf( /* translators: %s: phone */ __( 'Checklist request from %s', 'goldenmonths' ), trim( $name . ' ' . $phone ) ),
 		array(
+			__( 'Name', 'goldenmonths' )     => $name,
 			__( 'WhatsApp', 'goldenmonths' ) => $phone,
 			__( 'Due date', 'goldenmonths' ) => $due,
+			__( 'Prize', 'goldenmonths' )    => $prize ? $prize['label'] . ' (' . $prize['code'] . ')' : '',
 			__( 'Page', 'goldenmonths' )     => wp_get_referer(),
 		),
-		sanitize_key( wp_unslash( $_POST['source'] ?? 'checklist' ) ) // phpcs:ignore WordPress.Security.NonceVerification
+		$source,
+		array( '_gm_phone' => gm_phone_key( $phone ), '_gm_prize' => $prize ? $prize['index'] : '' )
 	);
+	if ( $prize ) {
+		gm_popup_remember_code( $prize['code'] );
+		gm_form_done( true, __( 'Thank you.', 'goldenmonths' ), array( 'prize' => $prize ) );
+	}
 	gm_form_done( true, __( 'Thank you. We’ll send the list on WhatsApp shortly.', 'goldenmonths' ) );
 };
 add_action( 'admin_post_gm_lead', $gm_lead_handler );

@@ -166,7 +166,7 @@ def track():
 <span class="small">Delivering to Priya Sharma, New Delhi 110017</span>
 </div>
 <div style="background: #4B3030; color: #FDF6F3; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
-<b style="font: 400 24px/1.2 Fraunces, serif; font-weight: 400">Something not right?</b>
+<b style="font: 500 27px/1.2 Cormorant Garamond,serif; font-weight: 400">Something not right?</b>
 <span style="font-size: 15px; color: #F6DFDF">Late, damaged or wrong item: message us and we’ll sort it out.</span>
 <a href="Help.dc.html" class="btn" style="align-self: flex-start">{ic("chat", 20)}WhatsApp us</a>
 </div>
