@@ -46,6 +46,7 @@ add_action(
 		);
 
 		add_image_size( 'gm-card', 600, 750, true );
+		add_image_size( 'gm-card-sm', 320, 400, true ); // Smaller copy for card srcset on phones.
 		add_image_size( 'gm-wide', 1400, 0, false );
 	}
 );

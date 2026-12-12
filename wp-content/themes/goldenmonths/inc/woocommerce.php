@@ -46,7 +46,7 @@ function gm_bag_suggestions() {
 	echo '<section class="bag-suggest stack-16"><h2 class="h3">' . esc_html( gm_opt( 'bag_suggest_title' ) ) . '</h2><ul class="bag-suggest-list">';
 	foreach ( $out as $p ) {
 		echo '<li class="card bag-suggest-item">';
-		echo '<a class="bag-suggest-img" href="' . esc_url( $p->get_permalink() ) . '" tabindex="-1" aria-hidden="true">' . $p->get_image( 'thumbnail' ) . '</a>'; // phpcs:ignore WordPress.Security.EscapeOutput
+		echo '<a class="bag-suggest-img" href="' . esc_url( $p->get_permalink() ) . '" tabindex="-1" aria-hidden="true">' . $p->get_image( 'thumbnail', array( 'sizes' => '80px' ) ) . '</a>'; // phpcs:ignore WordPress.Security.EscapeOutput
 		echo '<span class="stack-4 bag-suggest-text"><a class="bag-name" href="' . esc_url( $p->get_permalink() ) . '">' . esc_html( $p->get_name() ) . '</a>';
 		$line = wp_strip_all_tags( $p->get_short_description() );
 		if ( $line ) {
@@ -197,7 +197,7 @@ function gm_product_card( $product, $args = array() ) {
 	$label = $args['category'] ?? gm_product_need_label( $product );
 	$url   = $product->get_permalink();
 	$img   = $product->get_image_id()
-		? wp_get_attachment_image( $product->get_image_id(), 'gm-card', false, array( 'class' => 'card-img', 'alt' => $product->get_name() ) )
+		? wp_get_attachment_image( $product->get_image_id(), 'gm-card', false, array( 'class' => 'card-img', 'alt' => $product->get_name(), 'sizes' => '(max-width: 700px) 50vw, 300px' ) )
 		: '<span class="card-img ph">' . esc_html__( 'Photo coming soon', 'goldenmonths' ) . '</span>';
 	$badge = get_post_meta( $product->get_id(), '_gm_badge', true );
 	$count = $product->get_review_count();
@@ -573,7 +573,7 @@ add_filter(
 		if ( ! is_checkout() || empty( $item['data'] ) ) {
 			return $name;
 		}
-		return '<span class="co-item"><span class="co-thumb">' . $item['data']->get_image( 'thumbnail' ) . '<span class="co-qty">' . (int) $item['quantity'] . '</span></span><span class="co-name">' . $name . '</span></span>';
+		return '<span class="co-item"><span class="co-thumb">' . $item['data']->get_image( 'thumbnail', array( 'sizes' => '56px' ) ) . '<span class="co-qty">' . (int) $item['quantity'] . '</span></span><span class="co-name">' . $name . '</span></span>';
 	},
 	10,
 	2
@@ -702,3 +702,13 @@ function gm_bag_review() {
 	return '<figure class="bag-quote">' . gm_stars( 5 ) . '<blockquote>' . esc_html( wp_trim_words( $c->comment_content, 22 ) ) . '</blockquote><figcaption class="small">' . esc_html( $c->comment_author . ' · ' . get_the_title( $c->comment_post_ID ) ) . '</figcaption></figure>';
 }
 add_filter( 'woocommerce_price_trim_zeros', '__return_true' );
+
+// Speed: new uploads and their resized copies are saved as WebP (about half the size of JPEG).
+add_filter(
+	'image_editor_output_format',
+	function ( $formats ) {
+		$formats['image/jpeg'] = 'image/webp';
+		$formats['image/png']  = 'image/webp';
+		return $formats;
+	}
+);

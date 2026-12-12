@@ -88,7 +88,7 @@ function gm_bundle_box( $product ) {
 				<li class="bundle-item">
 					<label class="bundle-row">
 						<input type="checkbox" name="gm_bundle_ids[]" value="<?php echo (int) $p->get_id(); ?>" data-price="<?php echo esc_attr( wc_get_price_to_display( $p ) ); ?>" data-gm-item="<?php echo esc_attr( gm_item_json( $p ) ); ?>"<?php echo $main ? ' checked disabled' : ''; ?>>
-						<?php echo $p->get_image( 'thumbnail', array( 'class' => 'bundle-img', 'alt' => '' ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+						<?php echo $p->get_image( 'thumbnail', array( 'class' => 'bundle-img', 'alt' => '', 'sizes' => '72px' ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 						<span class="bundle-name">
 							<?php echo $main ? '<span class="small">' . esc_html__( 'This item:', 'goldenmonths' ) . '</span> ' : ''; ?><?php echo esc_html( $p->get_name() ); ?>
 							<span class="price"><?php echo wp_kses_post( gm_product_price_html( $p ) ); ?></span>

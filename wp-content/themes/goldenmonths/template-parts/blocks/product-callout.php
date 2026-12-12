@@ -19,7 +19,7 @@ $title = $a['title'] ? $a['title'] : $product->get_name();
 $text  = $a['text'] ? $a['text'] : wp_strip_all_tags( $product->get_short_description() );
 ?>
 <aside class="callout">
-	<?php echo $product->get_image( 'thumbnail', array( 'class' => 'callout-img', 'alt' => '' ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+	<?php echo $product->get_image( 'thumbnail', array( 'class' => 'callout-img', 'alt' => '', 'sizes' => '72px' ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 	<span class="callout-body">
 		<b><a href="<?php echo esc_url( $product->get_permalink() ); ?>"><?php echo esc_html( $title ); ?></a></b>
 		<span class="small"><?php echo esc_html( $text ); ?> <?php echo wp_kses_post( gm_product_price_html( $product ) ); ?></span>
