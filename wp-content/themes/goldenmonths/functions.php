@@ -26,4 +26,5 @@ if ( class_exists( 'WooCommerce' ) ) {
 	require GM_DIR . '/inc/woocommerce.php';
 	require GM_DIR . '/inc/product-fields.php';
 	require GM_DIR . '/inc/bundle.php';
+	require GM_DIR . '/inc/catalog.php';
 }

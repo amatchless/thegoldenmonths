@@ -268,3 +268,17 @@ ul.woocommerce-order-overview li strong { display: block; color: var(--cocoa); f
 .bundle-total b { font-size: 20px; font-weight: 500; }
 .bundle .btn[disabled] { opacity: .55; cursor: not-allowed; }
 @media (max-width: 700px) { .bundle-foot .btn { width: 100%; } }
+
+/* Product details and size chart */
+.spec { margin: 0; display: grid; gap: 0; }
+.spec > div { display: grid; grid-template-columns: minmax(110px, 38%) 1fr; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); }
+.spec > div:first-child { border-top: 0; }
+.spec dt { color: var(--muted); font-size: 14px; }
+.spec dd { margin: 0; color: var(--cocoa); font-size: 15px; }
+.size-chart { width: 100%; height: auto; border-radius: var(--r-sm); }
+.variations { width: 100%; border: 0; margin: 0 0 12px; }
+.variations th, .variations td { display: block; padding: 0; text-align: left; border: 0; }
+.variations label { font-size: 14px; font-weight: 500; color: var(--cocoa); display: block; margin-bottom: 8px; }
+.variations select { min-height: 48px; width: 100%; max-width: 320px; border: 1px solid var(--line-strong); border-radius: 12px; padding: 0 16px; background: var(--white); color: var(--cocoa); font: 400 16px var(--sans); }
+.reset_variations { font-size: 13px; color: var(--ink); margin-left: 8px; }
+.single_variation_wrap .woocommerce-variation-price { margin-bottom: 8px; }

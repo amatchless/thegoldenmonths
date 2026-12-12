@@ -29,6 +29,8 @@ Every section on every page is editable in WordPress admin:
 
 First run on a new install: Appearance > Golden Months setup > "Create starter content" (or `wp gm setup`). It builds the pages from the design, menus, categories and the 8 products, and never overwrites anything that already exists.
 
+The full catalogue from the current store (10 products with prices, sizes, product details and all photos) is in `inc/seed/catalog.json`; `wp gm import-catalog` creates missing products and updates the rest. Kits keep the photos chosen for the design.
+
 After deploying a new version, run `wp gm upgrade` (also on that setup screen). It applies content changes between versions, such as renaming "&" to "and" and adding the prize coupons, and is safe to run again.
 
 ## Plugins

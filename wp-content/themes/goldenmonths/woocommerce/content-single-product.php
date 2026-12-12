@@ -135,6 +135,20 @@ $gm_price   = (float) wc_get_price_to_display( $product );
 						<?php if ( $product->get_description() ) : ?>
 							<details class="acc"<?php echo $gm_inside ? '' : ' open'; ?>><summary><?php esc_html_e( 'About this product', 'goldenmonths' ); ?></summary><div class="acc-body"><?php the_content(); ?></div></details>
 						<?php endif; ?>
+						<?php
+						$gm_details = array_filter( $product->get_attributes(), fn( $a ) => $a->get_visible() && ! $a->get_variation() );
+						if ( $gm_details ) :
+							?>
+							<details class="acc"><summary><?php esc_html_e( 'Product details', 'goldenmonths' ); ?></summary><div class="acc-body"><dl class="spec">
+								<?php foreach ( $gm_details as $gm_a ) : ?>
+									<div><dt><?php echo esc_html( wc_attribute_label( $gm_a->get_name() ) ); ?></dt><dd><?php echo esc_html( implode( ', ', $gm_a->get_options() ) ); ?></dd></div>
+								<?php endforeach; ?>
+							</dl></div></details>
+						<?php endif; ?>
+						<?php $gm_chart = (int) get_post_meta( $gm_id, '_gm_size_chart', true ); ?>
+						<?php if ( $gm_chart ) : ?>
+							<details class="acc"><summary><?php esc_html_e( 'Size chart', 'goldenmonths' ); ?></summary><div class="acc-body"><?php echo wp_get_attachment_image( $gm_chart, 'large', false, array( 'class' => 'size-chart', 'loading' => 'lazy' ) ); ?></div></details>
+						<?php endif; ?>
 						<?php if ( $gm_howto ) : ?>
 							<details class="acc"><summary><?php esc_html_e( 'How to use it', 'goldenmonths' ); ?></summary><div class="acc-body"><?php echo wp_kses_post( wpautop( $gm_howto ) ); ?></div></details>
 						<?php endif; ?>

@@ -21,6 +21,7 @@ function gm_product_fields() {
 		'_gm_bundle_with'     => array( 'products', __( '"Frequently bought together": up to 3 products offered with this one for the order discount (empty = Linked Products > Cross-sells; never shown on kits)', 'goldenmonths' ) ),
 		'_gm_inside_list'     => array( 'textarea', __( '"What\'s inside" panel: one item per line', 'goldenmonths' ) ),
 		'_gm_inside_note'     => array( 'text', __( '"What\'s inside" panel: small print (e.g. Box size 28 × 20 × 10 cm)', 'goldenmonths' ) ),
+		'_gm_size_chart'      => array( 'image', __( '"Size chart" panel: image (for products with sizes)', 'goldenmonths' ) ),
 		'_gm_how_to_use'      => array( 'textarea', __( '"How to use it" panel', 'goldenmonths' ) ),
 		'_gm_detail_eyebrow'  => array( 'text', __( 'Detail section: small label', 'goldenmonths' ) ),
 		'_gm_detail_heading'  => array( 'text', __( 'Detail section: heading', 'goldenmonths' ) ),

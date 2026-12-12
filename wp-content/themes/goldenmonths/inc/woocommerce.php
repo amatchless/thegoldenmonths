@@ -54,7 +54,8 @@ function gm_product_price_html( $product ) {
 	if ( $product->is_type( 'variable' ) ) {
 		$min = $product->get_variation_price( 'min', true );
 		$max = $product->get_variation_price( 'max', true );
-		$out = '<b class="price-now">' . esc_html( gm_money( $min ) ) . '</b>';
+		$reg = $product->get_variation_regular_price( 'min', true );
+		$out = gm_price_pair( gm_money( $min ), ( $product->is_on_sale() && $reg > $min ) ? gm_money( $reg ) : '' );
 		if ( $min !== $max ) {
 			$out = '<span class="small">' . esc_html__( 'From', 'goldenmonths' ) . '</span> ' . $out;
 		}
@@ -100,7 +101,7 @@ function gm_add_to_cart_button( $product, $class = 'btn2', $label = '' ) {
 		return '<span class="' . esc_attr( $class ) . ' is-disabled" aria-disabled="true">' . esc_html__( 'Sold out', 'goldenmonths' ) . '</span>';
 	}
 	if ( ! $product->is_type( 'simple' ) || ! $product->is_purchasable() ) {
-		return '<a class="' . esc_attr( $class ) . '" href="' . esc_url( $product->get_permalink() ) . '">' . esc_html__( 'Choose options', 'goldenmonths' ) . '</a>';
+		return '<a class="' . esc_attr( $class ) . '" href="' . esc_url( $product->get_permalink() ) . '">' . ( $product->is_type( 'variable' ) ? esc_html__( 'Choose size', 'goldenmonths' ) : esc_html__( 'Choose options', 'goldenmonths' ) ) . '</a>';
 	}
 	return sprintf(
 		'<a href="%1$s" data-quantity="1" data-product_id="%2$d" data-product_sku="%3$s" data-gm-item="%4$s" class="%5$s add_to_cart_button ajax_add_to_cart" aria-label="%6$s" rel="nofollow">%7$s</a>',

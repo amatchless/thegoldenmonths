@@ -119,9 +119,9 @@ function gm_block_definitions() {
 							'dark'  => array( 'type' => 'toggle', 'label' => 'Dark tile', 'default' => false ),
 						),
 						'default' => array(
-							array( 'title' => 'Bathroom visits', 'text' => 'Peri bottle, sitz bath salt, wipes', 'cta' => '3 products →', 'url' => '/product-category/bathroom-visits/', 'dark' => false ),
+							array( 'title' => 'Bathroom visits', 'text' => 'Sitz bath salt, hand and face wipes, bed bath wipes', 'cta' => '3 products →', 'url' => '/product-category/bathroom-visits/', 'dark' => false ),
 							array( 'title' => 'Bleeding and pads', 'text' => 'Maternity pads, disposable panties', 'cta' => 'In every kit →', 'url' => '/product-category/recovery-kits/', 'dark' => false ),
-							array( 'title' => 'Cramps and back pain', 'text' => 'Heating belt, Epsom bath salt', 'cta' => '2 products →', 'url' => '/product-category/cramps-back-pain/', 'dark' => false ),
+							array( 'title' => 'Cramps and back pain', 'text' => 'Heating belt, cramp relief roll-on, Epsom bath salt', 'cta' => '3 products →', 'url' => '/product-category/cramps-back-pain/', 'dark' => false ),
 							array( 'title' => 'Belly and core', 'text' => '2-in-1 abdominal and pelvis belt', 'cta' => '1 product →', 'url' => '/product-category/belly-core/', 'dark' => false ),
 							array( 'title' => 'Rest and healing', 'text' => 'The Golden Brew recovery tea', 'cta' => '1 product →', 'url' => '/product-category/rest-healing/', 'dark' => false ),
 							array( 'title' => 'Not sure? Start with a kit', 'text' => 'Everything above, packed for you', 'cta' => 'Compare kits →', 'url' => '/#kits', 'dark' => true ),
