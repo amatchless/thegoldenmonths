@@ -1,0 +1,17 @@
+# The repo mirrors the WordPress folder (public_html/thegoldenmonths) but only
+# tracks our own code. WordPress core, plugins, uploads and wp-config.php stay
+# on the server only, so no passwords or keys ever reach this public repo.
+/*
+!/.gitignore
+!/.cpanel.yml
+!/.github/
+!/README.md
+!/design/
+!/deploy/
+!/wp-content/
+/wp-content/*
+!/wp-content/themes/
+/wp-content/themes/*
+!/wp-content/themes/goldenmonths/
+.DS_Store
+node_modules/

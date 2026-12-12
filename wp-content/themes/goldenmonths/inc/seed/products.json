@@ -1,0 +1,192 @@
+{
+ "categories": [
+  {
+   "slug": "recovery-kits",
+   "name": "Recovery kits",
+   "desc": "Everything for the first six weeks, packed in one gift box.",
+   "order": 0
+  },
+  {
+   "slug": "bathroom-visits",
+   "name": "Bathroom visits",
+   "desc": "For the first tender trips after delivery: gentle cleansing and soothing soaks.",
+   "order": 1
+  },
+  {
+   "slug": "cramps-back-pain",
+   "name": "Cramps and back pain",
+   "desc": "Warmth and a slow soak for after-birth cramps and a sore back.",
+   "order": 2
+  },
+  {
+   "slug": "belly-core",
+   "name": "Belly and core",
+   "desc": "Support while your core finds its strength again.",
+   "order": 3
+  },
+  {
+   "slug": "rest-healing",
+   "name": "Rest and healing",
+   "desc": "A warm daily ritual for the weeks you’re rebuilding.",
+   "order": 4
+  }
+ ],
+ "products": [
+  {
+   "key": "basic",
+   "name": "Basic Maternity Kit",
+   "slug": "basic-maternity-kit",
+   "price": 2999,
+   "mrp": 3499,
+   "cats": [
+    "recovery-kits"
+   ],
+   "images": [
+    "basic-kit.jpg",
+    "kit-open.jpg",
+    "kit-flatlay.jpg",
+    "gift-box.jpg"
+   ],
+   "sales": 40,
+   "featured": true,
+   "short": "The 7 essentials for your first weeks home, packed in one gift box. Less to figure out, more time to rest.",
+   "desc": "<p>Why choose the Basic Maternity Kit? 7 curated postpartum essentials. Designed for new mothers. Hygiene and comfort focused. Convenient for the first weeks after delivery. Helps simplify everyday postpartum care. Thoughtfully packed for your recovery journey.</p><p>The Golden Months Basic Maternity Kit is curated with 7 essential postpartum hygiene and recovery products designed to support new mothers through the early weeks after childbirth.</p><p>1. Maternity Pads: reliable protection for the first 6 weeks. Designed to provide dependable protection during postpartum bleeding, so you stay fresh, comfortable and confident. Change every 2-3 hours or as needed.\n2. Disposable Panties: comfort without the laundry. Simply wear, use and dispose, so you can focus on resting and caring for yourself and your baby.\n3. Peri Wash Bottle: gentle postpartum cleansing. Fill with warm water for gentle cleansing of the perineal area after delivery.\n4. Toilet Seat Sanitizer: extra hygiene when you need it most. Spray onto the toilet seat before use, especially useful when sharing bathrooms with family and guests.\n5. Sanitization Wipes: freshness wherever you are. Quick, convenient cleansing for hands, face and other suitable areas.\n[Items 6-7 cut off on the old site]</p>",
+   "meta": {
+    "_gm_badge": "Best seller",
+    "_gm_choice_line": "7 essentials",
+    "_gm_inside_list": "Maternity pads\nDisposable panties\nPeri wash bottle\nToilet seat sanitiser\nSanitising wipes\n[Items 6 and 7: confirm with client]",
+    "_gm_inside_note": "Box size 28 × 20 × 10 cm.",
+    "_gm_how_to_use": "Keep the box by your bed or in your hospital bag. Use the peri bottle with warm water after every bathroom visit, change pads every 2 to 3 hours, and spray the seat sanitiser before you sit. [Client to add any item-specific instructions.]",
+    "_gm_detail_heading": "Seven things you’ll reach for every day",
+    "_gm_detail_text": "Picked by a mother who needed each of them and didn’t have them. Each one is there for a reason.",
+    "_gm_detail_image": "kit-flatlay.jpg",
+    "_gm_detail_items": "Maternity pads | Dependable protection for postpartum bleeding. Change every 2 to 3 hours, or as needed.\nDisposable panties | Wear, use and throw away. No laundry in the first weeks.\nPeri wash bottle | Fill with warm water to cleanse the perineal area gently after each bathroom visit.\nToilet seat sanitiser | Spray before use, useful when you share a bathroom with family and guests.\nSanitising wipes | Quick cleansing for hands and face, wherever you are.\n[Item 6: confirm with client] | [Short line on what it does]\n[Item 7: confirm with client] | [Short line on what it does]",
+    "_gm_faqs": "Is cash on delivery available? | Yes, on most pincodes. Check yours above.\nCan I send it as a gift? | Yes. Tick “This is a gift” at checkout and add your note. We leave prices out of the box.\nCan I return it? | Unopened kits can be returned or exchanged within 7 days of delivery."
+   }
+  },
+  {
+   "key": "premium",
+   "name": "Premium Maternity Kit",
+   "slug": "premium-maternity-kit",
+   "price": 4499,
+   "mrp": 5100,
+   "cats": [
+    "recovery-kits"
+   ],
+   "images": [
+    "premium-kit.jpg",
+    "gift-box.jpg"
+   ],
+   "sales": 25,
+   "featured": true,
+   "short": "Everything in the Basic Kit, plus comfort and healing extras. Suits a hospital stay or a gift.",
+   "desc": "<ul><li><b>Premium Quality:</b> The Golden Months Premium Maternity Kit brings together a comprehensive selection of mixed-material care products, elevated in both quality and curation to support every dimension of postpartum recovery.</li><li><b>Product Design:</b> Presented in the brand's signature Blush Pink and Metallic Gold packaging, the premium kit is designed to feel like a luxurious, considered gift - for the new mother who deserves exceptional care.</li><li><b>User Experience:</b> Encompassing a fuller range of maternity care essentials, the Premium Kit is designed to provide a complete, all-in-one postpartum experience that reduces the need to source individual products separately.</li><li><b>Versatile Occasion:</b> Equally suited for personal use, a hospital stay, or gifting to a new mother, this premium kit adapts to the many contexts in which postpartum care takes place.</li><li><b>Quality Assurance:</b> Curated by The Golden Months and crafted in India, every product within the Premium Maternity Kit is selected to meet the heightened care and safety expectations of the postpartum period.</li><li><b>Ideal For:</b> Designed specifically for postpartum women and new moms, the Premium Kit addresses the comprehensive maternity care needs of those who want to prioritise their recovery with a higher level of support.</li><li><b>Lifestyle Essential:</b> The Golden Months Premium Maternity Kit is the definitive postpartum self-care companion - a complete, elegantly curated collection that honours the significance of the golden months of new motherhood.</li></ul>",
+   "meta": {
+    "_gm_badge": "Most complete",
+    "_gm_choice_line": "Basic + extras",
+    "_gm_inside_list": "All Basic Kit items\n[Premium extras: confirm list with client]",
+    "_gm_how_to_use": "[Client to add instructions.]",
+    "_gm_faqs": "Is cash on delivery available? | Yes, on most pincodes. Check yours above.\nCan I send it as a gift? | Yes. Tick “This is a gift” at checkout and add your note. We leave prices out of the box.\nCan I return it? | Unopened kits can be returned or exchanged within 7 days of delivery."
+   }
+  },
+  {
+   "key": "belt",
+   "name": "2-in-1 Abdominal and Pelvis Support Belt",
+   "slug": "abdominal-pelvis-support-belt",
+   "price": 1499,
+   "mrp": 1599,
+   "cats": [
+    "belly-core"
+   ],
+   "images": [
+    "support-belt.jpg",
+    "mother-belt.jpg"
+   ],
+   "sales": 30,
+   "short": "Firm, breathable support for your belly and pelvis while your core finds its strength again.",
+   "desc": "<ul><li><b>Premium Quality:</b> Crafted from a thoughtfully blended mix of nylon, cotton, and elastene, this postpartum support belt delivers a firm yet breathable structure designed for all-day comfort.</li><li><b>Product Design:</b> The 2-in-1 design provides dual support for both the abdominal area and the pelvis, addressing the two key recovery zones new mothers need most in a single wearable solution.</li><li><b>User Experience:</b> Engineered to help improve comfort, stability, posture, and recovery, the belt integrates seamlessly into daily activities without restricting movement.</li><li><b>Versatile Occasion:</b> Suitable for wear during a wide range of daily activities - from light household tasks to gentle walks - making it a reliable companion throughout the postpartum recovery journey.</li><li><b>Ideal For:</b> Specifically designed for postpartum women and new moms, this belt supports the body through the critical weeks of recovery following childbirth.</li><li><b>Lifestyle Essential:</b> A purposeful creation by The Golden Months, this India-made support belt stands as an essential addition to any new mother's postpartum wellness routine.</li></ul>",
+   "meta": {}
+  },
+  {
+   "key": "tea",
+   "name": "The Golden Brew Postpartum Recovery Tea",
+   "slug": "golden-brew-recovery-tea",
+   "price": 699,
+   "mrp": 750,
+   "cats": [
+    "rest-healing"
+   ],
+   "images": [
+    "golden-brew-tea.jpg"
+   ],
+   "sales": 28,
+   "short": "A warm, all-herbal daily ritual for the weeks you’re rebuilding.",
+   "desc": "<ul><li><b>Quality Ingredients:</b> Crafted from 100% natural herbs, The Golden Brew Postpartum Herbal Recovery Tea offers a clean, botanical blend selected to support the body's wellness needs during the postpartum period.</li><li><b>Product Design:</b> Presented in The Golden Months' signature Blush Pink and Metallic Gold packaging, this herbal tea is thoughtfully designed to make daily wellness feel like a moment of care and calm.</li><li><b>Taste and Experience:</b> Brewed as a warm daily ritual, The Golden Brew delivers a soothing herbal infusion that supports recovery while providing a gentle, comforting drinking experience for new mothers.</li><li><b>Versatile Occasion:</b> Ideal as a morning start, an afternoon pause, or an evening wind-down, this postpartum tea integrates naturally into the daily routine of a new mother at any time of day.</li><li><b>Hygiene and Standards:</b> Made in India by The Golden Months, The Golden Brew is formulated with 100% natural herbs to ensure a clean, additive-free product that meets the wellness standards new mothers deserve.</li><li><b>Dietary Suitability:</b> Formulated specifically for postpartum women and new moms, this herbal tea is crafted to align with the nutritional and wellness needs of the post-delivery recovery phase.</li><li><b>Daily Essential:</b> More than a beverage, The Golden Brew is a daily wellness ritual - a nourishing, herb-infused companion designed to support recovery and restore balance during the golden months of new motherhood.</li></ul>",
+   "meta": {}
+  },
+  {
+   "key": "heat",
+   "name": "The Golden Months Heating Belt",
+   "slug": "heating-belt",
+   "price": 999,
+   "mrp": 1099,
+   "cats": [
+    "cramps-back-pain"
+   ],
+   "images": [
+    "heating-belt.jpg"
+   ],
+   "sales": 26,
+   "short": "Targeted warmth for after-birth cramps and a sore back.",
+   "desc": "<ul><li><b>Premium Quality:</b> Constructed from a carefully selected combination of fabric and a purpose-built heating element, The Golden Months Heating Belt is designed to deliver consistent, safe therapeutic warmth.</li><li><b>Product Design:</b> Presented in the brand's signature Blush Pink and Metallic Gold palette, the heating belt merges functional design with an aesthetic that feels suited to the postpartum self-care experience.</li><li><b>User Experience:</b> Engineered for heat therapy, the belt applies targeted warmth to areas of discomfort, helping to ease muscle tension, cramping, and soreness common during postpartum recovery.</li><li><b>Versatile Occasion:</b> Whether used during rest, light activity, or dedicated recovery sessions, the heating belt offers flexible therapeutic support that adapts to the rhythms of new motherhood.</li><li><b>Ideal For:</b> Specifically designed for postpartum women and new moms, this heating belt addresses the physical discomforts that commonly arise in the weeks following childbirth.</li><li><b>Lifestyle Essential:</b> A thoughtful and practical addition to any postpartum recovery toolkit, The Golden Months Heating Belt makes at-home heat therapy accessible, comfortable, and nurturing.</li></ul>",
+   "meta": {}
+  },
+  {
+   "key": "sitz",
+   "name": "Epsom Salt and Rose Petal Sitz Bath",
+   "slug": "sitz-bath-salt",
+   "price": 410,
+   "mrp": 499,
+   "cats": [
+    "bathroom-visits"
+   ],
+   "images": [
+    "sitz-bath-salt.jpg"
+   ],
+   "sales": 24,
+   "short": "A gentle, soothing soak for the perineum after delivery.",
+   "desc": "<ul><li><b>Key Ingredients:</b> Blended from Epsom salt and dried rose petals, this sitz bath salt harnesses the soothing properties of magnesium sulfate alongside the calming essence of rose to support perineal healing.</li><li><b>Product Design:</b> Packaged in The Golden Months' signature Blush Pink and Metallic Gold presentation, the product is designed to make an intimate care step feel dignified and comforting.</li><li><b>Skin Feel and Application:</b> Dissolve the sitz bath salt in a shallow warm-water soak to gently cleanse and soothe the perineal area, supporting comfort and recovery after childbirth.</li><li><b>Versatile Occasion:</b> Suitable for daily perineal care sessions during the postpartum period, this sitz bath salt fits easily into a consistent recovery routine at home.</li><li><b>Tested and Safe:</b> Formulated with naturally derived ingredients and made in India by The Golden Months, this sitz bath salt is developed with the sensitivity of postpartum perineal care firmly in mind.</li><li><b>Skin Type Suitability:</b> Specifically designed for postpartum women and new moms, the formula is appropriate for the delicate, healing skin of the perineal region in the weeks following delivery.</li><li><b>Beauty Essential:</b> A purposeful and nurturing perineal care essential, this sitz bath salt from The Golden Months supports one of the most important - and often overlooked - aspects of postpartum recovery.</li></ul>",
+   "meta": {}
+  },
+  {
+   "key": "bath",
+   "name": "Epsom Salt Bath Salt with Rose Petals",
+   "slug": "epsom-bath-salt",
+   "price": 310,
+   "mrp": 349,
+   "cats": [
+    "cramps-back-pain"
+   ],
+   "images": [],
+   "sales": 10,
+   "short": "A slow, warm soak for tired muscles.",
+   "desc": "<ul><li><b>Key Ingredients:</b> Formulated with Epsom salt and dried rose petals, this bath salt blend combines the well-regarded muscle-relaxing properties of magnesium sulfate with the soothing essence of rose.</li><li><b>Product Design:</b> Presented in The Golden Months' signature Blush Pink and Metallic Gold styling, the packaging reflects the brand's commitment to making postpartum self-care feel elevated and intentional.</li><li><b>Skin Feel and Application:</b> Simply dissolve the bath salt in warm water to create a calming, aromatic soak that relaxes the body, softens the skin, and promotes an overall sense of well-being.</li><li><b>Versatile Occasion:</b> Suitable for a relaxing evening wind-down or a dedicated self-care ritual, this bath salt adapts effortlessly to the pace and schedule of new motherhood.</li><li><b>Tested and Safe:</b> Crafted in India by The Golden Months, this bath salt is formulated with naturally derived ingredients selected for their gentleness and suitability for postpartum use.</li><li><b>Skin Type Suitability:</b> Thoughtfully developed for postpartum women and new moms, the formula is suited to skin that may be sensitive or in need of extra nourishment during the recovery period.</li><li><b>Beauty Essential:</b> A luxurious yet accessible addition to the postpartum self-care routine, The Golden Months Epsom Salt Bath Salt with Rose Petals transforms an ordinary bath into a restorative ritual.</li></ul>",
+   "meta": {}
+  },
+  {
+   "key": "wipes",
+   "name": "Hand and Facial Wipes, pack of 10",
+   "slug": "hand-facial-wipes",
+   "price": 349,
+   "mrp": 349,
+   "cats": [
+    "bathroom-visits"
+   ],
+   "images": [],
+   "sales": 8,
+   "short": "Soft wipes for hands and face, kind to sensitive skin.",
+   "desc": "<ul><li><b>Key Ingredients:</b> Made with premium spunlace non-woven fabric, these wipes deliver a gentle yet effective cleansing experience that is kind to sensitive postpartum skin.</li><li><b>Product Design:</b> Each pack contains 10 conveniently sized wipes, thoughtfully presented in a compact, easy-to-access format inspired by the brand's signature Blush Pink and Metallic Gold aesthetic.</li><li><b>Skin Feel and Application:</b> The wipes effectively cleanse hands and face by removing dirt, sweat, and impurities, leaving the skin feeling fresh, clean, and refreshed with every use.</li><li><b>Versatile Occasion:</b> Designed for anytime use - whether at home, in the hospital, or on the go - these wipes offer instant cleansing convenience without the need for water.</li><li><b>Skin Type Suitability:</b> Formulated with postpartum women and new moms in mind, these wipes are well-suited to sensitive or fatigued skin that requires gentle, fuss-free care.</li><li><b>Beauty Essential:</b> A thoughtful everyday essential from The Golden Months, these rose-variant facial and hand wipes make effortless cleansing an indulgent part of the new mother's daily ritual.</li></ul>",
+   "meta": {}
+  }
+ ]
+}
