@@ -335,6 +335,7 @@ a.herocard:hover { color: var(--cocoa); box-shadow: 0 10px 28px rgba(75,48,48,.1
 .guide-card:hover { color: var(--cocoa); }
 .guide-card:hover .guide-title { color: var(--ink); }
 .guide-img { width: 100%; height: 200px; object-fit: cover; border-radius: var(--r-lg); }
+.guide-img.fit-whole { object-fit: contain; background: var(--white); }
 .guide-title { font: 500 25px/1.25 var(--serif); }
 .guide-featured { display: flex; flex-wrap: wrap; gap: 32px; align-items: center; text-decoration: none; color: var(--cocoa); }
 .guide-featured:hover { color: var(--cocoa); }
@@ -422,7 +423,16 @@ a.herocard:hover { color: var(--cocoa); box-shadow: 0 10px 28px rgba(75,48,48,.1
 
 /* Article (guide) */
 .byline { display: flex; flex-wrap: wrap; gap: 8px; }
-.guide-hero { width: 100%; height: 440px; object-fit: cover; border-radius: var(--r-xl); }
+.guide-wrap { max-width: calc(1056px + 2 * var(--gutter)); margin-left: auto; margin-right: auto; }
+.guide-hero-frame { border-radius: var(--r-xl); overflow: hidden; background: var(--white); }
+.guide-hero { display: block; width: 100%; height: auto; max-height: 560px; }
+.guide-hero-frame.is-wide .guide-hero { aspect-ratio: 16 / 9; object-fit: cover; }
+.guide-hero-frame.is-whole .guide-hero { height: min(560px, 60vw); object-fit: contain; }
+.guide-body .side { flex-basis: 260px; }
+.guide-body .prose ol { list-style: none; padding: 0; margin: 0 0 24px; counter-reset: gmstep; border-top: 1px solid var(--line); }
+.guide-body .prose ol > li { counter-increment: gmstep; position: relative; padding: 16px 0 16px 40px; margin: 0; border-bottom: 1px solid var(--line); }
+.guide-body .prose ol > li::before { content: counter(gmstep); position: absolute; left: 4px; top: 12px; font: 500 26px/1.2 var(--serif); font-variant-numeric: lining-nums; color: var(--ink); }
+.guide-body .prose ol > li > strong:first-child { display: block; font-weight: 500; color: var(--cocoa); }
 .guide-side { position: sticky; top: 100px; }
 .toc b { display: block; font-weight: 500; margin-bottom: 8px; }
 .toc ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; }
@@ -505,7 +515,9 @@ a.herocard:hover { color: var(--cocoa); box-shadow: 0 10px 28px rgba(75,48,48,.1
 	.need-tile { min-height: 150px; padding: 16px; }
 	.need-title { font-size: 22px; }
 	.kit-img { height: 240px; }
-	.guide-featured .guide-img, .guide-hero { height: 260px; }
+	.guide-featured .guide-img { height: 260px; }
+	.guide-hero-frame.is-wide .guide-hero { aspect-ratio: 4 / 3; }
+	.guide-hero-frame.is-whole .guide-hero { height: min(360px, 80vw); }
 	.image-cta-img, .kit-banner-img { height: 240px; }
 	.check-grid { grid-template-columns: 1fr; }
 	.timeline { grid-template-columns: 1fr; border-top: 0; border-left: 2px solid var(--gold); padding-left: 24px; }

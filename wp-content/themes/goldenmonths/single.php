@@ -38,10 +38,16 @@ while ( have_posts() ) :
 			</div>
 		</header>
 		<?php if ( has_post_thumbnail() ) : ?>
-			<div class="wrap"><?php the_post_thumbnail( 'gm-wide', array( 'class' => 'guide-hero', 'alt' => '' ) ); ?></div>
+			<?php
+			$gm_meta  = wp_get_attachment_metadata( get_post_thumbnail_id() );
+			$gm_ratio = ( $gm_meta && ! empty( $gm_meta['height'] ) ) ? $gm_meta['width'] / $gm_meta['height'] : 1.6;
+			// Wide photos fill the frame; squarer ones (like product shots) are shown whole.
+			$gm_fit = $gm_ratio >= 1.6 ? 'is-wide' : 'is-whole';
+			?>
+			<div class="wrap guide-wrap"><div class="guide-hero-frame <?php echo esc_attr( $gm_fit ); ?>"><?php the_post_thumbnail( 'gm-wide', array( 'class' => 'guide-hero', 'alt' => '' ) ); ?></div></div>
 		<?php endif; ?>
 		<div class="sec sec-tight">
-			<div class="wrap with-side guide-body">
+			<div class="wrap guide-wrap with-side guide-body">
 				<aside class="side stack-20 guide-side">
 					<?php if ( count( $gm_toc ) > 1 ) : ?>
 						<nav class="toc" aria-label="<?php esc_attr_e( 'In this guide', 'goldenmonths' ); ?>">

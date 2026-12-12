@@ -380,7 +380,10 @@ function gm_guide_card( $post, $style = 'card' ) {
 	$cats  = get_the_category( $post->ID );
 	$topic = $cats ? $cats[0]->name : '';
 	$meta  = array_filter( array( is_sticky( $post->ID ) && 'featured' === $style ? __( 'Start here', 'goldenmonths' ) : '', $topic, sprintf( /* translators: %d: minutes */ __( '%d min read', 'goldenmonths' ), gm_read_time( $post ) ) ) );
-	$img   = has_post_thumbnail( $post ) ? get_the_post_thumbnail( $post, 'featured' === $style ? 'gm-wide' : 'gm-card', array( 'class' => 'guide-img', 'alt' => '' ) ) : '<span class="guide-img ph" aria-hidden="true"></span>';
+	$meta_i = has_post_thumbnail( $post ) ? wp_get_attachment_metadata( get_post_thumbnail_id( $post ) ) : array();
+	// Squarish photos (product shots) are shown whole instead of being cropped.
+	$whole = ( $meta_i && ! empty( $meta_i['height'] ) && $meta_i['width'] / $meta_i['height'] < 1.45 ) ? ' fit-whole' : '';
+	$img   = has_post_thumbnail( $post ) ? get_the_post_thumbnail( $post, 'featured' === $style ? 'gm-wide' : 'gm-card', array( 'class' => 'guide-img' . $whole, 'alt' => '' ) ) : '<span class="guide-img ph" aria-hidden="true"></span>';
 	if ( 'featured' === $style ) {
 		return '<a class="guide-featured" href="' . esc_url( get_permalink( $post ) ) . '">' . $img . '<span class="guide-featured-body stack-16"><span class="small">' . esc_html( implode( ' · ', $meta ) ) . '</span><span class="h2">' . esc_html( get_the_title( $post ) ) . '</span><span class="body">' . esc_html( wp_trim_words( get_the_excerpt( $post ), 32 ) ) . '</span><span class="strong gold">' . esc_html__( 'Read the guide →', 'goldenmonths' ) . '</span></span></a>';
 	}
