@@ -21,6 +21,7 @@ require GM_DIR . '/inc/tracking.php';
 require GM_DIR . '/inc/guides.php';
 require GM_DIR . '/inc/seed.php';
 require GM_DIR . '/inc/popup.php';
+require GM_DIR . '/inc/seo.php';
 
 if ( class_exists( 'WooCommerce' ) ) {
 	require GM_DIR . '/inc/woocommerce.php';

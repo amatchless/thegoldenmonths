@@ -34,6 +34,11 @@ add_action(
 				'facebook'         => array( 'url', __( 'Facebook URL', 'goldenmonths' ) ),
 				'youtube'          => array( 'url', __( 'YouTube URL', 'goldenmonths' ) ),
 			) ),
+			'gm_seo'      => array( __( 'Search and sharing (SEO)', 'goldenmonths' ), array(
+				'seo_home_title'   => array( 'text', __( 'Home page title in Google (about 60 characters)', 'goldenmonths' ) ),
+				'seo_home_desc'    => array( 'textarea', __( 'Home page description in Google (about 150 characters)', 'goldenmonths' ) ),
+				'seo_default_desc' => array( 'textarea', __( 'Fallback description for pages without one', 'goldenmonths' ) ),
+			) ),
 			'gm_footer'   => array( __( 'Footer', 'goldenmonths' ), array(
 				'footer_blurb'         => array( 'textarea', __( 'Line under the brand name', 'goldenmonths' ) ),
 				'footer_col_title_1'   => array( 'text', __( 'Column 1 heading (links: Appearance > Menus > Footer column 1)', 'goldenmonths' ) ),

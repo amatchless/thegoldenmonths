@@ -37,6 +37,8 @@ GST: `wp gm upgrade` turns on taxes with an 18% GST rate added on top of the sho
 
 Policies: the four policy texts from the current store are in `inc/seed/policies.json`; `wp gm import-policies` writes them into the policy pages (overwriting their text) and links privacy and terms at checkout.
 
+SEO is built into the theme (inc/seo.php): page titles and descriptions (a "Search and sharing" box on pages, guides and products; home page in Customizer > Search and sharing), canonical links, Open Graph tags, and schema.org data (Organization, WebSite, BreadcrumbList, Article, FAQPage, plus brand on WooCommerce's Product). It turns itself off if Rank Math, Yoast, SEOPress or All in One SEO is active. The sitemap is WordPress's own /wp-sitemap.xml (bag, checkout, account and wishlist left out); it appears once search engines are allowed.
+
 After deploying a new version, run `wp gm upgrade` (also on that setup screen). It applies content changes between versions, such as renaming "&" to "and" and adding the prize coupons, and is safe to run again.
 
 ## Plugins

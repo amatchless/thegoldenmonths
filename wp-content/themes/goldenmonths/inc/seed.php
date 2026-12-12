@@ -748,6 +748,28 @@ function gm_run_upgrade() {
 		$log[] = 'Turned on cash on delivery';
 	}
 
+	// 8. Descriptions for Google on the main pages (only where none is set yet).
+	$descs = array(
+		'shop'              => 'Shop postpartum care by need: bathroom visits, bleeding and pads, cramps and back pain, belly and core, rest and healing. Delivered across India.',
+		'gift-a-mother'     => 'Gift a new mother what she really needs: postpartum recovery kits, gift-boxed with a handwritten note and delivered across India.',
+		'our-story'         => 'Why Namita started The Golden Months: postpartum care made by a mother of two, because the mother needs the mothering too.',
+		'hospital-bag-list' => 'The complete hospital bag checklist for delivery: what to pack for you and your baby, sent free on WhatsApp.',
+		'guides'            => 'Simple, honest guides to recovery after birth: sitz baths, bleeding, belly support, rest and what to expect week by week.',
+		'help'              => 'Answers on orders, delivery, cash on delivery, returns and our postpartum kits. Talk to us on WhatsApp, Monday to Saturday.',
+		'track-order'       => 'Track your Golden Months order with your order number and email address.',
+		'shipping-delivery' => 'How and when The Golden Months ships across India, and how delivery charges are worked out.',
+		'returns-exchanges' => 'Our 7-day return and refund policy for postpartum care products, including hygiene rules and how to raise a request.',
+		'privacy-policy'    => 'How The Golden Months collects, uses and protects your personal information.',
+		'terms'             => 'The terms and conditions for using and buying from The Golden Months website.',
+	);
+	foreach ( $descs as $slug => $desc ) {
+		$page = get_page_by_path( $slug );
+		if ( $page && ! get_post_meta( $page->ID, '_gm_seo_desc', true ) ) {
+			update_post_meta( $page->ID, '_gm_seo_desc', $desc );
+			$log[] = 'Added a Google description to ' . $page->post_title;
+		}
+	}
+
 	return $log;
 }
 

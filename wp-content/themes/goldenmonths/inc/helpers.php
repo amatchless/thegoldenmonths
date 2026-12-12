@@ -17,6 +17,9 @@ function gm_option_defaults() {
 		'announcement_url'    => '',
 		'brand_name'          => 'The Golden Months',
 		'brand_tagline'       => 'Postpartum care, sorted',
+		'seo_home_title'      => 'Postpartum recovery kits for new mothers | The Golden Months',
+		'seo_home_desc'       => 'Postpartum recovery kits for the first six weeks after birth: pads, sitz bath, support belt and more, gift-boxed and delivered across India.',
+		'seo_default_desc'    => 'Postpartum recovery care from The Golden Months: kits and essentials for the first six weeks after birth, delivered across India.',
 		'footer_blurb'        => 'Postpartum recovery kits made for mothers, by a mother.',
 		'footer_col_title_1'  => 'Shop',
 		'footer_col_title_2'  => 'Help',
@@ -272,6 +275,9 @@ function gm_read_time( $post = null ) {
  * @return string
  */
 function gm_breadcrumbs( $trail ) {
+	if ( function_exists( 'gm_seo_collect' ) ) {
+		gm_seo_collect( 'breadcrumbs', $trail );
+	}
 	$out  = '<nav aria-label="' . esc_attr__( 'Breadcrumb', 'goldenmonths' ) . '"><ol class="crumbs">';
 	$last = count( $trail ) - 1;
 	foreach ( $trail as $i => $item ) {

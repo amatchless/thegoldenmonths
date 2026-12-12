@@ -230,6 +230,9 @@ function gm_section_head_row( $a ) {
  * @return string
  */
 function gm_faq_list( $faqs ) {
+	if ( function_exists( 'gm_seo_collect' ) ) {
+		gm_seo_collect( 'faq', array_values( array_filter( (array) $faqs, fn( $f ) => ! empty( $f['q'] ) ) ) );
+	}
 	$out = '<div class="acc-list">';
 	foreach ( (array) $faqs as $f ) {
 		if ( empty( $f['q'] ) ) {
