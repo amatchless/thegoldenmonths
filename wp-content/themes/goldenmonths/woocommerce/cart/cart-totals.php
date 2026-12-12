@@ -25,7 +25,7 @@ foreach ( WC()->cart->get_cart() as $gm_item ) {
 		</tr>
 		<?php if ( $gm_regular > $gm_items ) : ?>
 			<tr class="mrp-saving">
-				<th><?php esc_html_e( 'You save on MRP', 'goldenmonths' ); ?></th>
+				<th><?php esc_html_e( 'You save', 'goldenmonths' ); ?></th>
 				<td><?php echo wp_kses_post( wc_price( $gm_regular - $gm_items ) ); ?></td>
 			</tr>
 		<?php endif; ?>

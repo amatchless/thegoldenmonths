@@ -705,19 +705,32 @@ function gm_run_upgrade() {
 					'tax_rate_name'     => 'GST',
 					'tax_rate_priority' => 1,
 					'tax_rate_compound' => 0,
-					'tax_rate_shipping' => 1,
+					'tax_rate_shipping' => 0,
 					'tax_rate_order'    => 0,
 					'tax_rate_class'    => '',
 				)
 			);
 			$log[] = 'Added the 18% GST rate';
 		}
+		// No GST on the delivery fee (client's decision, 2026-12-12).
+		global $wpdb;
+		$wpdb->query( "UPDATE {$wpdb->prefix}woocommerce_tax_rates SET tax_rate_shipping = 0 WHERE tax_rate_class = ''" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		WC_Cache_Helper::invalidate_cache_group( 'taxes' );
 		if ( 'Inclusive of all taxes' === get_theme_mod( 'gm_tax_note' ) ) {
 			remove_theme_mod( 'gm_tax_note' );
 		}
 	}
 
-	// 6. Cash on delivery.
+	// 6. Payment order: Razorpay first to encourage prepaid orders, then cash on delivery.
+	$order = (array) get_option( 'woocommerce_gateway_order', array() );
+	if ( 0 !== ( $order['razorpay'] ?? null ) || 1 !== ( $order['cod'] ?? null ) ) {
+		$order['razorpay'] = 0;
+		$order['cod']      = 1;
+		update_option( 'woocommerce_gateway_order', $order );
+		$log[] = 'Razorpay listed before cash on delivery';
+	}
+
+	// 7. Cash on delivery.
 	$cod = (array) get_option( 'woocommerce_cod_settings', array() );
 	if ( 'yes' !== ( $cod['enabled'] ?? '' ) ) {
 		$cod = array_merge(
