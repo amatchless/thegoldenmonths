@@ -13,7 +13,7 @@ defined( 'ABSPATH' ) || exit;
  */
 function gm_option_defaults() {
 	return array(
-		'announcement'        => 'Free delivery on kits · Cash on delivery · 7-day easy returns',
+		'announcement'        => 'Free delivery over ₹999 · Cash on delivery · 7-day easy returns',
 		'announcement_url'    => '',
 		'brand_name'          => 'The Golden Months',
 		'brand_tagline'       => 'Postpartum care, sorted',
@@ -40,7 +40,7 @@ function gm_option_defaults() {
 		'trust_points'        => "Cash on delivery\n7-day returns or exchange\nGift-boxed with a note\nSecure payment by Razorpay",
 		'tax_note'            => 'Plus 18% GST, added at checkout',
 		'delivery_title'      => 'Delivery, COD and returns',
-		'delivery_text'       => 'Free delivery on kits. Cash on delivery available on most pincodes. Return or exchange unopened items within 7 days.',
+		'delivery_text'       => 'Free delivery on orders over ₹999. Cash on delivery available on most pincodes. Return or exchange unopened items within 7 days.',
 		'pincode_title'       => 'Check delivery to your pincode',
 		'pincode_ok'          => 'Delivers to {pincode} in 3 to 6 days · COD available',
 		'pincode_bad'         => 'Please enter a valid 6-digit pincode.',
@@ -53,7 +53,9 @@ function gm_option_defaults() {
 		'lead_email'          => '',
 		'whatsapp_list_note'  => 'We’ll message you twice, then stop. Reply STOP any time.',
 		'checklist_pdf'       => '',
-		'bag_kit_note'        => 'Your kit ships free.',
+		'free_ship_min'       => 999,
+		'bag_free_note'       => 'Your order ships free.',
+		'bag_progress_note'   => 'Add {amount} more for free delivery.',
 		'bag_pay_note'        => 'UPI, cards, netbanking, wallets or cash on delivery',
 		'bag_suggest_title'   => 'Add to your order',
 		'bundle_enable'       => 1,

@@ -770,6 +770,45 @@ function gm_run_upgrade() {
 		}
 	}
 
+	// 9. Free delivery on orders of ₹999 and up (client, 2026-12-12); ₹40 below.
+	if ( class_exists( 'WC_Shipping_Zones' ) ) {
+		$min   = (float) gm_opt( 'free_ship_min' );
+		$zones = WC_Shipping_Zones::get_zones();
+		$ids   = $zones ? wp_list_pluck( $zones, 'zone_id' ) : array( 0 );
+		foreach ( $ids as $zid ) {
+			$zone = new WC_Shipping_Zone( $zid );
+			$has  = false;
+			foreach ( $zone->get_shipping_methods() as $m ) {
+				if ( 'free_shipping' === $m->id ) {
+					$has = true;
+				}
+			}
+			if ( ! $has ) {
+				$iid = $zone->add_shipping_method( 'free_shipping' );
+				update_option(
+					'woocommerce_free_shipping_' . $iid . '_settings',
+					array(
+						'title'            => 'Free delivery',
+						'requires'         => 'min_amount',
+						'min_amount'       => wc_format_decimal( $min ),
+						'ignore_discounts' => 'no',
+					)
+				);
+				$log[] = 'Added free delivery from ₹' . $min . ' to shipping zone "' . $zone->get_zone_name() . '"';
+			}
+		}
+	}
+	$old = array(
+		'gm_announcement' => 'Free delivery on kits · Cash on delivery · 7-day easy returns',
+		'gm_delivery_text' => 'Free delivery on kits. Cash on delivery available on most pincodes. Return or exchange unopened items within 7 days.',
+	);
+	foreach ( $old as $mod => $text ) {
+		if ( get_theme_mod( $mod ) === $text ) {
+			remove_theme_mod( $mod );
+		}
+	}
+	$wpdb->query( $wpdb->prepare( "UPDATE {$wpdb->posts} SET post_content = REPLACE( post_content, %s, %s ) WHERE post_content LIKE %s", 'Free on kits', 'Free over ₹999', '%Free on kits%' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+
 	return $log;
 }
 

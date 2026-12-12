@@ -79,7 +79,9 @@ add_action(
 				'popup_won_text' => array( 'textarea', __( 'Win text ({code} is replaced)', 'goldenmonths' ) ),
 			) ),
 			'gm_checkout' => array( __( 'Checkout and order confirmation', 'goldenmonths' ), array(
-				'bag_kit_note'      => array( 'text', __( 'Bag page: banner when a kit is in the bag (leave empty to hide)', 'goldenmonths' ) ),
+				'free_ship_min'     => array( 'text', __( 'Free delivery from (₹, before GST). Change it in WooCommerce > Settings > Shipping too.', 'goldenmonths' ) ),
+				'bag_free_note'     => array( 'text', __( 'Bag page: banner when the order ships free (leave empty to hide)', 'goldenmonths' ) ),
+				'bag_progress_note' => array( 'text', __( 'Bag page: banner below the free-delivery amount. {amount} is the amount still to add.', 'goldenmonths' ) ),
 				'bag_pay_note'      => array( 'text', __( 'Bag page: line under the checkout button', 'goldenmonths' ) ),
 				'bag_suggest_title' => array( 'text', __( 'Bag page: heading above suggested products', 'goldenmonths' ) ),
 				'gift_enable'     => array( 'checkbox', __( 'Show the gift option at checkout', 'goldenmonths' ) ),

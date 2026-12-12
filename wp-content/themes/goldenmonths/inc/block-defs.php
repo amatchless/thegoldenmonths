@@ -466,7 +466,7 @@ function gm_block_definitions() {
 					),
 					'default' => array(
 						array( 'icon' => 'bag', 'title' => 'Track my order', 'text' => 'Live status from the courier', 'url' => '/track-order/' ),
-						array( 'icon' => 'truck', 'title' => 'Shipping', 'text' => 'Free on kits · [3–6 days: confirm]', 'url' => '/shipping-delivery/' ),
+						array( 'icon' => 'truck', 'title' => 'Shipping', 'text' => 'Free over ₹999 · [3–6 days: confirm]', 'url' => '/shipping-delivery/' ),
 						array( 'icon' => 'return', 'title' => 'Returns and refunds', 'text' => 'Within 7 days of delivery', 'url' => '/returns-exchanges/' ),
 						array( 'icon' => 'chat', 'title' => 'Talk to us', 'text' => 'WhatsApp, Mon–Sat, 10 AM to 7 PM', 'url' => '#contact' ),
 					),

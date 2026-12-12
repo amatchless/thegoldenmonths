@@ -643,6 +643,8 @@ add_filter( 'gettext', function ( $translated, $text, $domain ) {
 		'View cart'              => __( 'View bag', 'goldenmonths' ),
 		'Postcode / ZIP'         => __( 'Pincode', 'goldenmonths' ),
 		'PIN Code'               => __( 'Pincode', 'goldenmonths' ),
+		'Shipment'               => __( 'Delivery', 'goldenmonths' ),
+		'Shipping'               => __( 'Delivery', 'goldenmonths' ),
 		'Billing details'        => __( 'Delivery address', 'goldenmonths' ),
 		'Billing &amp; Shipping' => __( 'Delivery address', 'goldenmonths' ),
 		'Additional information' => __( 'Delivery notes', 'goldenmonths' ),
@@ -711,4 +713,28 @@ add_filter(
 		$formats['image/png']  = 'image/webp';
 		return $formats;
 	}
+);
+
+// When the order qualifies for free delivery, show only that option.
+add_filter(
+	'woocommerce_package_rates',
+	function ( $rates ) {
+		$free = array_filter( $rates, fn( $r ) => 'free_shipping' === $r->method_id );
+		return $free ? $free : $rates;
+	},
+	100
+);
+
+// The bag doesn't need WooCommerce's "calculate shipping" form: delivery is
+// worked out from the address at checkout.
+add_filter( 'pre_option_woocommerce_enable_shipping_calc', fn() => 'no' );
+add_filter( 'woocommerce_shipping_may_be_available_html', '__return_empty_string' );
+add_filter( 'woocommerce_shipping_estimate_html', '__return_empty_string' );
+add_filter(
+	'gettext_with_context',
+	function ( $translated, $text, $context, $domain ) {
+		return ( 'woocommerce' === $domain && 'Shipment' === $text ) ? __( 'Delivery', 'goldenmonths' ) : $translated;
+	},
+	10,
+	4
 );

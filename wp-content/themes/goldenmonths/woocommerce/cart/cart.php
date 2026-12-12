@@ -12,18 +12,24 @@ defined( 'ABSPATH' ) || exit;
 
 do_action( 'woocommerce_before_cart' );
 
-$gm_has_kit = false;
-foreach ( WC()->cart->get_cart() as $gm_item ) {
-	if ( function_exists( 'gm_is_kit' ) && gm_is_kit( $gm_item['product_id'] ) ) {
-		$gm_has_kit = true;
-	}
-}
+// Free delivery progress: items after discounts, before GST.
+$gm_free_min  = (float) gm_opt( 'free_ship_min' );
+$gm_order_sum = (float) WC()->cart->get_subtotal() - (float) WC()->cart->get_discount_total();
+$gm_to_free   = max( 0, $gm_free_min - $gm_order_sum );
 ?>
 <form class="woocommerce-cart-form bag" action="<?php echo esc_url( wc_get_cart_url() ); ?>" method="post">
 	<div class="bag-main">
 		<div class="bag-top">
-			<?php if ( $gm_has_kit && gm_opt( 'bag_kit_note' ) ) : ?>
-				<p class="bag-banner"><?php echo gm_icon( 'truck', 20 ); // phpcs:ignore WordPress.Security.EscapeOutput ?><span><?php echo esc_html( gm_opt( 'bag_kit_note' ) ); ?></span></p>
+			<?php if ( $gm_free_min > 0 && $gm_to_free <= 0 && gm_opt( 'bag_free_note' ) ) : ?>
+				<p class="bag-banner"><?php echo gm_icon( 'truck', 20 ); // phpcs:ignore WordPress.Security.EscapeOutput ?><span><?php echo esc_html( gm_opt( 'bag_free_note' ) ); ?></span></p>
+			<?php elseif ( $gm_free_min > 0 && $gm_to_free > 0 && gm_opt( 'bag_progress_note' ) ) : ?>
+				<div class="bag-banner bag-progress">
+					<?php echo gm_icon( 'truck', 20 ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+					<span class="stack-8">
+						<span><?php echo wp_kses_post( str_replace( '{amount}', '<b>' . wc_price( $gm_to_free ) . '</b>', esc_html( gm_opt( 'bag_progress_note' ) ) ) ); ?></span>
+						<span class="progress" role="progressbar" aria-label="<?php esc_attr_e( 'Progress to free delivery', 'goldenmonths' ); ?>" aria-valuemin="0" aria-valuemax="100" aria-valuenow="<?php echo (int) round( 100 * $gm_order_sum / $gm_free_min ); ?>"><span style="width:<?php echo (int) round( 100 * $gm_order_sum / $gm_free_min ); ?>%"></span></span>
+					</span>
+				</div>
 			<?php endif; ?>
 			<a class="link bag-keep" href="<?php echo esc_url( wc_get_page_permalink( 'shop' ) ); ?>"><?php esc_html_e( 'Keep shopping', 'goldenmonths' ); ?></a>
 		</div>

@@ -116,6 +116,9 @@ body.woocommerce #reviews #comments ol.commentlist::before, body.woocommerce #re
 .bag-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .bag-banner { flex: 1 1 320px; margin: 0; display: flex; align-items: center; gap: 12px; background: var(--blush); border-radius: var(--r-md); padding: 16px 20px; font-size: 15px; color: var(--cocoa); }
 .bag-banner svg { flex: none; color: var(--ink); }
+.bag-progress > .stack-8 { flex: 1; }
+.progress { display: block; height: 6px; border-radius: 3px; background: var(--white); overflow: hidden; }
+.progress > span { display: block; height: 100%; background: var(--gold); border-radius: 3px; }
 .link { color: var(--ink); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
 .link:hover { color: var(--ink-hover); }
 .bag-keep { margin-left: auto; }
@@ -163,6 +166,7 @@ a.bag-name { font: 500 16px/1.35 var(--sans); }
 .summary-table .order-total td { font-size: 26px; font-weight: 500; }
 .summary-table .order-total small { display: block; font-size: 12px; font-weight: 400; color: var(--muted); }
 .summary-table .woocommerce-shipping-methods { list-style: none; margin: 0; padding: 0; }
+.summary-table .woocommerce-shipping-destination, .bag-summary .woocommerce-shipping-calculator { display: none; }
 .summary-note { margin: -4px 0 0; }
 .summary-pay { margin: 12px 0 0; text-align: center; }
 .woocommerce .bag-summary .wc-proceed-to-checkout { padding: 8px 0 0 !important; }
