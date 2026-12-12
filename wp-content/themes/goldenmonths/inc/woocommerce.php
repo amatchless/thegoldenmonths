@@ -17,7 +17,47 @@ remove_action( 'woocommerce_after_main_content', 'woocommerce_output_content_wra
 remove_action( 'woocommerce_before_main_content', 'woocommerce_breadcrumb', 20 );
 remove_action( 'woocommerce_sidebar', 'woocommerce_get_sidebar', 10 );
 remove_action( 'woocommerce_cart_collaterals', 'woocommerce_cross_sell_display' );
-add_action( 'woocommerce_after_cart', 'woocommerce_cross_sell_display' );
+
+/**
+ * "Add to your order" on the bag page: cross-sells of what's in the bag, as rows.
+ */
+function gm_bag_suggestions() {
+	$in   = array();
+	$ids  = array();
+	foreach ( WC()->cart->get_cart() as $item ) {
+		$in[] = (int) $item['product_id'];
+		$p    = wc_get_product( $item['product_id'] );
+		if ( $p ) {
+			$ids = array_merge( $ids, $p->get_cross_sell_ids(), (array) get_post_meta( $p->get_id(), '_gm_bundle_with', true ) );
+		}
+	}
+	$ids = array_diff( array_unique( array_map( 'absint', array_filter( $ids ) ) ), $in );
+	$out = array();
+	foreach ( $ids as $id ) {
+		$p = wc_get_product( $id );
+		if ( $p && $p->is_visible() && $p->is_purchasable() && $p->is_in_stock() ) {
+			$out[] = $p;
+		}
+	}
+	$out = array_slice( $out, 0, 3 );
+	if ( ! $out ) {
+		return;
+	}
+	echo '<section class="bag-suggest stack-16"><h2 class="h3">' . esc_html( gm_opt( 'bag_suggest_title' ) ) . '</h2><ul class="bag-suggest-list">';
+	foreach ( $out as $p ) {
+		echo '<li class="card bag-suggest-item">';
+		echo '<a class="bag-suggest-img" href="' . esc_url( $p->get_permalink() ) . '" tabindex="-1" aria-hidden="true">' . $p->get_image( 'thumbnail' ) . '</a>'; // phpcs:ignore WordPress.Security.EscapeOutput
+		echo '<span class="stack-4 bag-suggest-text"><a class="bag-name" href="' . esc_url( $p->get_permalink() ) . '">' . esc_html( $p->get_name() ) . '</a>';
+		$line = wp_strip_all_tags( $p->get_short_description() );
+		if ( $line ) {
+			echo '<span class="small">' . esc_html( wp_trim_words( $line, 10 ) ) . '</span>';
+		}
+		echo '<span class="price">' . wp_kses_post( gm_product_price_html( $p ) ) . '</span></span>';
+		echo gm_add_to_cart_button( $p, 'btn2 btn-sm', __( 'Add', 'goldenmonths' ) ); // phpcs:ignore WordPress.Security.EscapeOutput
+		echo '</li>';
+	}
+	echo '</ul></section>';
+}
 
 add_filter( 'woocommerce_cross_sells_columns', fn() => 4 );
 add_filter( 'woocommerce_cross_sells_total', fn() => 4 );
