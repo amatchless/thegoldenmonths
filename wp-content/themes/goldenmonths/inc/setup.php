@@ -51,16 +51,20 @@ add_action(
 );
 
 /**
- * Google Fonts: Cormorant Garamond for headings (matches the printed booklet), Figtree for text.
+ * Fonts: Cormorant Garamond for headings (matches the printed booklet), Figtree for text.
+ * Served from the theme (assets/fonts) so pages don't wait on Google's servers.
  */
 function gm_fonts_url() {
-	return 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Figtree:wght@400;500;600&display=swap';
+	return GM_URI . '/assets/css/fonts.css?ver=' . gm_asset_version( 'assets/css/fonts.css' );
 }
 
+// Start downloading the two fonts used above the fold straight away.
 add_action(
 	'wp_head',
 	function () {
-		echo '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' . "\n";
+		foreach ( array( 'figtree-latin', 'cormorant-garamond-latin' ) as $f ) {
+			echo '<link rel="preload" href="' . esc_url( GM_URI . '/assets/fonts/' . $f . '.woff2' ) . '" as="font" type="font/woff2" crossorigin>' . "\n";
+		}
 	},
 	1
 );
@@ -133,6 +137,34 @@ remove_action( 'wp_print_styles', 'print_emoji_styles' );
 remove_action( 'wp_head', 'wp_generator' );
 remove_action( 'wp_head', 'wlwmanifest_link' );
 remove_action( 'wp_head', 'rsd_link' );
+
+// Speed: jQuery Migrate only helps very old plugins; nothing here needs it.
+add_action(
+	'wp_default_scripts',
+	function ( $scripts ) {
+		if ( ! is_admin() && isset( $scripts->registered['jquery'] ) ) {
+			$scripts->registered['jquery']->deps = array_diff( $scripts->registered['jquery']->deps, array( 'jquery-migrate' ) );
+		}
+	}
+);
+
+// Speed: WooCommerce's own stylesheets are only needed on shop pages. The theme
+// styles product cards everywhere else itself.
+add_action(
+	'wp_enqueue_scripts',
+	function () {
+		if ( ! function_exists( 'is_woocommerce' ) ) {
+			return;
+		}
+		if ( is_woocommerce() || is_cart() || is_checkout() || is_account_page() ) {
+			return;
+		}
+		foreach ( array( 'woocommerce-general', 'woocommerce-layout', 'woocommerce-smallscreen', 'wc-blocks-style' ) as $h ) {
+			wp_dequeue_style( $h );
+		}
+	},
+	99
+);
 
 add_filter(
 	'body_class',

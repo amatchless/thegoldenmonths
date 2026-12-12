@@ -129,7 +129,13 @@ function gm_img_url( $img, $size = 'large' ) {
 	}
 	$url = is_array( $img ) ? ( $img['url'] ?? '' ) : (string) $img;
 	if ( 0 === strpos( $url, 'theme:' ) ) {
-		return GM_URI . '/assets/img/' . substr( $url, 6 );
+		$file = substr( $url, 6 );
+		// A smaller WebP copy sits next to each theme photo.
+		$webp = preg_replace( '/\.(jpe?g|png)$/i', '.webp', $file );
+		if ( $webp !== $file && file_exists( GM_DIR . '/assets/img/' . $webp ) ) {
+			$file = $webp;
+		}
+		return GM_URI . '/assets/img/' . $file;
 	}
 	return $url;
 }
@@ -153,6 +159,13 @@ function gm_img( $img, $size = 'large', $attrs = array() ) {
 		return '';
 	}
 	$html = '<img src="' . esc_url( $src ) . '" alt="' . esc_attr( $alt ) . '"';
+	// Theme photos: give the browser the size up front so the page doesn't jump.
+	if ( 0 === strpos( $src, GM_URI . '/assets/img/' ) && ! isset( $attrs['width'] ) ) {
+		$size_px = @getimagesize( GM_DIR . '/assets/img/' . substr( $src, strlen( GM_URI . '/assets/img/' ) ) ); // phpcs:ignore WordPress.PHP.NoSilencedErrors
+		if ( $size_px ) {
+			$html .= ' width="' . (int) $size_px[0] . '" height="' . (int) $size_px[1] . '"';
+		}
+	}
 	if ( ! isset( $attrs['loading'] ) ) {
 		$attrs['loading'] = 'lazy';
 	}
