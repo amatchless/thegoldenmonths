@@ -35,6 +35,8 @@ Customer reviews from the current store are in `inc/seed/reviews.json`; `wp gm i
 
 GST: `wp gm upgrade` turns on taxes with an 18% GST rate added on top of the shown prices, and turns on cash on delivery. The line under prices is in Customizer > The Golden Months > Checkout.
 
+Policies: the four policy texts from the current store are in `inc/seed/policies.json`; `wp gm import-policies` writes them into the policy pages (overwriting their text) and links privacy and terms at checkout.
+
 After deploying a new version, run `wp gm upgrade` (also on that setup screen). It applies content changes between versions, such as renaming "&" to "and" and adding the prize coupons, and is safe to run again.
 
 ## Plugins

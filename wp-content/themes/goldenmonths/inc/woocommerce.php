@@ -701,3 +701,4 @@ function gm_bag_review() {
 	$c = $found[0];
 	return '<figure class="bag-quote">' . gm_stars( 5 ) . '<blockquote>' . esc_html( wp_trim_words( $c->comment_content, 22 ) ) . '</blockquote><figcaption class="small">' . esc_html( $c->comment_author . ' · ' . get_the_title( $c->comment_post_ID ) ) . '</figcaption></figure>';
 }
+add_filter( 'woocommerce_price_trim_zeros', '__return_true' );

@@ -459,7 +459,7 @@ function gm_run_setup() {
 	$wa      = gm_opt( 'whatsapp' );
 	$summary = '<!-- wp:html --><div class="policy-facts"><span><b>Free</b><span class="small">delivery on kits</span></span><span><b>[3–6 days]</b><span class="small">across India [confirm]</span></span><span><b>COD</b><span class="small">on most pincodes</span></span></div><!-- /wp:html -->';
 	$policies = array(
-		'shipping-delivery' => array( 'Shipping and delivery', gm_seed_core( array(
+		'shipping-delivery' => array( 'Shipping policy', gm_seed_core( array(
 			array( 'raw', $summary ),
 			array( 'h2', 'Where we deliver' ),
 			array( 'p', 'We ship across India through Shiprocket and its courier partners. Check your pincode on any product page to see the delivery date and whether cash on delivery is available.' ),
@@ -471,7 +471,7 @@ function gm_run_setup() {
 			array( 'p', 'If your parcel is late or arrives damaged, message us on WhatsApp at ' . esc_html( $wa ) . ' with your order number and a photo. [Client to confirm resolution steps.]' ),
 			array( 'note', '[Legal text to be supplied or approved by the client.]' ),
 		) ) ),
-		'returns-exchanges' => array( 'Returns and exchanges', gm_seed_core( array(
+		'returns-exchanges' => array( 'Returns and refunds', gm_seed_core( array(
 			array( 'h2', 'What you can return' ),
 			array( 'p', 'Return or exchange unopened items within 7 days of delivery. For hygiene reasons, opened pads, panties and wipes can’t be returned. [Confirm wording.]' ),
 			array( 'h2', 'How to start a return' ),
@@ -479,7 +479,7 @@ function gm_run_setup() {
 			array( 'note', '[Legal text to be supplied or approved by the client.]' ),
 		) ) ),
 		'privacy-policy'    => array( 'Privacy policy', gm_seed_core( array( array( 'p', '[Privacy policy text to be supplied or approved by the client.]' ) ) ) ),
-		'terms'             => array( 'Terms of service', gm_seed_core( array( array( 'p', '[Terms of service to be supplied or approved by the client.]' ) ) ) ),
+		'terms'             => array( 'Terms and conditions', gm_seed_core( array( array( 'p', '[Terms of service to be supplied or approved by the client.]' ) ) ) ),
 	);
 	$policy_ids = array();
 	foreach ( $policies as $slug => $p ) {
@@ -565,7 +565,7 @@ function gm_run_setup() {
 	);
 	gm_seed_menu( 'Footer: Shop', 'footer_shop', array( array( 'Recovery kits', '/product-category/recovery-kits/' ), array( 'Shop by need', '/shop/' ), array( 'Gifts', '/gift-a-mother/' ), array( 'Our story', '/our-story/' ) ), $log );
 	gm_seed_menu( 'Footer: Help', 'footer_help', array( array( 'Track my order', '/track-order/' ), array( 'Shipping and returns', '/shipping-delivery/' ), array( 'FAQs', '/help/' ) ), $log );
-	gm_seed_menu( 'Policies', 'policies', array( array( 'Shipping and delivery', '/shipping-delivery/' ), array( 'Returns and exchanges', '/returns-exchanges/' ), array( 'Privacy policy', '/privacy-policy/' ), array( 'Terms of service', '/terms/' ) ), $log );
+	gm_seed_menu( 'Policies', 'policies', array( array( 'Shipping policy', '/shipping-delivery/' ), array( 'Returns and refunds', '/returns-exchanges/' ), array( 'Privacy policy', '/privacy-policy/' ), array( 'Terms and conditions', '/terms/' ) ), $log );
 
 	// Menu links are site-relative; make them absolute for this install.
 	foreach ( array( 'primary', 'footer_shop', 'footer_help', 'policies' ) as $loc ) {

@@ -257,6 +257,57 @@ function gm_review_photo( $comment_id, $size = 'medium' ) {
 	return $img ? wp_get_attachment_image( $img, $size, false, array( 'class' => 'review-photo', 'loading' => 'lazy' ) ) : '';
 }
 
+/**
+ * Copies the current store's policy texts (inc/seed/policies.json) into the
+ * policy pages. Overwrites those pages' text, so run it only to (re)apply them.
+ *
+ * @return string[] Log lines.
+ */
+function gm_import_policies() {
+	$data = json_decode( file_get_contents( GM_DIR . '/inc/seed/policies.json' ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+	$log  = array();
+	foreach ( $data['pages'] as $p ) {
+		$page = get_page_by_path( $p['slug'] );
+		$args = array(
+			'post_type'    => 'page',
+			'post_status'  => 'publish',
+			'post_title'   => $p['title'],
+			'post_name'    => $p['slug'],
+			'post_content' => '<!-- wp:html -->' . "\n" . $p['html'] . "\n" . '<!-- /wp:html -->',
+		);
+		if ( $page ) {
+			$args['ID'] = $page->ID;
+			$id         = wp_update_post( $args );
+		} else {
+			$id = wp_insert_post( $args );
+		}
+		if ( ! $id || is_wp_error( $id ) ) {
+			$log[] = 'Could not save: ' . $p['slug'];
+			continue;
+		}
+		update_post_meta( $id, '_wp_page_template', 'page-policy.php' );
+		if ( 'privacy-policy' === $p['slug'] ) {
+			update_option( 'wp_page_for_privacy_policy', $id );
+		}
+		if ( 'terms' === $p['slug'] ) {
+			update_option( 'woocommerce_terms_page_id', $id );
+		}
+		// Menu links that used the old page names follow the new ones.
+		$old   = array( 'Returns and exchanges', 'Terms of service', 'Shipping and delivery', 'Privacy policy' );
+		$items = get_posts( array( 'post_type' => 'nav_menu_item', 'numberposts' => -1 ) );
+		foreach ( $items as $item ) {
+			$url = (string) get_post_meta( $item->ID, '_menu_item_url', true );
+			$obj = (int) get_post_meta( $item->ID, '_menu_item_object_id', true );
+			$hit = ( $obj === (int) $id ) || ( $url && untrailingslashit( wp_parse_url( $url, PHP_URL_PATH ) ) === untrailingslashit( wp_parse_url( home_url( '/' . $p['slug'] . '/' ), PHP_URL_PATH ) ) );
+			if ( $hit && in_array( $item->post_title, $old, true ) && $item->post_title !== $p['title'] ) {
+				wp_update_post( array( 'ID' => $item->ID, 'post_title' => $p['title'] ) );
+			}
+		}
+		$log[] = 'Updated ' . $p['title'];
+	}
+	return $log;
+}
+
 if ( defined( 'WP_CLI' ) && WP_CLI ) {
 	WP_CLI::add_command(
 		'gm import-catalog',
@@ -286,6 +337,15 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
 				WP_CLI::log( $line );
 			}
 			WP_CLI::success( 'Reviews imported.' );
+		}
+	);
+	WP_CLI::add_command(
+		'gm import-policies',
+		function () {
+			foreach ( gm_import_policies() as $line ) {
+				WP_CLI::log( $line );
+			}
+			WP_CLI::success( 'Policies imported.' );
 		}
 	);
 }
