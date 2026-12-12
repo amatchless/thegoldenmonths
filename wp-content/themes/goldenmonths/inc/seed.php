@@ -801,6 +801,8 @@ function gm_run_upgrade() {
 	$old = array(
 		'gm_announcement' => 'Free delivery on kits · Cash on delivery · 7-day easy returns',
 		'gm_delivery_text' => 'Free delivery on kits. Cash on delivery available on most pincodes. Return or exchange unopened items within 7 days.',
+		// 10. Prize codes are no longer applied automatically (2026-12-12).
+		'gm_popup_won_text' => 'Use code {code} at checkout. We’ve saved it to your bag, so it applies as soon as you add something.',
 	);
 	foreach ( $old as $mod => $text ) {
 		if ( get_theme_mod( $mod ) === $text ) {

@@ -3,7 +3,8 @@
  * "Delivering your baby soon?" popup with a prize wheel.
  * It uses the same WhatsApp form as the Hospital bag list page (name, number and
  * delivery date are saved under Leads). The prize is picked on the server, one per
- * phone number, and its coupon is applied to the bag as soon as it has something in it.
+ * phone number. The won code is filled into the bag's coupon box; the shopper
+ * applies it themselves, so no coupon is ever added automatically.
  * Edit it in Appearance > Customize > The Golden Months > Prize wheel popup.
  *
  * @package goldenmonths
@@ -89,7 +90,7 @@ function gm_popup_prize_for( $phone ) {
 }
 
 /**
- * Keep the won code so it applies once the bag has something in it.
+ * Keep the won code so the bag can offer it (never applied automatically).
  *
  * @param string $code Coupon code.
  */
@@ -99,24 +100,21 @@ function gm_popup_remember_code( $code ) {
 	}
 }
 
-// Apply the won code to the bag.
-add_action(
-	'wp_loaded',
-	function () {
-		if ( empty( $_COOKIE[ GM_PRIZE_COOKIE ] ) || ! function_exists( 'WC' ) || ! WC()->cart || wp_doing_ajax() ) {
-			return;
-		}
-		$code = wc_format_coupon_code( sanitize_text_field( wp_unslash( $_COOKIE[ GM_PRIZE_COOKIE ] ) ) );
-		if ( WC()->cart->is_empty() ) {
-			return;
-		}
-		if ( wc_get_coupon_id_by_code( $code ) && ! WC()->cart->has_discount( $code ) ) {
-			WC()->cart->apply_coupon( $code );
-		}
-		setcookie( GM_PRIZE_COOKIE, '', time() - 3600, COOKIEPATH ? COOKIEPATH : '/' );
-	},
-	30
-);
+/**
+ * The prize code this shopper won, if it exists and isn't in the bag yet.
+ *
+ * @return string
+ */
+function gm_popup_won_code() {
+	if ( empty( $_COOKIE[ GM_PRIZE_COOKIE ] ) || ! function_exists( 'WC' ) || ! WC()->cart ) {
+		return '';
+	}
+	$code = wc_format_coupon_code( sanitize_text_field( wp_unslash( $_COOKIE[ GM_PRIZE_COOKIE ] ) ) );
+	if ( ! wc_get_coupon_id_by_code( $code ) || WC()->cart->has_discount( $code ) ) {
+		return '';
+	}
+	return $code;
+}
 
 /**
  * Should the popup be on this page?

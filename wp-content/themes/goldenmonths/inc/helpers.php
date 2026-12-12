@@ -74,7 +74,7 @@ function gm_option_defaults() {
 		'popup_note'          => 'We’ll send your gift code and the hospital bag list on WhatsApp. No spam.',
 		'popup_prizes'        => "5% off|TGM5|40\n10% off|TGM10|30\n₹250 off kits|TGM250|20\n15% off|TGM15|10",
 		'popup_won'           => 'You won {prize}!',
-		'popup_won_text'      => 'Use code {code} at checkout. We’ve saved it to your bag, so it applies as soon as you add something.',
+		'popup_won_text'      => 'Use code {code} in your bag. We’ve filled it in for you, so just tap Apply.',
 	);
 }
 

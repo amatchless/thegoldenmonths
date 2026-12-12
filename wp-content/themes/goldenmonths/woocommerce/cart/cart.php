@@ -140,9 +140,13 @@ $gm_to_free   = max( 0, $gm_free_min - $gm_order_sum );
 				<div class="coupon">
 					<label for="coupon_code" class="field"><?php esc_html_e( 'Coupon code', 'goldenmonths' ); ?></label>
 					<div class="coupon-row">
-						<input type="text" name="coupon_code" class="input" id="coupon_code" value="" placeholder="<?php esc_attr_e( 'e.g. TGM10', 'goldenmonths' ); ?>" autocomplete="off">
+						<?php $gm_won = function_exists( 'gm_popup_won_code' ) ? gm_popup_won_code() : ''; ?>
+						<input type="text" name="coupon_code" class="input" id="coupon_code" value="<?php echo esc_attr( strtoupper( $gm_won ) ); ?>" placeholder="<?php esc_attr_e( 'Enter code', 'goldenmonths' ); ?>" autocomplete="off">
 						<button type="submit" class="btn2" name="apply_coupon" value="<?php esc_attr_e( 'Apply', 'goldenmonths' ); ?>"><?php esc_html_e( 'Apply', 'goldenmonths' ); ?></button>
 					</div>
+					<?php if ( $gm_won ) : ?>
+						<p class="small muted coupon-won"><?php esc_html_e( 'Your prize code is filled in. Tap Apply to use it.', 'goldenmonths' ); ?></p>
+					<?php endif; ?>
 					<?php do_action( 'woocommerce_cart_coupon' ); ?>
 				</div>
 			<?php endif; ?>
