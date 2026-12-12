@@ -750,3 +750,76 @@ add_filter(
 	10,
 	4
 );
+
+/*
+ * Create an account: full name, email, mobile, password and confirm password.
+ * Customers choose their own password (the form always shows it).
+ */
+add_filter( 'pre_option_woocommerce_registration_generate_password', fn() => 'no' );
+
+/**
+ * A 10-digit Indian mobile number from what was typed (accepts +91 or a 0 in front).
+ *
+ * @param string $raw Typed value.
+ * @return string Ten digits, or '' when it isn't a valid mobile.
+ */
+function gm_clean_mobile( $raw ) {
+	$d = preg_replace( '/\D/', '', (string) $raw );
+	if ( 12 === strlen( $d ) && 0 === strpos( $d, '91' ) ) {
+		$d = substr( $d, 2 );
+	} elseif ( 11 === strlen( $d ) && '0' === $d[0] ) {
+		$d = substr( $d, 1 );
+	}
+	return preg_match( '/^[6-9]\d{9}$/', $d ) ? $d : '';
+}
+
+add_filter(
+	'woocommerce_process_registration_errors',
+	function ( $errors ) {
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- WooCommerce checked the nonce.
+		$name  = trim( sanitize_text_field( wp_unslash( $_POST['gm_name'] ?? '' ) ) );
+		$phone = sanitize_text_field( wp_unslash( $_POST['gm_phone'] ?? '' ) );
+		$pass  = (string) wp_unslash( $_POST['password'] ?? '' ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+		$pass2 = (string) wp_unslash( $_POST['gm_password2'] ?? '' ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+		// phpcs:enable
+		if ( '' === $name ) {
+			$errors->add( 'gm_name', __( 'Please enter your full name.', 'goldenmonths' ) );
+		}
+		if ( '' === gm_clean_mobile( $phone ) ) {
+			$errors->add( 'gm_phone', __( 'Please enter a valid 10-digit mobile number.', 'goldenmonths' ) );
+		}
+		if ( strlen( $pass ) < 8 ) {
+			$errors->add( 'gm_password', __( 'Please choose a password of at least 8 characters.', 'goldenmonths' ) );
+		} elseif ( $pass !== $pass2 ) {
+			$errors->add( 'gm_password2', __( 'The two passwords don’t match.', 'goldenmonths' ) );
+		}
+		return $errors;
+	}
+);
+
+add_action(
+	'woocommerce_created_customer',
+	function ( $customer_id ) {
+		// phpcs:disable WordPress.Security.NonceVerification.Missing
+		$name  = trim( sanitize_text_field( wp_unslash( $_POST['gm_name'] ?? '' ) ) );
+		$phone = gm_clean_mobile( sanitize_text_field( wp_unslash( $_POST['gm_phone'] ?? '' ) ) );
+		// phpcs:enable
+		$parts = preg_split( '/\s+/', $name, 2 );
+		$first = $parts[0] ?? '';
+		$last  = $parts[1] ?? '';
+		$customer = new WC_Customer( $customer_id );
+		$customer->set_first_name( $first );
+		$customer->set_last_name( $last );
+		$customer->set_display_name( $name );
+		$customer->set_billing_first_name( $first );
+		$customer->set_billing_last_name( $last );
+		$customer->set_shipping_first_name( $first );
+		$customer->set_shipping_last_name( $last );
+		if ( $phone ) {
+			$customer->set_billing_phone( $phone );
+			$customer->set_shipping_phone( $phone );
+		}
+		$customer->save();
+	},
+	5
+);
