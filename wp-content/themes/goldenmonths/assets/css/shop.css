@@ -389,3 +389,10 @@ ul.woocommerce-order-overview li strong { display: block; color: var(--cocoa); f
 .variations select { min-height: 48px; width: 100%; max-width: 320px; border: 1px solid var(--line-strong); border-radius: 12px; padding: 0 16px; background: var(--white); color: var(--cocoa); font: 400 16px var(--sans); }
 .reset_variations { font-size: 13px; color: var(--ink); margin-left: 8px; }
 .single_variation_wrap .woocommerce-variation-price { margin-bottom: 8px; }
+
+/* Continue with Google, and the mobile prompt on My account */
+.btn-google { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; min-height: 48px; padding: 0 20px; border: 1px solid var(--line-strong); border-radius: 999px; background: #FFFFFF; color: var(--cocoa); font-weight: 500; text-decoration: none; transition: background-color .15s ease-out; }
+.btn-google:hover { background: var(--blush); color: var(--cocoa); }
+.or-line { display: flex; align-items: center; gap: 12px; margin: 16px 0; color: var(--muted, #745959); font-size: 14px; }
+.or-line::before, .or-line::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.mobile-ask { display: grid; gap: 8px; padding: 20px; margin-bottom: 24px; }
