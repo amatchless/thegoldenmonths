@@ -52,10 +52,12 @@ foreach ( WC()->cart->get_cart() as $gm_item ) {
 			</tr>
 		<?php endif; ?>
 		<?php if ( wc_tax_enabled() && ! WC()->cart->display_prices_including_tax() ) : ?>
-			<tr class="tax-total">
-				<th><?php echo esc_html( WC()->countries->tax_or_vat() ); ?></th>
-				<td><?php wc_cart_totals_taxes_total_html(); ?></td>
-			</tr>
+			<?php foreach ( WC()->cart->get_tax_totals() as $gm_tax ) : ?>
+				<tr class="tax-rate">
+					<th><?php echo esc_html( $gm_tax->label . ' (' . gm_tax_percent() . ')' ); ?></th>
+					<td><?php echo wp_kses_post( $gm_tax->formatted_amount ); ?></td>
+				</tr>
+			<?php endforeach; ?>
 		<?php endif; ?>
 		<?php do_action( 'woocommerce_cart_totals_before_order_total' ); ?>
 		<tr class="order-total">
@@ -64,7 +66,7 @@ foreach ( WC()->cart->get_cart() as $gm_item ) {
 		</tr>
 		<?php do_action( 'woocommerce_cart_totals_after_order_total' ); ?>
 	</table>
-	<?php if ( gm_opt( 'tax_note' ) ) : ?><p class="small summary-note"><?php echo esc_html( gm_opt( 'tax_note' ) ); ?></p><?php endif; ?>
+	<?php if ( gm_opt( 'tax_note' ) && ! ( wc_tax_enabled() && ! WC()->cart->display_prices_including_tax() ) ) : ?><p class="small summary-note"><?php echo esc_html( gm_opt( 'tax_note' ) ); ?></p><?php endif; ?>
 	<div class="wc-proceed-to-checkout">
 		<?php do_action( 'woocommerce_proceed_to_checkout' ); ?>
 	</div>

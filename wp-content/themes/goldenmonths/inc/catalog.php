@@ -187,6 +187,76 @@ function gm_import_catalog( $args = array() ) {
 	return $log;
 }
 
+/**
+ * Copies the current store's customer reviews (inc/seed/reviews.json) into
+ * WooCommerce product reviews, with the customer's photo. Safe to run again.
+ *
+ * @param array $args images (bool), base (alternative image folder URL).
+ * @return string[] Log lines.
+ */
+function gm_import_reviews( $args = array() ) {
+	$args = wp_parse_args( $args, array( 'images' => true, 'base' => '' ) );
+	$data = json_decode( file_get_contents( GM_DIR . '/inc/seed/reviews.json' ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+	$log  = array();
+	update_option( 'woocommerce_enable_reviews', 'yes' );
+	update_option( 'woocommerce_enable_review_rating', 'yes' );
+	foreach ( $data['reviews'] as $r ) {
+		$post = get_page_by_path( $r['product'], OBJECT, 'product' );
+		if ( ! $post ) {
+			$log[] = 'Skipped (product not found): ' . $r['product'];
+			continue;
+		}
+		$key   = md5( $r['name'] . '|' . $r['product'] );
+		$found = get_comments( array( 'post_id' => $post->ID, 'meta_key' => '_gm_import_key', 'meta_value' => $key, 'count' => true ) ); // phpcs:ignore WordPress.DB.SlowDBQuery
+		if ( $found ) {
+			$log[] = 'Already there: ' . $r['name'];
+			continue;
+		}
+		$id = wp_insert_comment(
+			array(
+				'comment_post_ID'  => $post->ID,
+				'comment_author'   => $r['name'],
+				'comment_content'  => $r['text'],
+				'comment_type'     => 'review',
+				'comment_approved' => 1,
+				'comment_date'     => $r['date'] . ' 10:00:00',
+				'comment_date_gmt' => $r['date'] . ' 04:30:00',
+			)
+		);
+		if ( ! $id ) {
+			continue;
+		}
+		update_comment_meta( $id, 'rating', (int) $r['rating'] );
+		update_comment_meta( $id, 'verified', 0 );
+		update_comment_meta( $id, '_gm_import_key', $key );
+		if ( $args['images'] && ! empty( $r['photo'] ) ) {
+			$img = gm_catalog_image( $r['photo'], $post->ID, sprintf( 'Photo from %s', $r['name'] ), $args['base'] );
+			if ( $img ) {
+				update_comment_meta( $id, '_gm_photo', $img );
+			}
+		}
+		$log[] = 'Added review by ' . $r['name'] . ' on ' . $post->post_title;
+	}
+	foreach ( $data['reviews'] as $r ) {
+		$post = get_page_by_path( $r['product'], OBJECT, 'product' );
+		if ( $post ) {
+			WC_Comments::clear_transients( $post->ID );
+		}
+	}
+	return $log;
+}
+
+/**
+ * Photo attached to a review, as an <img> (or empty).
+ *
+ * @param int    $comment_id Review id.
+ * @param string $size       Image size.
+ */
+function gm_review_photo( $comment_id, $size = 'medium' ) {
+	$img = (int) get_comment_meta( $comment_id, '_gm_photo', true );
+	return $img ? wp_get_attachment_image( $img, $size, false, array( 'class' => 'review-photo', 'loading' => 'lazy' ) ) : '';
+}
+
 if ( defined( 'WP_CLI' ) && WP_CLI ) {
 	WP_CLI::add_command(
 		'gm import-catalog',
@@ -201,6 +271,21 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
 				WP_CLI::log( $line );
 			}
 			WP_CLI::success( 'Catalogue imported.' );
+		}
+	);
+	WP_CLI::add_command(
+		'gm import-reviews',
+		function ( $pos, $assoc ) {
+			$log = gm_import_reviews(
+				array(
+					'images' => empty( $assoc['skip-images'] ),
+					'base'   => $assoc['image-base'] ?? '',
+				)
+			);
+			foreach ( $log as $line ) {
+				WP_CLI::log( $line );
+			}
+			WP_CLI::success( 'Reviews imported.' );
 		}
 	);
 }

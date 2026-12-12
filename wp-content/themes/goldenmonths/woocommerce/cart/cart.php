@@ -142,6 +142,7 @@ foreach ( WC()->cart->get_cart() as $gm_item ) {
 			<?php endif; ?>
 			<?php woocommerce_cart_totals(); ?>
 		</div>
+		<?php echo gm_bag_review(); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 		<ul class="bag-trust">
 			<li><?php echo gm_icon( 'return', 20 ); // phpcs:ignore WordPress.Security.EscapeOutput ?><span><?php esc_html_e( '7-day returns or exchange on unopened items', 'goldenmonths' ); ?></span></li>
 			<?php if ( gm_opt( 'whatsapp' ) ) : ?>

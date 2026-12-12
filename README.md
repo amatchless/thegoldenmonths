@@ -31,6 +31,10 @@ First run on a new install: Appearance > Golden Months setup > "Create starter c
 
 The full catalogue from the current store (10 products with prices, sizes, product details and all photos) is in `inc/seed/catalog.json`; `wp gm import-catalog` creates missing products and updates the rest. Kits keep the photos chosen for the design.
 
+Customer reviews from the current store are in `inc/seed/reviews.json`; `wp gm import-reviews` adds them as product reviews with the customer photos (safe to run again). They show on product pages, as stars on product cards, in the homepage Reviews block and as one quote in the bag.
+
+GST: `wp gm upgrade` turns on taxes with an 18% GST rate added on top of the shown prices, and turns on cash on delivery. The line under prices is in Customizer > The Golden Months > Checkout.
+
 After deploying a new version, run `wp gm upgrade` (also on that setup screen). It applies content changes between versions, such as renaming "&" to "and" and adding the prize coupons, and is safe to run again.
 
 ## Plugins

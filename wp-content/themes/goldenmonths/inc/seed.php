@@ -688,6 +688,53 @@ function gm_run_upgrade() {
 		$log[] = 'Created coupon: ' . $code . ( 'draft' === $c[3] ? ' (draft)' : '' );
 	}
 
+	// 5. GST: 18% added on top of the shown prices, as its own line in the bag and at checkout.
+	if ( class_exists( 'WC_Tax' ) ) {
+		update_option( 'woocommerce_calc_taxes', 'yes' );
+		update_option( 'woocommerce_prices_include_tax', 'no' );
+		update_option( 'woocommerce_tax_display_shop', 'excl' );
+		update_option( 'woocommerce_tax_display_cart', 'excl' );
+		update_option( 'woocommerce_tax_total_display', 'itemized' );
+		update_option( 'woocommerce_tax_based_on', 'base' );
+		if ( ! WC_Tax::get_rates_for_tax_class( '' ) ) {
+			WC_Tax::_insert_tax_rate(
+				array(
+					'tax_rate_country'  => '',
+					'tax_rate_state'    => '',
+					'tax_rate'          => '18.0000',
+					'tax_rate_name'     => 'GST',
+					'tax_rate_priority' => 1,
+					'tax_rate_compound' => 0,
+					'tax_rate_shipping' => 1,
+					'tax_rate_order'    => 0,
+					'tax_rate_class'    => '',
+				)
+			);
+			$log[] = 'Added the 18% GST rate';
+		}
+		if ( 'Inclusive of all taxes' === get_theme_mod( 'gm_tax_note' ) ) {
+			remove_theme_mod( 'gm_tax_note' );
+		}
+	}
+
+	// 6. Cash on delivery.
+	$cod = (array) get_option( 'woocommerce_cod_settings', array() );
+	if ( 'yes' !== ( $cod['enabled'] ?? '' ) ) {
+		$cod = array_merge(
+			array(
+				'title'              => 'Cash on delivery',
+				'description'        => 'Pay the courier in cash or UPI when your order arrives.',
+				'instructions'       => 'Please keep the amount ready in cash or UPI when the courier arrives.',
+				'enable_for_methods' => array(),
+				'enable_for_virtual' => 'yes',
+			),
+			$cod
+		);
+		$cod['enabled'] = 'yes';
+		update_option( 'woocommerce_cod_settings', $cod );
+		$log[] = 'Turned on cash on delivery';
+	}
+
 	return $log;
 }
 

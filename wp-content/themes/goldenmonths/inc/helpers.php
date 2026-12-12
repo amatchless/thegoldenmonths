@@ -35,7 +35,7 @@ function gm_option_defaults() {
 		'youtube'             => '',
 		'gtm_id'              => '',
 		'trust_points'        => "Cash on delivery\n7-day returns or exchange\nGift-boxed with a note\nSecure payment by Razorpay",
-		'tax_note'            => 'Inclusive of all taxes',
+		'tax_note'            => 'Plus 18% GST, added at checkout',
 		'delivery_title'      => 'Delivery, COD and returns',
 		'delivery_text'       => 'Free delivery on kits. Cash on delivery available on most pincodes. Return or exchange unopened items within 7 days.',
 		'pincode_title'       => 'Check delivery to your pincode',

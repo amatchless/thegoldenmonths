@@ -650,3 +650,54 @@ add_filter( 'gettext', function ( $translated, $text, $domain ) {
 	);
 	return $map[ $text ] ?? $translated;
 }, 10, 3 );
+
+/**
+ * The standard GST rate as text, e.g. "18%".
+ */
+function gm_tax_percent() {
+	$rates = class_exists( 'WC_Tax' ) ? WC_Tax::get_rates_for_tax_class( '' ) : array();
+	foreach ( $rates as $rate ) {
+		return rtrim( rtrim( number_format( (float) $rate->tax_rate, 2 ), '0' ), '.' ) . '%';
+	}
+	return '';
+}
+
+// Customer photo under a product review.
+add_action(
+	'woocommerce_review_after_comment_text',
+	function ( $comment ) {
+		$img = gm_review_photo( $comment->comment_ID );
+		if ( $img ) {
+			echo '<div class="review-media">' . $img . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput
+		}
+	}
+);
+
+/**
+ * One short customer review for the bag, preferring products already in it.
+ */
+function gm_bag_review() {
+	if ( ! WC()->cart ) {
+		return '';
+	}
+	$ids = array();
+	foreach ( WC()->cart->get_cart() as $item ) {
+		$ids[] = (int) $item['product_id'];
+	}
+	$args = array(
+		'post_type'  => 'product',
+		'status'     => 'approve',
+		'type'       => 'review',
+		'number'     => 1,
+		'meta_query' => array( array( 'key' => 'rating', 'value' => 5, 'compare' => '>=', 'type' => 'NUMERIC' ) ), // phpcs:ignore WordPress.DB.SlowDBQuery
+	);
+	$found = $ids ? get_comments( $args + array( 'post__in' => $ids ) ) : array();
+	if ( ! $found ) {
+		$found = get_comments( $args );
+	}
+	if ( ! $found ) {
+		return '';
+	}
+	$c = $found[0];
+	return '<figure class="bag-quote">' . gm_stars( 5 ) . '<blockquote>' . esc_html( wp_trim_words( $c->comment_content, 22 ) ) . '</blockquote><figcaption class="small">' . esc_html( $c->comment_author . ' · ' . get_the_title( $c->comment_post_ID ) ) . '</figcaption></figure>';
+}
