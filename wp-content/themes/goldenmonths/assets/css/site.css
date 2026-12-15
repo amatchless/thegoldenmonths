@@ -59,6 +59,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .sec-pagehero { padding: 48px 0 40px; }
 .sec-banner { padding: 0 0 56px; }
 .sec-banner + .sec-banner, .sec-shop + .sec-banner { padding-top: 0; }
+/* After a coloured band, give the banner its own space so it never straddles two backgrounds. */
+.sec.bg-blush + .sec-banner, .sec.bg-dark + .sec-banner, .sec.bg-lines + .sec-banner { padding-top: 64px; }
 .stack-4, .stack-8, .stack-12, .stack-16, .stack-20, .stack-24, .stack-28, .stack-32, .stack-40, .stack-48, .stack-56 { display: flex; flex-direction: column; }
 .stack-4 { gap: 4px; } .stack-8 { gap: 8px; } .stack-12 { gap: 12px; } .stack-16 { gap: 16px; } .stack-20 { gap: 20px; } .stack-24 { gap: 24px; } .stack-28 { gap: 28px; } .stack-32 { gap: 32px; } .stack-40 { gap: 40px; } .stack-48 { gap: 48px; } .stack-56 { gap: 56px; }
 .split { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; }
@@ -247,6 +249,7 @@ a.herocard:hover { color: var(--cocoa); box-shadow: 0 10px 28px rgba(75,48,48,.1
 .price-was { color: var(--muted); font-size: .9em; }
 .price-lg { font-size: 18px; }
 .pagehero-img { width: 100%; height: 480px; object-fit: cover; }
+.pagehero-img.fit-whole { width: auto; max-width: 100%; height: auto; max-height: 640px; margin-left: auto; display: block; }
 
 /* Need tiles */
 .tile-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
@@ -520,6 +523,8 @@ a.herocard:hover { color: var(--cocoa); box-shadow: 0 10px 28px rgba(75,48,48,.1
 	.sec-hero .hero-media { order: -1; }
 	.sec-hero .split { gap: 24px; }
 	.pagehero-img { height: 320px; }
+	.pagehero-img.fit-whole { height: auto; margin: 0 auto; }
+	.sec.bg-blush + .sec-banner, .sec.bg-dark + .sec-banner, .sec.bg-lines + .sec-banner { padding-top: 40px; }
 	.herocard { left: 12px; bottom: 16px; }
 	.panel, .image-cta-body, .kit-banner-body { padding: 28px 24px; }
 	.banner { padding: 24px; }

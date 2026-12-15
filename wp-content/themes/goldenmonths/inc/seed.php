@@ -623,6 +623,7 @@ function gm_community_content() {
 			'btn1_url'   => $join,
 			'image'      => gm_def_img( 'community.jpg', 'Mothers smiling as they chat in the Golden Months WhatsApp community' ),
 			'shape'      => 'rounded',
+			'fit'        => 'whole',
 		)
 	)
 	. gm_seed_block(

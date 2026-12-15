@@ -30,7 +30,7 @@ $h_class = 'medium' === $a['size'] ? 'h1p' : 'h1';
 		</div>
 		<?php if ( $has_img ) : ?>
 			<div class="split-media">
-				<?php echo gm_img( $a['image'], 'gm-wide', array( 'class' => 'pagehero-img shape-' . $a['shape'], 'loading' => 'eager' ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+				<?php echo gm_img( $a['image'], 'gm-wide', array( 'class' => 'pagehero-img shape-' . $a['shape'] . ( 'whole' === ( $a['fit'] ?? 'fill' ) ? ' fit-whole' : '' ), 'loading' => 'eager' ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 			</div>
 		<?php endif; ?>
 	</div>

@@ -320,6 +320,7 @@ function gm_block_definitions() {
 			) + gm_fields_link( 'btn1', '', '', 'Main button' ) + gm_fields_link( 'btn2', '', '', 'Second button' ) + array(
 				'image'       => array( 'type' => 'image', 'label' => 'Photo (optional)', 'default' => array() ),
 				'shape'       => array( 'type' => 'select', 'label' => 'Photo shape', 'default' => 'arch', 'options' => array( 'arch' => 'Arch', 'leaf' => 'Leaf (one round corner)', 'rounded' => 'Rounded' ) ),
+				'fit'         => array( 'type' => 'select', 'label' => 'Photo fit', 'default' => 'fill', 'options' => array( 'fill' => 'Fill the frame (may crop)', 'whole' => 'Show the whole photo' ) ),
 				'form'        => array( 'type' => 'toggle', 'label' => 'Show the WhatsApp checklist form', 'default' => false ),
 				'form_button' => array( 'type' => 'text', 'label' => 'Form button text', 'default' => 'Send me the list' ),
 				'form_date'   => array( 'type' => 'toggle', 'label' => 'Ask for the due date', 'default' => true ),
