@@ -152,7 +152,7 @@ a.added_to_cart { display: none; }
 .footer-brand.wordmark { color: var(--gold-light); }
 .footer-brand .wm-main { font-size: 30px; }
 
-.mainnav { display: flex; gap: 28px; flex: 1; justify-content: center; flex-wrap: wrap; font-weight: 500; font-size: 15px; }
+.mainnav { display: flex; gap: 26px; flex: 1; justify-content: center; flex-wrap: nowrap; white-space: nowrap; font-weight: 500; font-size: 15px; }
 .navlink { color: var(--cocoa); text-decoration: none; padding: 8px 0; border-bottom: 2px solid transparent; }
 .navlink:hover { color: var(--cocoa); border-bottom-color: var(--line); }
 .navlink.on { border-bottom-color: var(--gold); }
@@ -161,6 +161,8 @@ a.added_to_cart { display: none; }
 .icon-btn:hover { background: var(--blush); color: var(--cocoa); }
 .bag-count { position: absolute; top: 4px; right: 2px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: var(--gold); color: var(--cocoa); font-size: 11px; font-weight: 600; line-height: 18px; text-align: center; }
 .menu-btn { display: none; }
+/* Seven links fit from 1180px; below that the menu button takes over. */
+@media (max-width: 1180px) { .mainnav { display: none; } .menu-btn { display: inline-flex; } .header-icons { margin-left: auto; } }
 .search-panel { border-top: 1px solid var(--line); padding: 16px 0; background: var(--page); }
 .search-row { display: flex; gap: 12px; }
 .search-row .input { flex: 1; }

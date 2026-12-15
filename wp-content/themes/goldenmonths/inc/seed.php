@@ -561,6 +561,8 @@ function gm_run_setup() {
 			array( 'Gift a mother', '/gift-a-mother/' ),
 			array( 'Hospital bag list', '/hospital-bag-list/' ),
 			array( 'Guides', '/guides/' ),
+			array( 'Moms community', '/community/' ),
+			array( 'Contact us', '/contact/' ),
 		),
 		$log
 	);
@@ -601,46 +603,47 @@ function gm_run_setup() {
  */
 function gm_seed_extra_pages( &$log ) {
 	gm_seed_page( 'contact', 'Contact us', gm_seed_block( 'contact' ), $log );
-	gm_seed_page(
-		'community',
-		'Moms community',
-		gm_seed_block(
-			'page-hero',
-			array(
-				'eyebrow'   => 'Moms community',
-				'heading'   => 'This is your space, mama',
-				'text'      => 'A free community for mothers, where we talk about ourselves. Not our babies. Not our husbands. Ourselves.',
-				'btn1_label' => 'Join our WhatsApp community, it’s free',
-				'btn1_url'  => 'https://chat.whatsapp.com/LSMVdCv8oiEC6Dx0JO8DYC',
-				'image'     => gm_def_img( 'community.jpg', 'Mothers smiling as they chat in the Golden Months WhatsApp community' ),
-				'shape'     => 'rounded',
-			)
+	gm_seed_page( 'community', 'Moms community', gm_community_content(), $log );
+}
+
+/**
+ * Moms community page, with the wording from the live site's community page.
+ *
+ * @return string
+ */
+function gm_community_content() {
+	$join = 'https://chat.whatsapp.com/LSMVdCv8oiEC6Dx0JO8DYC';
+	return gm_seed_block(
+		'page-hero',
+		array(
+			'eyebrow'    => 'Mom’s community',
+			'heading'    => 'This is your space, mama.',
+			'text'       => 'A free community for mothers, where we talk about ourselves. Not our babies. Not our husbands. Ourselves.',
+			'btn1_label' => 'Join our WhatsApp community, it’s free',
+			'btn1_url'   => $join,
+			'image'      => gm_def_img( 'community.jpg', 'Mothers smiling as they chat in the Golden Months WhatsApp community' ),
+			'shape'      => 'rounded',
 		)
-		. gm_seed_block(
-			'values',
-			array(
-				'eyebrow' => 'Why join',
-				'heading' => 'Most mom groups talk about babies',
-				'text'    => 'Sleep schedules. Feeding charts. Milestone trackers. The Golden Months community is different: here we talk about you. Your healing, your identity, your feelings, your wins and your hard days.',
-				'items'   => array(
-					array( 'title' => 'No judgement', 'text' => 'No advice unless you ask for it. Just women who get it.' ),
-					array( 'title' => 'Only for mothers', 'text' => 'Pregnant, about to deliver or years in: every mother is welcome.' ),
-					array( 'title' => 'Free, private and safe', 'text' => 'Free to join on WhatsApp. What’s shared there stays there.' ),
-				),
-			)
+	)
+	. gm_seed_block(
+		'story',
+		array(
+			'heading' => 'Golden Months Community is different',
+			'body'    => "Most mom groups talk about babies. Sleep schedules. Feeding charts. Milestone trackers.\n\nHere we talk about you: your healing, your identity, your feelings, your wins, your hard days.\n\nNo judgement. No advice unless asked. Just women who get it.",
+			'quote'   => '“This is women’s talk. Not women’s talk about everyone else.”',
+			'cite'    => '',
 		)
-		. gm_seed_block(
-			'banner',
-			array(
-				'style'    => 'dark',
-				'heading'  => '“This is women’s talk. Not women’s talk about everyone else.”',
-				'text'     => 'Free to join. Private and safe. Only for mothers.',
-				'whatsapp' => false,
-				'btn_label' => 'Join on WhatsApp',
-				'btn_url'  => 'https://chat.whatsapp.com/LSMVdCv8oiEC6Dx0JO8DYC',
-			)
-		),
-		$log
+	)
+	. gm_seed_block(
+		'banner',
+		array(
+			'style'     => 'dark',
+			'heading'   => 'Join our WhatsApp community',
+			'text'      => 'It’s free. Private and safe. Only for mothers.',
+			'whatsapp'  => false,
+			'btn_label' => 'Join now, it’s free',
+			'btn_url'   => $join,
+		)
 	);
 }
 
@@ -907,6 +910,14 @@ function gm_run_upgrade() {
 	}
 	gm_seed_extra_pages( $log );
 	gm_menu_add_once( 'footer_help', 'Contact us', '/contact/', $log );
+	// 12. The community page uses the live site's wording; both pages go in the main menu.
+	$community = get_page_by_path( 'community' );
+	if ( $community && false !== strpos( $community->post_content, 'Most mom groups talk about babies' ) && false !== strpos( $community->post_content, 'wp:gm/values' ) ) {
+		wp_update_post( array( 'ID' => $community->ID, 'post_content' => wp_slash( gm_community_content() ) ) );
+		$log[] = 'Updated the Moms community page';
+	}
+	gm_menu_add_once( 'primary', 'Moms community', '/community/', $log );
+	gm_menu_add_once( 'primary', 'Contact us', '/contact/', $log );
 	gm_menu_add_once( 'footer_shop', 'Moms community', '/community/', $log );
 	foreach ( array( 'contact' => 'Contact The Golden Months on WhatsApp, phone or email, Monday to Saturday, or send us a message.', 'community' => 'A free WhatsApp community for mothers to talk about themselves: healing, identity, feelings, wins and hard days. Private and safe.' ) as $slug => $desc ) {
 		$page = get_page_by_path( $slug );
