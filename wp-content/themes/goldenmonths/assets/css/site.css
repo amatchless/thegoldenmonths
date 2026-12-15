@@ -141,7 +141,17 @@ a.added_to_cart { display: none; }
 .brand:hover { color: var(--cocoa); }
 .brand-logo { max-height: 48px; width: auto; }
 .logo-name { font: 600 27px var(--serif); letter-spacing: -.01em; color: var(--cocoa); }
-.logo-tag { font-size: 13px; color: var(--ink); margin-top: 4px; }
+.logo-tag { font-size: 12px; color: var(--ink); margin-top: 6px; text-align: center; }
+/* Wordmark set like the logo: Playfair Display caps, THE / GOLDEN / MONTHS */
+.wordmark { display: inline-flex; flex-direction: column; align-items: center; font-family: 'Playfair Display', var(--serif); text-transform: uppercase; color: var(--ink); line-height: 1; }
+.wm-the { display: flex; align-items: center; gap: 8px; font-size: 9px; font-weight: 700; letter-spacing: .3em; padding-left: .3em; }
+.wm-the::before, .wm-the::after { content: ""; width: 22px; height: 1px; background: currentColor; opacity: .6; }
+.wm-main { font-size: 25px; font-weight: 700; letter-spacing: .06em; padding-left: .06em; margin-top: 2px; }
+.wm-last { font-size: 11px; font-weight: 400; letter-spacing: .42em; padding-left: .42em; margin-top: 3px; }
+.wordmark.wm-sm .wm-main { font-size: 20px; }
+.footer-brand.wordmark { color: var(--gold-light); }
+.footer-brand .wm-main { font-size: 30px; }
+
 .mainnav { display: flex; gap: 28px; flex: 1; justify-content: center; flex-wrap: wrap; font-weight: 500; font-size: 15px; }
 .navlink { color: var(--cocoa); text-decoration: none; padding: 8px 0; border-bottom: 2px solid transparent; }
 .navlink:hover { color: var(--cocoa); border-bottom-color: var(--line); }
@@ -244,6 +254,8 @@ a.herocard:hover { color: var(--cocoa); box-shadow: 0 10px 28px rgba(75,48,48,.1
 .need-text { font-size: 14px; color: var(--cocoa-2); }
 .need-cta { margin-top: auto; font-size: 14px; font-weight: 500; color: var(--ink); }
 .need-tile.is-dark { background: var(--cocoa); color: var(--page); }
+.need-tile.has-img { padding-top: 12px; }
+.need-img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-md); margin-bottom: 4px; background: var(--blush); }
 .need-tile.is-dark .need-text { color: var(--blush); }
 .need-tile.is-dark .need-cta { color: var(--gold-light); }
 .bg-dark .need-tile:not(.is-dark), .bg-lines .need-tile:not(.is-dark), .need-grid-light .need-tile:not(.is-dark) { border: 1px solid var(--line); }
@@ -392,6 +404,9 @@ a.herocard:hover { color: var(--cocoa); box-shadow: 0 10px 28px rgba(75,48,48,.1
 .tile:hover { color: var(--cocoa); border-color: var(--line-strong); }
 .tile-icon { color: var(--ink); margin-bottom: 8px; }
 .tile b { font-weight: 500; font-size: 17px; }
+.contact-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px; align-items: start; }
+@media (max-width: 860px) { .contact-grid { grid-template-columns: 1fr; } }
+.contact-note { color: var(--blush); }
 .contact-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; font-size: 15px; color: var(--blush); }
 .contact-list li { display: flex; gap: 12px; align-items: flex-start; }
 .contact-list svg { flex: none; color: var(--gold-light); margin-top: 2px; }
@@ -460,7 +475,7 @@ a.herocard:hover { color: var(--cocoa); box-shadow: 0 10px 28px rgba(75,48,48,.1
 /* Footer */
 .site-footer { background: var(--cocoa); color: var(--blush); padding: 56px 0 32px; font-size: 14px; }
 .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 28px; }
-.footer-brand { font: 600 27px var(--serif); color: var(--page); }
+.footer-brand { color: var(--gold-light); }
 .footer-col { display: flex; flex-direction: column; gap: 8px; }
 .footer-col b { color: var(--page); font-weight: 500; }
 .site-footer a { color: var(--blush); text-decoration: none; }
@@ -479,7 +494,8 @@ a.herocard:hover { color: var(--cocoa); box-shadow: 0 10px 28px rgba(75,48,48,.1
 @media (max-width: 900px) {
 	.mainnav { display: none; }
 	.menu-btn { display: inline-flex; }
-	.logo-name { font-size: 22px; }
+	.wordmark:not(.footer-brand) .wm-main { font-size: 21px; }
+	.brand .logo-tag { display: none; }
 	.hide-sm { display: none !important; }
 	.guide-side { position: static; }
 }
@@ -498,7 +514,9 @@ a.herocard:hover { color: var(--cocoa); box-shadow: 0 10px 28px rgba(75,48,48,.1
 	.sec-pagehero { padding: 32px 0 24px; }
 	.sec-tight { padding: 24px 0 48px; }
 	.split, .with-side { gap: 32px; }
-	.heroimg { height: 360px; }
+	.heroimg { height: 300px; }
+	.sec-hero .hero-media { order: -1; }
+	.sec-hero .split { gap: 24px; }
 	.pagehero-img { height: 320px; }
 	.herocard { left: 12px; bottom: 16px; }
 	.panel, .image-cta-body, .kit-banner-body { padding: 28px 24px; }
@@ -517,6 +535,8 @@ a.herocard:hover { color: var(--cocoa); box-shadow: 0 10px 28px rgba(75,48,48,.1
 	.reel { height: 300px; }
 	.tile-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 	.need-tile { min-height: 150px; padding: 16px; }
+	.need-tile.has-img { padding: 8px 8px 14px; }
+	.need-tile.has-img > span { padding: 0 6px; }
 	.need-title { font-size: 22px; }
 	.kit-img { height: 240px; }
 	.guide-featured .guide-img { height: 260px; }

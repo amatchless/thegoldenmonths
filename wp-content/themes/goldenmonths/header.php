@@ -38,7 +38,7 @@ if ( $gm_announce ) :
 			<?php if ( has_custom_logo() ) : ?>
 				<?php echo wp_get_attachment_image( get_theme_mod( 'custom_logo' ), 'medium', false, array( 'class' => 'brand-logo', 'alt' => get_bloginfo( 'name' ) ) ); ?>
 			<?php else : ?>
-				<span class="logo-name"><?php echo esc_html( gm_opt( 'brand_name' ) ); ?></span>
+				<?php echo gm_wordmark(); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 				<?php if ( gm_opt( 'brand_tagline' ) ) : ?><span class="logo-tag"><?php echo esc_html( gm_opt( 'brand_tagline' ) ); ?></span><?php endif; ?>
 			<?php endif; ?>
 		</a>
@@ -73,7 +73,7 @@ if ( $gm_announce ) :
 <div class="drawer" id="gm-menu" hidden>
 	<div class="drawer-panel" role="dialog" aria-modal="true" aria-label="<?php esc_attr_e( 'Menu', 'goldenmonths' ); ?>">
 		<div class="drawer-head">
-			<span class="logo-name"><?php echo esc_html( gm_opt( 'brand_name' ) ); ?></span>
+			<?php echo gm_wordmark( 'wm-sm' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 			<button type="button" class="icon-btn" data-close aria-label="<?php esc_attr_e( 'Close menu', 'goldenmonths' ); ?>"><?php echo gm_icon( 'close' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></button>
 		</div>
 		<nav class="drawer-nav" aria-label="<?php esc_attr_e( 'Main', 'goldenmonths' ); ?>">

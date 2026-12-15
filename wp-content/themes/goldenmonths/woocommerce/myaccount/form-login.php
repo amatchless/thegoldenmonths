@@ -82,6 +82,7 @@ do_action( 'woocommerce_before_customer_login_form' ); ?>
 				<label for="reg_email"><?php esc_html_e( 'Email address', 'goldenmonths' ); ?>&nbsp;<span class="required" aria-hidden="true">*</span><span class="screen-reader-text"><?php esc_html_e( 'Required', 'woocommerce' ); ?></span></label>
 				<input type="email" class="woocommerce-Input woocommerce-Input--text input-text" name="email" id="reg_email" autocomplete="email" value="<?php echo ( ! empty( $_POST['email'] ) ) ? esc_attr( wp_unslash( $_POST['email'] ) ) : ''; ?>" required aria-required="true" /><?php // @codingStandardsIgnoreLine ?>
 			</p>
+			<?php if ( function_exists( 'gm_otp_field' ) ) { gm_otp_field(); } ?>
 			<p class="woocommerce-form-row woocommerce-form-row--wide form-row form-row-wide">
 				<label for="reg_phone"><?php esc_html_e( 'Mobile number', 'goldenmonths' ); ?>&nbsp;<span class="required" aria-hidden="true">*</span><span class="screen-reader-text"><?php esc_html_e( 'Required', 'woocommerce' ); ?></span></label>
 				<input type="tel" class="woocommerce-Input woocommerce-Input--text input-text" name="gm_phone" id="reg_phone" autocomplete="tel" value="<?php echo ( ! empty( $_POST['gm_phone'] ) ) ? esc_attr( wp_unslash( $_POST['gm_phone'] ) ) : ''; ?>" inputmode="numeric" pattern="[0-9 +]{10,15}" placeholder="10-digit mobile number" required aria-required="true" /><?php // @codingStandardsIgnoreLine ?>

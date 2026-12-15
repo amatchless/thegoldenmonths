@@ -86,8 +86,8 @@ function gm_block_definitions() {
 			'title'       => 'Home hero',
 			'icon'        => 'cover-image',
 			'description' => 'Big opening section with heading, buttons, arched photo and a product card.',
-			'fields'      => gm_fields_heading( 'Made for mothers, by a mother', 'Everything your body needs after birth, in one box' ) + array(
-				'text'        => array( 'type' => 'textarea', 'label' => 'Intro text', 'default' => 'Pads, peri bottle, belt, sitz bath and more, picked for the first six weeks. So you spend less time figuring out what to buy, and more time resting.' ),
+			'fields'      => gm_fields_heading( 'For a mother, by a mother', 'Because mother needs the mothering too' ) + array(
+				'text'        => array( 'type' => 'textarea', 'label' => 'Intro text', 'default' => 'Recovery kits, belts, teas and bath care for every mother: pregnant, about to deliver, or recovering after birth. Picked by a mother, so you spend less time figuring out what to buy and more time being looked after.' ),
 			) + gm_fields_link( 'btn1', 'Shop recovery kits from ₹2,999', '/product-category/recovery-kits/', 'Main button' )
 			+ gm_fields_link( 'btn2', 'Which kit is right for me?', '/#kits', 'Second button' ) + array(
 				'image'        => array( 'type' => 'image', 'label' => 'Photo', 'default' => gm_def_img( 'hero-products.jpg', 'The Golden Months sitz bath salt, bath salt, recovery tea and heating belt' ) ),
@@ -117,14 +117,15 @@ function gm_block_definitions() {
 							'cta'   => array( 'type' => 'text', 'label' => 'Link text', 'default' => '' ),
 							'url'   => array( 'type' => 'url', 'label' => 'Link', 'default' => '' ),
 							'dark'  => array( 'type' => 'toggle', 'label' => 'Dark tile', 'default' => false ),
+							'image' => array( 'type' => 'image', 'label' => 'Photo (optional)', 'default' => array() ),
 						),
 						'default' => array(
-							array( 'title' => 'Bathroom visits', 'text' => 'Sitz bath salt, hand and face wipes, bed bath wipes', 'cta' => '3 products →', 'url' => '/product-category/bathroom-visits/', 'dark' => false ),
-							array( 'title' => 'Bleeding and pads', 'text' => 'Maternity pads, disposable panties', 'cta' => 'In every kit →', 'url' => '/product-category/recovery-kits/', 'dark' => false ),
-							array( 'title' => 'Cramps and back pain', 'text' => 'Heating belt, cramp relief roll-on, Epsom bath salt', 'cta' => '3 products →', 'url' => '/product-category/cramps-back-pain/', 'dark' => false ),
-							array( 'title' => 'Belly and core', 'text' => '2-in-1 abdominal and pelvis belt', 'cta' => '1 product →', 'url' => '/product-category/belly-core/', 'dark' => false ),
-							array( 'title' => 'Rest and healing', 'text' => 'The Golden Brew recovery tea', 'cta' => '1 product →', 'url' => '/product-category/rest-healing/', 'dark' => false ),
-							array( 'title' => 'Not sure? Start with a kit', 'text' => 'Everything above, packed for you', 'cta' => 'Compare kits →', 'url' => '/#kits', 'dark' => true ),
+							array( 'title' => 'Bathroom visits', 'text' => 'Sitz bath salt, hand and face wipes, bed bath wipes', 'cta' => '3 products →', 'url' => '/product-category/bathroom-visits/', 'dark' => false, 'image' => gm_def_img( 'sitz-bath-salt.jpg', 'Sitz bath salt jar' ) ),
+							array( 'title' => 'Bleeding and pads', 'text' => 'Maternity pads, disposable panties', 'cta' => 'In every kit →', 'url' => '/product-category/recovery-kits/', 'dark' => false, 'image' => gm_def_img( 'mother-rest.jpg', 'A mother resting in bed' ) ),
+							array( 'title' => 'Cramps and back pain', 'text' => 'Heating belt, cramp relief roll-on, Epsom bath salt', 'cta' => '3 products →', 'url' => '/product-category/cramps-back-pain/', 'dark' => false, 'image' => gm_def_img( 'heating-belt.jpg', 'The Golden Months heating belt' ) ),
+							array( 'title' => 'Belly and core', 'text' => 'Postpartum belt', 'cta' => '1 product →', 'url' => '/product-category/belly-core/', 'dark' => false, 'image' => gm_def_img( 'mother-belt.jpg', 'A mother wearing the postpartum belt' ) ),
+							array( 'title' => 'Rest and healing', 'text' => 'The Golden Brew recovery tea', 'cta' => '1 product →', 'url' => '/product-category/rest-healing/', 'dark' => false, 'image' => gm_def_img( 'golden-brew-tea.jpg', 'The Golden Brew recovery tea' ) ),
+							array( 'title' => 'Not sure? Start with a kit', 'text' => 'Everything above, packed for you', 'cta' => 'Compare kits →', 'url' => '/#kits', 'dark' => true, 'image' => gm_def_img( 'gift-box.jpg', 'A Golden Months kit, gift-boxed' ) ),
 						),
 					),
 				),
@@ -155,7 +156,7 @@ function gm_block_definitions() {
 						'dark'    => array( 'type' => 'toggle', 'label' => 'Dark card', 'default' => false ),
 					),
 					'default' => array(
-						array( 'product' => 0, 'badge' => '', 'title' => 'Basic Kit', 'text' => 'The 7 essentials for the first weeks home', 'list' => $kit_list, 'image' => gm_def_img( 'basic-kit.jpg', 'Basic Maternity Kit, open gift box' ), 'price' => '₹2,999', 'mrp' => '₹3,499', 'button' => 'Add to bag', 'url' => '/product-category/recovery-kits/', 'dark' => false ),
+						array( 'product' => 0, 'badge' => '', 'title' => 'Basic Kit', 'text' => 'The 7 essentials for the hospital bag and home', 'list' => $kit_list, 'image' => gm_def_img( 'basic-kit.jpg', 'Basic Maternity Kit, open gift box' ), 'price' => '₹2,999', 'mrp' => '₹3,499', 'button' => 'Add to bag', 'url' => '/product-category/recovery-kits/', 'dark' => false ),
 						array( 'product' => 0, 'badge' => 'Most complete', 'title' => 'Premium Kit', 'text' => 'Everything in Basic, plus comfort and healing extras', 'list' => "All Basic Kit items\n[Premium extras: confirm list with client]\nSuits a hospital stay or a gift", 'image' => gm_def_img( 'premium-kit.jpg', 'Premium Maternity Kit, open gift box' ), 'price' => '₹4,499', 'mrp' => '₹5,100', 'button' => 'Add to bag', 'url' => '/product-category/recovery-kits/', 'dark' => true ),
 					),
 				),
@@ -163,26 +164,26 @@ function gm_block_definitions() {
 		),
 
 		'timeline' => array(
-			'title'       => 'Week-by-week timeline',
+			'title'       => 'Stage-by-stage timeline',
 			'icon'        => 'calendar-alt',
 			'description' => 'Gold line with one column per stage, each ending in a photo.',
-			'fields'      => gm_fields_heading( 'Your first six weeks', 'What recovery looks like, week by week', 'Plain answers to what to expect, and what helps, with the products for each stage.' ) + gm_field_bg( 'lines' ) + array(
+			'fields'      => gm_fields_heading( 'Care for every stage', 'What helps, from pregnancy to postpartum', 'Plain answers to what to expect, and what helps, with the products for each stage.' ) + gm_field_bg( 'lines' ) + array(
 				'items' => array(
 					'type'    => 'repeater',
 					'label'   => 'Stages',
 					'item'    => 'Stage',
 					'fields'  => array(
-						'label' => array( 'type' => 'text', 'label' => 'When (e.g. Week 1–2)', 'default' => '' ),
+						'label' => array( 'type' => 'text', 'label' => 'Stage (e.g. Before birth)', 'default' => '' ),
 						'title' => array( 'type' => 'text', 'label' => 'What happens', 'default' => '' ),
 						'text'  => array( 'type' => 'text', 'label' => 'What helps', 'default' => '' ),
 						'url'   => array( 'type' => 'url', 'label' => 'Link (optional)', 'default' => '' ),
 						'image' => array( 'type' => 'image', 'label' => 'Photo', 'default' => array() ),
 					),
 					'default' => array(
-						array( 'label' => 'Days 1–3 · Hospital', 'title' => 'Heaviest bleeding, first bathroom trips', 'text' => 'Pads, panties, peri bottle, seat sanitiser', 'url' => '', 'image' => gm_def_img( 'basic-kit.jpg', 'Basic Maternity Kit open, with pads and peri bottle' ) ),
-						array( 'label' => 'Week 1–2 · Home', 'title' => 'After-birth cramps and a sore perineum', 'text' => 'Sitz bath salt, heating belt', 'url' => '', 'image' => gm_def_img( 'sitz-bath-salt.jpg', 'Epsom salt and rose petal sitz bath jar' ) ),
-						array( 'label' => 'Week 2–4', 'title' => 'Moving more, core feels unsupported', 'text' => '2-in-1 abdominal and pelvis belt', 'url' => '', 'image' => gm_def_img( 'support-belt.jpg', '2-in-1 abdominal and pelvis support belt' ) ),
-						array( 'label' => 'Week 4–6', 'title' => 'Rebuilding energy, finding a routine', 'text' => 'The Golden Brew tea, Epsom rose bath', 'url' => '', 'image' => gm_def_img( 'golden-brew-tea.jpg', 'The Golden Brew postpartum recovery tea' ) ),
+						array( 'label' => 'Pregnant · Packing the hospital bag', 'title' => 'Getting ready for the big day', 'text' => 'Pads, panties, peri bottle, seat sanitiser',  'url' => '', 'image' => gm_def_img( 'basic-kit.jpg', 'Basic Maternity Kit open, with pads and peri bottle' ) ),
+						array( 'label' => 'After birth · Healing', 'title' => 'Cramps and a sore perineum', 'text' => 'Sitz bath salt, heating belt', 'url' => '', 'image' => gm_def_img( 'sitz-bath-salt.jpg', 'Epsom salt and rose petal sitz bath jar' ) ),
+						array( 'label' => 'Postpartum · Moving again', 'title' => 'Moving more, core feels unsupported', 'text' => 'Postpartum belt', 'url' => '', 'image' => gm_def_img( 'support-belt.jpg', '2-in-1 abdominal and pelvis support belt' ) ),
+						array( 'label' => 'Every day · Looking after you', 'title' => 'Rebuilding energy, finding a routine', 'text' => 'The Golden Brew tea, Epsom rose bath', 'url' => '', 'image' => gm_def_img( 'golden-brew-tea.jpg', 'The Golden Brew postpartum recovery tea' ) ),
 					),
 				),
 			),
@@ -233,7 +234,7 @@ function gm_block_definitions() {
 					'default' => array(
 						array( 'video' => '', 'link' => '', 'image' => gm_def_img( 'kit-open.jpg' ), 'title' => 'What’s inside the Basic Kit', 'product' => 0, 'tag' => 'Basic Kit · ₹2,999' ),
 						array( 'video' => '', 'link' => '', 'image' => gm_def_img( 'mother-rest.jpg' ), 'title' => 'How to take a sitz bath', 'product' => 0, 'tag' => 'Sitz Bath Salt · ₹410' ),
-						array( 'video' => '', 'link' => '', 'image' => gm_def_img( 'mother-belt.jpg' ), 'title' => 'Creator review', 'product' => 0, 'tag' => 'Support Belt · ₹1,499' ),
+						array( 'video' => '', 'link' => '', 'image' => gm_def_img( 'mother-belt.jpg' ), 'title' => 'Creator review', 'product' => 0, 'tag' => 'Postpartum Belt · ₹1,499' ),
 						array( 'video' => '', 'link' => '', 'image' => gm_def_img( 'gift-box.jpg' ), 'title' => 'Packing the hospital bag', 'product' => 0, 'tag' => 'Premium Kit · ₹4,499' ),
 					),
 				),
@@ -272,7 +273,7 @@ function gm_block_definitions() {
 					),
 					'default' => array(
 						array( 'rating' => 5, 'text' => '[Real buyer review, pulled from product reviews]', 'name' => '[Name]', 'product' => 'Basic Kit' ),
-						array( 'rating' => 5, 'text' => '[Real buyer review, pulled from product reviews]', 'name' => '[Name]', 'product' => 'Support belt' ),
+						array( 'rating' => 5, 'text' => '[Real buyer review, pulled from product reviews]', 'name' => '[Name]', 'product' => 'Postpartum belt' ),
 						array( 'rating' => 5, 'text' => '[Real buyer review, pulled from product reviews]', 'name' => '[Name]', 'product' => 'Premium Kit' ),
 					),
 				),
@@ -388,7 +389,7 @@ function gm_block_definitions() {
 			'title'       => 'Heading with three points',
 			'icon'        => 'screenoptions',
 			'description' => 'Intro on the left, short points on the right.',
-			'fields'      => gm_fields_heading( 'Why “golden months”', 'The weeks after birth are for the mother too', 'Across India, families have long set aside the weeks after a birth for the mother to rest and be looked after. We named the brand after that time, and built the kits to make it a little easier.' ) + gm_field_bg( '' ) + array(
+			'fields'      => gm_fields_heading( 'Why “golden months”', 'Mother needs the mothering too', 'Across India, families have long looked after a mother before and after a birth. We named the brand after that care, and made it for every mother: pregnant, about to deliver, or recovering.' ) + gm_field_bg( '' ) + array(
 				'items' => array(
 					'type'    => 'repeater',
 					'label'   => 'Points',
@@ -398,7 +399,7 @@ function gm_block_definitions() {
 						'text'  => array( 'type' => 'textarea', 'label' => 'Text', 'default' => '' ),
 					),
 					'default' => array(
-						array( 'title' => 'Picked by a mother', 'text' => 'Each item is in the box because Namita needed it in those first weeks.' ),
+						array( 'title' => 'Picked by a mother', 'text' => 'Each item is here because Namita needed it as a mother.' ),
 						array( 'title' => 'Plain answers', 'text' => 'Postpartum can feel like a list of things nobody says out loud. Our guides say them.' ),
 						array( 'title' => 'Made in India', 'text' => 'Curated by The Golden Months and made in India. [Confirm for every item.]' ),
 					),
@@ -509,6 +510,19 @@ function gm_block_definitions() {
 				'contact_title' => array( 'type' => 'text', 'label' => 'Contact panel title (details come from Customize > Contact details)', 'default' => 'Talk to us' ),
 				'form'          => array( 'type' => 'toggle', 'label' => 'Show the message form', 'default' => true ),
 				'form_title'    => array( 'type' => 'text', 'label' => 'Form title', 'default' => 'Or send a message' ),
+				'form_note'     => array( 'type' => 'text', 'label' => 'Form small print', 'default' => 'We reply within one working day.' ),
+			),
+		),
+
+		'contact' => array(
+			'title'       => 'Contact us',
+			'icon'        => 'email',
+			'description' => 'Page heading, then WhatsApp, phone, email, hours and address beside a message form.',
+			'fields'      => gm_fields_heading( 'Contact us', 'We’d love to hear from you' ) + array(
+				'text'          => array( 'type' => 'textarea', 'label' => 'Intro text', 'default' => 'Questions about an order, a product or what to pack? Message us on WhatsApp for the quickest reply, or send a note below.' ),
+				'contact_title' => array( 'type' => 'text', 'label' => 'Contact panel title (details come from Customize > Contact details)', 'default' => 'Talk to us' ),
+				'note'          => array( 'type' => 'text', 'label' => 'Line under the contact details', 'default' => 'A real person replies, Monday to Saturday.' ),
+				'form_title'    => array( 'type' => 'text', 'label' => 'Form title', 'default' => 'Send a message' ),
 				'form_note'     => array( 'type' => 'text', 'label' => 'Form small print', 'default' => 'We reply within one working day.' ),
 			),
 		),

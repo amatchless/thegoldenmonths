@@ -411,12 +411,12 @@ function gm_run_setup() {
 		$kits_gift[ $i ]['badge']  = '';
 	}
 	$kits_gift[0]['image'] = gm_def_img( 'kit-open.jpg', 'Basic Kit open with the gift note in the lid' );
-	$kits_gift[0]['text']  = 'The 7 essentials for her first weeks home';
+	$kits_gift[0]['text']  = 'The 7 essentials for her hospital bag and home';
 
 	gm_seed_page(
 		'gift-a-mother',
 		'Gift a mother',
-		gm_seed_block( 'page-hero', array( 'eyebrow' => 'Gift a mother', 'heading' => 'The baby gets plenty of gifts. This one is for her.', 'text' => 'A recovery kit for the first six weeks, gift-boxed with your note inside. For baby showers, hospital visits, or the week she gets home.', 'btn1_label' => 'Choose a gift kit', 'btn1_url' => '#kits', 'btn2_label' => 'How gifting works', 'btn2_url' => '#how', 'image' => gm_def_img( 'gift-box.jpg', 'The Golden Months gift box tied with a ribbon' ), 'shape' => 'arch' ) )
+		gm_seed_block( 'page-hero', array( 'eyebrow' => 'Gift a mother', 'heading' => 'The baby gets plenty of gifts. This one is for her.', 'text' => 'A recovery kit, gift-boxed with your note inside. For baby showers, hospital visits, or the week she gets home.', 'btn1_label' => 'Choose a gift kit', 'btn1_url' => '#kits', 'btn2_label' => 'How gifting works', 'btn2_url' => '#how', 'image' => gm_def_img( 'gift-box.jpg', 'The Golden Months gift box tied with a ribbon' ), 'shape' => 'arch' ) )
 		. gm_seed_block( 'steps' )
 		. gm_seed_block( 'kits', array( 'eyebrow' => '', 'heading' => 'Two kits to choose from', 'text' => 'Both come in the blush and gold box with “You just did something Godly!” inside the lid.', 'align' => 'left', 'layout' => 'compact', 'items' => $kits_gift ) )
 		. gm_seed_block( 'note-faq' ),
@@ -452,6 +452,7 @@ function gm_run_setup() {
 	);
 
 	$help = gm_seed_page( 'help', 'Help', gm_seed_block( 'help-tiles' ) . gm_seed_block( 'faq-contact' ), $log );
+	gm_seed_extra_pages( $log );
 	gm_seed_page( 'track-order', 'Track my order', gm_seed_block( 'track-order' ), $log );
 	gm_seed_page( 'wishlist', 'Wishlist', gm_seed_block( 'wishlist' ), $log );
 
@@ -593,6 +594,78 @@ function gm_run_setup() {
  *
  * @return string[] Log.
  */
+/**
+ * Contact us and Moms community pages (added in feedback round 3).
+ *
+ * @param string[] $log Log lines.
+ */
+function gm_seed_extra_pages( &$log ) {
+	gm_seed_page( 'contact', 'Contact us', gm_seed_block( 'contact' ), $log );
+	gm_seed_page(
+		'community',
+		'Moms community',
+		gm_seed_block(
+			'page-hero',
+			array(
+				'eyebrow'   => 'Moms community',
+				'heading'   => 'This is your space, mama',
+				'text'      => 'A free community for mothers, where we talk about ourselves. Not our babies. Not our husbands. Ourselves.',
+				'btn1_label' => 'Join our WhatsApp community, it’s free',
+				'btn1_url'  => 'https://chat.whatsapp.com/LSMVdCv8oiEC6Dx0JO8DYC',
+				'image'     => gm_def_img( 'community.jpg', 'Mothers smiling as they chat in the Golden Months WhatsApp community' ),
+				'shape'     => 'rounded',
+			)
+		)
+		. gm_seed_block(
+			'values',
+			array(
+				'eyebrow' => 'Why join',
+				'heading' => 'Most mom groups talk about babies',
+				'text'    => 'Sleep schedules. Feeding charts. Milestone trackers. The Golden Months community is different: here we talk about you. Your healing, your identity, your feelings, your wins and your hard days.',
+				'items'   => array(
+					array( 'title' => 'No judgement', 'text' => 'No advice unless you ask for it. Just women who get it.' ),
+					array( 'title' => 'Only for mothers', 'text' => 'Pregnant, about to deliver or years in: every mother is welcome.' ),
+					array( 'title' => 'Free, private and safe', 'text' => 'Free to join on WhatsApp. What’s shared there stays there.' ),
+				),
+			)
+		)
+		. gm_seed_block(
+			'banner',
+			array(
+				'style'    => 'dark',
+				'heading'  => '“This is women’s talk. Not women’s talk about everyone else.”',
+				'text'     => 'Free to join. Private and safe. Only for mothers.',
+				'whatsapp' => false,
+				'btn_label' => 'Join on WhatsApp',
+				'btn_url'  => 'https://chat.whatsapp.com/LSMVdCv8oiEC6Dx0JO8DYC',
+			)
+		),
+		$log
+	);
+}
+
+/**
+ * Add a link to a menu (by theme location) once.
+ *
+ * @param string $location Menu location.
+ * @param string $title    Link text.
+ * @param string $url      Site-relative URL.
+ * @param string[] $log    Log lines.
+ */
+function gm_menu_add_once( $location, $title, $url, &$log ) {
+	$locations = get_nav_menu_locations();
+	if ( empty( $locations[ $location ] ) ) {
+		return;
+	}
+	foreach ( (array) wp_get_nav_menu_items( $locations[ $location ] ) as $item ) {
+		if ( untrailingslashit( wp_make_link_relative( $item->url ) ) === untrailingslashit( wp_make_link_relative( home_url( $url ) ) ) ) {
+			return;
+		}
+	}
+	wp_update_nav_menu_item( $locations[ $location ], 0, array( 'menu-item-title' => $title, 'menu-item-url' => home_url( $url ), 'menu-item-status' => 'publish', 'menu-item-type' => 'custom' ) );
+	$log[] = sprintf( 'Added "%s" to the %s menu', $title, $location );
+}
+
 function gm_run_upgrade() {
 	$log = array();
 
@@ -810,6 +883,37 @@ function gm_run_upgrade() {
 		}
 	}
 	$wpdb->query( $wpdb->prepare( "UPDATE {$wpdb->posts} SET post_content = REPLACE( post_content, %s, %s ) WHERE post_content LIKE %s", 'Free on kits', 'Free over ₹999', '%Free on kits%' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+
+	// 11. Client feedback round 3 (2026-12-15): tagline, copy for every mother,
+	// postpartum belt name, Contact us and Moms community pages.
+	foreach ( array( 'gm_brand_tagline' => 'Postpartum care, sorted', 'gm_footer_blurb' => 'Postpartum recovery kits made for mothers, by a mother.' ) as $mod => $text ) {
+		if ( get_theme_mod( $mod ) === $text ) {
+			remove_theme_mod( $mod );
+		}
+	}
+	$swaps = array(
+		'The 7 essentials for the first weeks home'     => 'The 7 essentials for the hospital bag and home',
+		'The 7 essentials for her first weeks home'     => 'The 7 essentials for her hospital bag and home',
+		'A recovery kit for the first six weeks, gift-boxed' => 'A recovery kit, gift-boxed',
+		'2-in-1 abdominal and pelvis belt'              => 'Postpartum belt',
+	);
+	foreach ( $swaps as $from => $to ) {
+		$wpdb->query( $wpdb->prepare( "UPDATE {$wpdb->posts} SET post_content = REPLACE( post_content, %s, %s ) WHERE post_type = 'page' AND post_content LIKE %s", wp_slash( $from ), wp_slash( $to ), '%' . $wpdb->esc_like( wp_slash( $from ) ) . '%' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+	}
+	$belt = get_page_by_path( 'abdominal-pelvis-support-belt', OBJECT, 'product' );
+	if ( $belt && '2-in-1 Abdominal and Pelvis Support Belt' === $belt->post_title ) {
+		wp_update_post( array( 'ID' => $belt->ID, 'post_title' => 'Postpartum Belt, 2-in-1 Abdominal and Pelvis Support' ) );
+		$log[] = 'Renamed the support belt to Postpartum Belt';
+	}
+	gm_seed_extra_pages( $log );
+	gm_menu_add_once( 'footer_help', 'Contact us', '/contact/', $log );
+	gm_menu_add_once( 'footer_shop', 'Moms community', '/community/', $log );
+	foreach ( array( 'contact' => 'Contact The Golden Months on WhatsApp, phone or email, Monday to Saturday, or send us a message.', 'community' => 'A free WhatsApp community for mothers to talk about themselves: healing, identity, feelings, wins and hard days. Private and safe.' ) as $slug => $desc ) {
+		$page = get_page_by_path( $slug );
+		if ( $page && ! get_post_meta( $page->ID, '_gm_seo_desc', true ) ) {
+			update_post_meta( $page->ID, '_gm_seo_desc', $desc );
+		}
+	}
 
 	return $log;
 }

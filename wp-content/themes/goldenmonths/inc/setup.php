@@ -59,11 +59,11 @@ function gm_fonts_url() {
 	return GM_URI . '/assets/css/fonts.css?ver=' . gm_asset_version( 'assets/css/fonts.css' );
 }
 
-// Start downloading the two fonts used above the fold straight away.
+// Start downloading the fonts used above the fold straight away.
 add_action(
 	'wp_head',
 	function () {
-		foreach ( array( 'figtree-latin', 'cormorant-garamond-latin' ) as $f ) {
+		foreach ( array( 'figtree-latin', 'cormorant-garamond-latin', 'playfair-display-latin' ) as $f ) {
 			echo '<link rel="preload" href="' . esc_url( GM_URI . '/assets/fonts/' . $f . '.woff2' ) . '" as="font" type="font/woff2" crossorigin>' . "\n";
 		}
 	},
@@ -98,6 +98,7 @@ add_action(
 				'i18n'      => array(
 					'added'      => __( 'Added to your bag', 'goldenmonths' ),
 					'wishlist'   => __( 'Wishlist', 'goldenmonths' ),
+					'resend'     => __( 'Send again', 'goldenmonths' ),
 					'wishAdd'    => __( 'Add to wishlist', 'goldenmonths' ),
 					'wishRemove' => __( 'Remove from wishlist', 'goldenmonths' ),
 				),

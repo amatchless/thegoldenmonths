@@ -396,3 +396,10 @@ ul.woocommerce-order-overview li strong { display: block; color: var(--cocoa); f
 .or-line { display: flex; align-items: center; gap: 12px; margin: 16px 0; color: var(--muted, #745959); font-size: 14px; }
 .or-line::before, .or-line::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 .mobile-ask { display: grid; gap: 8px; padding: 20px; margin-bottom: 24px; }
+
+/* Email code at sign-up */
+.otp-line { display: flex; gap: 8px; }
+.otp-line .input-text { flex: 1; min-width: 0; letter-spacing: .2em; }
+.otp-send { flex: none; }
+.otp-msg { display: block; margin-top: 6px; }
+.otp-msg.is-err { color: var(--err); }

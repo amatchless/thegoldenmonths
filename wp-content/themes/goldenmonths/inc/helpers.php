@@ -16,11 +16,11 @@ function gm_option_defaults() {
 		'announcement'        => 'Free delivery over ₹999 · Cash on delivery · 7-day easy returns',
 		'announcement_url'    => '',
 		'brand_name'          => 'The Golden Months',
-		'brand_tagline'       => 'Postpartum care, sorted',
+		'brand_tagline'       => 'Mother needs the mothering too',
 		'seo_home_title'      => 'Postpartum recovery kits for new mothers | The Golden Months',
-		'seo_home_desc'       => 'Postpartum recovery kits for the first six weeks after birth: pads, sitz bath, support belt and more, gift-boxed and delivered across India.',
+		'seo_home_desc'       => 'Care for every mother: pregnancy, hospital bag and postpartum recovery kits, belts, teas and bath care, gift-boxed and delivered across India.',
 		'seo_default_desc'    => 'Postpartum recovery care from The Golden Months: kits and essentials for the first six weeks after birth, delivered across India.',
-		'footer_blurb'        => 'Postpartum recovery kits made for mothers, by a mother.',
+		'footer_blurb'        => 'For a mother, by a mother. Because mother needs the mothering too.',
 		'footer_col_title_1'  => 'Shop',
 		'footer_col_title_2'  => 'Help',
 		'footer_contact_title' => 'Talk to us',
@@ -410,4 +410,25 @@ function gm_guide_card( $post, $style = 'card' ) {
 		return '<a class="guide-featured" href="' . esc_url( get_permalink( $post ) ) . '">' . $img . '<span class="guide-featured-body stack-16"><span class="small">' . esc_html( implode( ' · ', $meta ) ) . '</span><span class="h2">' . esc_html( get_the_title( $post ) ) . '</span><span class="body">' . esc_html( wp_trim_words( get_the_excerpt( $post ), 32 ) ) . '</span><span class="strong gold">' . esc_html__( 'Read the guide →', 'goldenmonths' ) . '</span></span></a>';
 	}
 	return '<a class="guide-card" href="' . esc_url( get_permalink( $post ) ) . '">' . $img . '<span class="small">' . esc_html( implode( ' · ', array_slice( $meta, -2 ) ) ) . '</span><span class="guide-title">' . esc_html( get_the_title( $post ) ) . '</span></a>';
+}
+
+/**
+ * The brand name set like the logo: a small "THE", a large first word and a
+ * spaced last word (THE / GOLDEN / MONTHS). Other names are shown as one line.
+ *
+ * @param string $class Extra class.
+ * @return string
+ */
+function gm_wordmark( $class = '' ) {
+	$name  = trim( (string) gm_opt( 'brand_name' ) );
+	$words = preg_split( '/\s+/', $name );
+	$out   = '<span class="wordmark ' . esc_attr( $class ) . '" aria-label="' . esc_attr( $name ) . '">';
+	if ( 3 === count( $words ) && 'the' === strtolower( $words[0] ) ) {
+		$out .= '<span class="wm-the" aria-hidden="true">' . esc_html( $words[0] ) . '</span>'
+			. '<span class="wm-main" aria-hidden="true">' . esc_html( $words[1] ) . '</span>'
+			. '<span class="wm-last" aria-hidden="true">' . esc_html( $words[2] ) . '</span>';
+	} else {
+		$out .= '<span class="wm-main" aria-hidden="true">' . esc_html( $name ) . '</span>';
+	}
+	return $out . '</span>';
 }

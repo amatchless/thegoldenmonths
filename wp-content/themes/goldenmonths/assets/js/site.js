@@ -107,6 +107,32 @@
 		}
 	});
 
+	/* Email code on Create an account ----------------------------------- */
+	document.addEventListener('click', function (e) {
+		var btn = e.target.closest('[data-otp-send]');
+		if (!btn) { return; }
+		e.preventDefault();
+		var email = $('#reg_email'), msg = $('#otp-msg');
+		if (!email || !email.reportValidity()) { return; }
+		btn.disabled = true;
+		var fd = new FormData();
+		fd.append('action', 'gm_send_otp');
+		fd.append('nonce', S.nonce);
+		fd.append('email', email.value);
+		fetch(S.ajax, { method: 'POST', body: fd, credentials: 'same-origin' })
+			.then(function (r) { return r.json(); })
+			.then(function (r) {
+				msg.textContent = r.data && r.data.msg ? r.data.msg : '';
+				msg.classList.toggle('is-err', !r.success);
+				if (r.success) {
+					btn.textContent = S.i18n.resend;
+					$('#reg_otp').focus();
+					setTimeout(function () { btn.disabled = false; }, 60000);
+				} else { btn.disabled = false; }
+			})
+			.catch(function () { btn.disabled = false; });
+	});
+
 	/* Forms (WhatsApp list, contact) --------------------------------------- */
 	document.addEventListener('submit', function (e) {
 		var f = e.target.closest('[data-gm-form]');
@@ -158,7 +184,10 @@
 		var KEY = 'gm_prize_popup', state = {};
 		try { state = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (err) { state = {}; }
 		var save = function () { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (err) {} };
-		var due = !state.done && (!state.closed || Date.now() - state.closed > 14 * 864e5);
+		// Comes back on every visit until the form is filled in; closing it only hides it for this visit.
+		var closedThisVisit = false;
+		try { closedThisVisit = !!sessionStorage.getItem(KEY); } catch (err) {}
+		var due = !state.done && !closedThisVisit;
 		var openPrize = function () {
 			if (prize.open || document.querySelector('dialog[open]')) { return; }
 			prize.showModal();
@@ -176,7 +205,7 @@
 			var cp = e.target.closest('[data-copy-code]');
 			if (cp && navigator.clipboard) { navigator.clipboard.writeText($('[data-won-code]', prize).textContent).then(function () { cp.textContent = 'Copied'; }); }
 		});
-		prize.addEventListener('close', function () { if (!state.done) { state.closed = Date.now(); save(); } });
+		prize.addEventListener('close', function () { if (!state.done) { try { sessionStorage.setItem(KEY, '1'); } catch (err) {} } });
 		var form = $('.prize-form', prize);
 		form.addEventListener('submit', function (e) {
 			e.preventDefault();

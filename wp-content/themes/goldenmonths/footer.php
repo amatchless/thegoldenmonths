@@ -13,7 +13,7 @@ defined( 'ABSPATH' ) || exit;
 	<div class="wrap stack-40">
 		<div class="footer-grid">
 			<div class="stack-12">
-				<span class="footer-brand"><?php echo esc_html( gm_opt( 'brand_name' ) ); ?></span>
+				<?php echo gm_wordmark( 'footer-brand' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 				<?php if ( gm_opt( 'footer_blurb' ) ) : ?><span><?php echo esc_html( gm_opt( 'footer_blurb' ) ); ?></span><?php endif; ?>
 				<div class="social">
 					<?php
