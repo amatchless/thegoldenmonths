@@ -630,15 +630,16 @@ function gm_community_content() {
 		'story',
 		array(
 			'heading' => 'Golden Months Community is different.',
-			'body'    => "Most mom groups talk about babies. Sleep schedules. Feeding charts. Milestone trackers.\n\nHere we talk about you — your healing, your identity, your feelings, your wins, your hard days.\n\nNo judgement. No advice unless asked. Just women who get it.",
-			'quote'   => '“This is women’s talk. Not women’s talk about everyone else.”',
-			'cite'    => '',
+			'body'    => "Most mom groups talk about babies. Sleep schedules. Feeding charts. Milestone trackers.\n\nHere we talk about <strong>you</strong> — your healing, your identity, your feelings, your wins, your hard days.\n\nNo judgement. No advice unless asked. Just women who get it.",
+			'quote'      => '“This is women’s talk. Not women’s talk about everyone else.”',
+			'cite'       => '',
+			'background' => '',
 		)
 	)
 	. gm_seed_block(
 		'banner',
 		array(
-			'style'     => 'dark',
+			'style'     => 'blush',
 			'heading'   => 'Join our WhatsApp community. It’s free.',
 			'text'      => 'Free to join. Private and safe. Only for mothers.',
 			'whatsapp'  => false,
