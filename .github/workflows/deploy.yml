@@ -1,0 +1,40 @@
+# Keeps the server in step with GitHub: every push to main that changes the
+# theme runs deploy/deploy.sh on the server over SSH.
+#
+# Needs two repository secrets (Settings > Secrets and variables > Actions):
+#   DEPLOY_SSH_KEY  private key whose public half is in the server's ~/.ssh/authorized_keys
+#   DEPLOY_HOST     server address
+# and one variable or secret DEPLOY_USER (the cPanel username).
+name: Deploy to server
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'wp-content/**'
+      - 'deploy/**'
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    if: ${{ github.repository == 'amatchless/thegoldenmonths' }}
+    steps:
+      - name: Run deploy script on the server
+        env:
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          HOST: ${{ secrets.DEPLOY_HOST }}
+          USER_NAME: ${{ secrets.DEPLOY_USER || vars.DEPLOY_USER }}
+        run: |
+          if [ -z "$SSH_KEY" ] || [ -z "$HOST" ] || [ -z "$USER_NAME" ]; then
+            echo "Deploy secrets are not set yet; skipping."; exit 0
+          fi
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -H "$HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes "$USER_NAME@$HOST" "BRANCH=main bash ~/repositories/thegoldenmonths/deploy/deploy.sh"

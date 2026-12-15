@@ -1,0 +1,217 @@
+{
+ "note": "Catalogue copied from thegoldenmonths.com on 12 Dec 2026. `wp gm import-catalog` creates missing products and updates prices, details, photos (single products only) and sizes. Image URLs are the client's originals on the Nushop CDN.",
+ "products": [
+  {
+   "slug": "basic-maternity-kit",
+   "price": 2999,
+   "mrp": 3499,
+   "attrs": {
+    "Size": "28 x 20 x 10 cm",
+    "Ideal for": "Postpartum women or new moms",
+    "Material": "Mixed materials",
+    "Product type": "Maternity kit",
+    "Made in": "India",
+    "Pack of": "1",
+    "Usage": "Postpartum care"
+   },
+   "images": null
+  },
+  {
+   "slug": "premium-maternity-kit",
+   "price": 4499,
+   "mrp": 5100,
+   "attrs": {
+    "Size": "32 x 25 x 12 cm",
+    "Ideal for": "Postpartum women or new moms",
+    "Material": "Mixed materials",
+    "Product type": "Maternity kit",
+    "Made in": "India",
+    "Pack of": "1",
+    "Usage": "Maternity care"
+   },
+   "images": null
+  },
+  {
+   "slug": "abdominal-pelvis-support-belt",
+   "price": 1499,
+   "mrp": 1599,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL"
+   ],
+   "size_chart": "https://d1311wbk6unapo.cloudfront.net/NushopCatalogue/6a4f828f60601926d4abc2e6/cat_img/2_In_1_Postpartum_Abdominal_And_Pelvis_Support_Belt_ZV5AHR69L3_2026-08-01_1.png",
+   "attrs": {
+    "Ideal for": "Postpartum women or new moms",
+    "Material": "Nylon, cotton and elastane",
+    "Product type": "Postpartum belt",
+    "Made in": "India",
+    "Pack of": "1",
+    "Usage": "Helps with comfort, stability, posture and recovery during daily activities"
+   },
+   "images": [
+    "https://d1311wbk6unapo.cloudfront.net/NushopCatalogue/6a4f828f60601926d4abc2e6/cat_img/TGM_01_1785565745658_5wzheitqor8kpn5.jpg",
+    "https://d1311wbk6unapo.cloudfront.net/NushopCatalogue/6a4f828f60601926d4abc2e6/cat_img/TGM_01_1785565744567_fn7g2n9qxe7u199.jpg",
+    "https://d1311wbk6unapo.cloudfront.net/NushopCatalogue/6a4f828f60601926d4abc2e6/cat_img/TGM_01_1785565745500_a9r5bik65a4s38x.jpg",
+    "https://d1311wbk6unapo.cloudfront.net/NushopCatalogue/6a4f828f60601926d4abc2e6/cat_img/TGM_01_1785565743777_ap9c9mbpaif7y94.jpg",
+    "https://d1311wbk6unapo.cloudfront.net/NushopCatalogue/6a4f828f60601926d4abc2e6/cat_img/TGM_01_1785565743999_cnxz4mg16xi9r7n.jpg",
+    "https://d1311wbk6unapo.cloudfront.net/NushopCatalogue/6a4f828f60601926d4abc2e6/cat_img/4XOFVAKRQP-2026-07-20_a2285ed8_98ce_4d80_826f_2d0de97f08ae_image1784546080408_THR4BMA0YE_2026_07_20.jpg"
+   ]
+  },
+  {
+   "slug": "golden-brew-recovery-tea",
+   "price": 699,
+   "mrp": 750,
+   "attrs": {
+    "Size": "100 g",
+    "Ideal for": "Postpartum women or new moms",
+    "Material": "100% natural herbs",
+    "Product type": "Postpartum tea",
+    "Made in": "India",
+    "Pack of": "1",
+    "Usage": "Daily wellness"
+   },
+   "images": [
+    "https://d1311wbk6unapo.cloudfront.net/NushopCatalogue/6a4f828f60601926d4abc2e6/cat_img/TGM_07_1785565746143_dd5rnbjnaybbbw1.jpg",
+    "https://d1311wbk6unapo.cloudfront.net/NushopCatalogue/6a4f828f60601926d4abc2e6/cat_img/TGM_07_1785565746212_b0rgadw8ia954b1.jpg"
+   ]
+  },
+  {
+   "slug": "heating-belt",
+   "price": 999,
+   "mrp": 1099,
+   "attrs": {
+    "Ideal for": "Postpartum women or new moms",
+    "Material": "Fabric and heating element",
+    "Product type": "Heating belt",
+    "Made in": "India",
+    "Pack of": "1",
+    "Usage": "Heat therapy"
+   },
+   "images": [
+    "https://d1311wbk6unapo.cloudfront.net/NushopCatalogue/6a4f828f60601926d4abc2e6/cat_img/32929ID8NT-2026-07-23_72392965_4dcf_4f21_960e_667b4cc905bd_image1784788404730_6C5AKZMK6W_2026_07_23.jpg",
+    "https://d1311wbk6unapo.cloudfront.net/NushopCatalogue/6a4f828f60601926d4abc2e6/cat_img/EDRoedWSpTaY_S3JU5Y4NV5_2026-08-31_1.png"
+   ]
+  },
+  {
+   "slug": "sitz-bath-salt",
+   "price": 410,
+   "mrp": 499,
+   "attrs": {
+    "Size": "200 ml",
+    "Ideal for": "Postpartum women or new moms",
+    "Material": "Epsom salt and dried rose petals",
+    "Product type": "Sitz bath salt",
+    "Made in": "India",
+    "Pack of": "1",
+    "Usage": "Perineal care"
+   },
+   "images": [
+    "https://d1311wbk6unapo.cloudfront.net/NushopCatalogue/6a4f828f60601926d4abc2e6/cat_img/LNUNGZJZ4V-2026-07-23_feecaf4c_43d5_46f8_81e8_4e4a967fe2da_image1784788370604_OFUHPM3LSS_2026_07_23.jpg",
+    "https://d1311wbk6unapo.cloudfront.net/NushopCatalogue/6a4f828f60601926d4abc2e6/cat_img/HsqKUX2v1J70_Z30VJB6R6H_2026-08-31_1.png"
+   ]
+  },
+  {
+   "slug": "epsom-bath-salt",
+   "price": 310,
+   "mrp": 349,
+   "attrs": {
+    "Size": "100 g",
+    "Ideal for": "Postpartum women or new moms",
+    "Material": "Epsom salt and dried rose petals",
+    "Product type": "Bath salt",
+    "Made in": "India",
+    "Pack of": "1",
+    "Usage": "Bath and relaxation"
+   },
+   "images": [
+    "https://d1311wbk6unapo.cloudfront.net/NushopCatalogue/6a4f828f60601926d4abc2e6/cat_img/G2L9NRY207-2026-07-23_04d7250c_7f1a_4340_ab57_b82896bb5010_image1784788370607_SVOVC4E5G5_2026_07_23.jpg",
+    "https://d1311wbk6unapo.cloudfront.net/NushopCatalogue/6a4f828f60601926d4abc2e6/cat_img/_k1QlwJMc0rO_BXNSPMVHHO_2026-08-31_1.png"
+   ]
+  },
+  {
+   "slug": "hand-facial-wipes",
+   "price": 349,
+   "mrp": 349,
+   "attrs": {
+    "Size": "15 x 20 cm",
+    "Ideal for": "Postpartum women or new moms",
+    "Material": "Premium spunlace non-woven fabric",
+    "Product type": "Facial wipes, rose",
+    "Made in": "India",
+    "Pack of": "1",
+    "Usage": "Cleanses hands and face of dirt, sweat and impurities, leaving skin fresh"
+   },
+   "images": [
+    "https://d1311wbk6unapo.cloudfront.net/NushopCatalogue/6a4f828f60601926d4abc2e6/cat_img/4jmgxopEgnk5_5JVSNPPV9U_2026-08-18_1.png",
+    "https://d1311wbk6unapo.cloudfront.net/NushopCatalogue/6a4f828f60601926d4abc2e6/cat_img/4jmgxopEgnk5_2TIKQT6HY0_2026-08-18_1.jpeg",
+    "https://d1311wbk6unapo.cloudfront.net/NushopCatalogue/6a4f828f60601926d4abc2e6/cat_img/4jmgxopEgnk5_JULN2QVC0T_2026-08-18_3.jpeg",
+    "https://d1311wbk6unapo.cloudfront.net/NushopCatalogue/6a4f828f60601926d4abc2e6/cat_img/4jmgxopEgnk5_FUPO65D8EU_2026-08-18_2.jpeg"
+   ]
+  },
+  {
+   "slug": "bed-bath-wipes",
+   "new": true,
+   "name": "Bed Bath Wipes, pack of 5",
+   "price": 299,
+   "mrp": 299,
+   "cats": [
+    "bathroom-visits"
+   ],
+   "sales": 4,
+   "short": "Large no-rinse wipes for a full-body clean in the first days, when a shower isn’t possible yet.",
+   "desc": "<ul><li><b>Key ingredients:</b> Made from premium spunlace non-woven fabric, these medical-grade bed bath wipes are soft and strong enough for full-body cleansing without irritation.</li><li><b>Product design:</b> Each pack has five generously sized wipes (30 x 30 cm), made for a bed bath when a shower isn’t practical in early postpartum recovery.</li><li><b>Skin feel and application:</b> The wipes gently lift away impurities and refresh the skin with no rinsing, which makes them ideal when moving around is hard.</li><li><b>When to use:</b> In hospital, in the first days at home, or whenever a full bath isn’t possible.</li><li><b>Tested and safe:</b> Made to medical-grade standards for the hygiene and safety postpartum recovery needs.</li><li><b>Everyday essential:</b> From The Golden Months, so new mothers can stay clean and feel refreshed through the most demanding days of recovery.</li></ul>",
+   "bundle": [
+    "hand-facial-wipes",
+    "sitz-bath-salt"
+   ],
+   "attrs": {
+    "Size": "30 x 30 cm",
+    "Ideal for": "Postpartum women or new moms",
+    "Material": "Premium spunlace non-woven fabric",
+    "Product type": "Bed bath wipes",
+    "Made in": "India",
+    "Pack of": "1",
+    "Usage": "Body cleansing"
+   },
+   "images": [
+    "https://d1311wbk6unapo.cloudfront.net/NushopCatalogue/6a4f828f60601926d4abc2e6/cat_img/q9fFbU1tYjgU_25AMFAFM3P_2026-08-18_1.jpeg",
+    "https://d1311wbk6unapo.cloudfront.net/NushopCatalogue/6a4f828f60601926d4abc2e6/cat_img/q9fFbU1tYjgU_QHP5HOURZM_2026-08-18_1.png",
+    "https://d1311wbk6unapo.cloudfront.net/NushopCatalogue/6a4f828f60601926d4abc2e6/cat_img/q9fFbU1tYjgU_2C7SMQ9PQD_2026-08-18_3.png",
+    "https://d1311wbk6unapo.cloudfront.net/NushopCatalogue/6a4f828f60601926d4abc2e6/cat_img/q9fFbU1tYjgU_AQ8SM4YMQ2_2026-08-18_4.png",
+    "https://d1311wbk6unapo.cloudfront.net/NushopCatalogue/6a4f828f60601926d4abc2e6/cat_img/q9fFbU1tYjgU_DP62N3QQQV_2026-08-18_5.png"
+   ]
+  },
+  {
+   "slug": "cramp-relief-roll-on",
+   "new": true,
+   "name": "Cramp Relief Roll-On",
+   "price": 499,
+   "mrp": 599,
+   "cats": [
+    "cramps-back-pain"
+   ],
+   "sales": 4,
+   "short": "A soothing roll-on for cramps and an aching back, mess-free and small enough for your bag.",
+   "desc": "<ul><li>Gives a soothing, comforting feel during cramps and everyday aches.</li><li>The roll-on applicator makes it easy and mess-free to apply right where it hurts.</li><li>Compact and travel-friendly: it fits in a handbag, pouch or hospital bag.</li><li>Feels refreshing and calming when applied with a gentle massage.</li><li>Easy to use at home, at work, while travelling or during the day.</li><li>For use on the skin, as directed on the pack.</li></ul>",
+   "bundle": [
+    "heating-belt",
+    "epsom-bath-salt"
+   ],
+   "attrs": {
+    "Size": "40 ml",
+    "Ideal for": "Menstrual cramps, postpartum cramps, abdomen, lower back, body and shoulder pain",
+    "Material": "Plastic bottle with roll-on applicator",
+    "Product type": "Cramp relief roll-on",
+    "Made in": "India",
+    "Pack of": "1"
+   },
+   "images": [
+    "https://d1311wbk6unapo.cloudfront.net/NushopCatalogue/6a4f828f60601926d4abc2e6/cat_img/8d3Ev1IHN7nX_7838QGYA3G_2026-08-31_1.png"
+   ]
+  }
+ ]
+}

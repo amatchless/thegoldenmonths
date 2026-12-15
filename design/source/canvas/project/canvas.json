@@ -1,0 +1,394 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-04T16:40:00Z"
+ },
+ "title": "Golden Months site design",
+ "launch": {
+  "view": "canvas",
+  "page": "home"
+ },
+ "pages": [
+  {
+   "id": "home",
+   "name": "Homepage"
+  },
+  {
+   "id": "shop",
+   "name": "Shop, product, gifting"
+  },
+  {
+   "id": "checkout",
+   "name": "Bag and checkout"
+  },
+  {
+   "id": "account",
+   "name": "Account and tracking"
+  },
+  {
+   "id": "content",
+   "name": "Story, guides, help"
+  }
+ ],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 6400,
+   "expand": "fill",
+   "title": "Homepage, desktop",
+   "page": "home"
+  },
+  "Shop.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 4197,
+   "expand": "fill",
+   "title": "Shop by need, desktop",
+   "page": "shop"
+  },
+  "Shop-phone.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 390,
+   "h": 5887,
+   "title": "Shop by need, phone",
+   "page": "shop"
+  },
+  "Product.dc.html": {
+   "x": 2070,
+   "y": 0,
+   "w": 1440,
+   "h": 4237,
+   "expand": "fill",
+   "title": "Product page: Basic Maternity Kit, desktop",
+   "page": "shop"
+  },
+  "Product-phone.dc.html": {
+   "x": 3590,
+   "y": 0,
+   "w": 390,
+   "h": 7695,
+   "title": "Product page: Basic Maternity Kit, phone",
+   "page": "shop"
+  },
+  "GiftAMother.dc.html": {
+   "x": 4140,
+   "y": 0,
+   "w": 1440,
+   "h": 2625,
+   "expand": "fill",
+   "title": "Gift a mother, desktop",
+   "page": "shop"
+  },
+  "GiftAMother-phone.dc.html": {
+   "x": 5660,
+   "y": 0,
+   "w": 390,
+   "h": 4125,
+   "title": "Gift a mother, phone",
+   "page": "shop"
+  },
+  "Cart.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 1561,
+   "expand": "fill",
+   "title": "Bag, desktop",
+   "page": "checkout"
+  },
+  "Cart-phone.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 390,
+   "h": 2267,
+   "title": "Bag, phone",
+   "page": "checkout"
+  },
+  "Checkout.dc.html": {
+   "x": 2070,
+   "y": 0,
+   "w": 1440,
+   "h": 2029,
+   "expand": "fill",
+   "title": "Checkout, desktop",
+   "page": "checkout"
+  },
+  "Checkout-phone.dc.html": {
+   "x": 3590,
+   "y": 0,
+   "w": 390,
+   "h": 3051,
+   "title": "Checkout, phone",
+   "page": "checkout"
+  },
+  "OrderConfirmed.dc.html": {
+   "x": 4140,
+   "y": 0,
+   "w": 1440,
+   "h": 1740,
+   "expand": "fill",
+   "title": "Order confirmed, desktop",
+   "page": "checkout"
+  },
+  "OrderConfirmed-phone.dc.html": {
+   "x": 5660,
+   "y": 0,
+   "w": 390,
+   "h": 2216,
+   "title": "Order confirmed, phone",
+   "page": "checkout"
+  },
+  "SignIn.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 1508,
+   "expand": "fill",
+   "title": "Sign in or create an account, desktop",
+   "page": "account"
+  },
+  "SignIn-phone.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 390,
+   "h": 2068,
+   "title": "Sign in or create an account, phone",
+   "page": "account"
+  },
+  "Account.dc.html": {
+   "x": 2070,
+   "y": 0,
+   "w": 1440,
+   "h": 1642,
+   "expand": "fill",
+   "title": "My account, desktop",
+   "page": "account"
+  },
+  "Account-phone.dc.html": {
+   "x": 3590,
+   "y": 0,
+   "w": 390,
+   "h": 2366,
+   "title": "My account, phone",
+   "page": "account"
+  },
+  "TrackOrder.dc.html": {
+   "x": 4140,
+   "y": 0,
+   "w": 1440,
+   "h": 1330,
+   "expand": "fill",
+   "title": "Track my order, desktop",
+   "page": "account"
+  },
+  "TrackOrder-phone.dc.html": {
+   "x": 5660,
+   "y": 0,
+   "w": 390,
+   "h": 2123,
+   "title": "Track my order, phone",
+   "page": "account"
+  },
+  "Wishlist.dc.html": {
+   "x": 6210,
+   "y": 0,
+   "w": 1440,
+   "h": 1871,
+   "expand": "fill",
+   "title": "Wishlist, desktop",
+   "page": "account"
+  },
+  "Wishlist-phone.dc.html": {
+   "x": 7730,
+   "y": 0,
+   "w": 390,
+   "h": 4493,
+   "title": "Wishlist, phone",
+   "page": "account"
+  },
+  "OurStory.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 2696,
+   "expand": "fill",
+   "title": "Our story, desktop",
+   "page": "content"
+  },
+  "OurStory-phone.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 390,
+   "h": 3736,
+   "title": "Our story, phone",
+   "page": "content"
+  },
+  "HospitalBag.dc.html": {
+   "x": 2070,
+   "y": 0,
+   "w": 1440,
+   "h": 2348,
+   "expand": "fill",
+   "title": "Hospital bag list, desktop",
+   "page": "content"
+  },
+  "HospitalBag-phone.dc.html": {
+   "x": 3590,
+   "y": 0,
+   "w": 390,
+   "h": 3706,
+   "title": "Hospital bag list, phone",
+   "page": "content"
+  },
+  "Guides.dc.html": {
+   "x": 4140,
+   "y": 0,
+   "w": 1440,
+   "h": 2177,
+   "expand": "fill",
+   "title": "Guides, desktop",
+   "page": "content"
+  },
+  "Guides-phone.dc.html": {
+   "x": 5660,
+   "y": 0,
+   "w": 390,
+   "h": 3967,
+   "title": "Guides, phone",
+   "page": "content"
+  },
+  "GuidePost.dc.html": {
+   "x": 6210,
+   "y": 0,
+   "w": 1440,
+   "h": 3599,
+   "expand": "fill",
+   "title": "Guide: how to take a sitz bath, desktop",
+   "page": "content"
+  },
+  "GuidePost-phone.dc.html": {
+   "x": 7730,
+   "y": 0,
+   "w": 390,
+   "h": 4908,
+   "title": "Guide: how to take a sitz bath, phone",
+   "page": "content"
+  },
+  "Help.dc.html": {
+   "x": 8280,
+   "y": 0,
+   "w": 1440,
+   "h": 1934,
+   "expand": "fill",
+   "title": "Help: FAQs and contact, desktop",
+   "page": "content"
+  },
+  "Help-phone.dc.html": {
+   "x": 9800,
+   "y": 0,
+   "w": 390,
+   "h": 3411,
+   "title": "Help: FAQs and contact, phone",
+   "page": "content"
+  },
+  "Policy.dc.html": {
+   "x": 10350,
+   "y": 0,
+   "w": 1440,
+   "h": 1360,
+   "expand": "fill",
+   "title": "Policy page: shipping and delivery, desktop",
+   "page": "content"
+  },
+  "Policy-phone.dc.html": {
+   "x": 11870,
+   "y": 0,
+   "w": 390,
+   "h": 1734,
+   "title": "Policy page: shipping and delivery, phone",
+   "page": "content"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Shop.dc.html",
+  "Shop-phone.dc.html",
+  "Product.dc.html",
+  "Product-phone.dc.html",
+  "GiftAMother.dc.html",
+  "GiftAMother-phone.dc.html",
+  "Cart.dc.html",
+  "Cart-phone.dc.html",
+  "Checkout.dc.html",
+  "Checkout-phone.dc.html",
+  "OrderConfirmed.dc.html",
+  "OrderConfirmed-phone.dc.html",
+  "SignIn.dc.html",
+  "SignIn-phone.dc.html",
+  "Account.dc.html",
+  "Account-phone.dc.html",
+  "TrackOrder.dc.html",
+  "TrackOrder-phone.dc.html",
+  "Wishlist.dc.html",
+  "Wishlist-phone.dc.html",
+  "OurStory.dc.html",
+  "OurStory-phone.dc.html",
+  "HospitalBag.dc.html",
+  "HospitalBag-phone.dc.html",
+  "Guides.dc.html",
+  "Guides-phone.dc.html",
+  "GuidePost.dc.html",
+  "GuidePost-phone.dc.html",
+  "Help.dc.html",
+  "Help-phone.dc.html",
+  "Policy.dc.html",
+  "Policy-phone.dc.html"
+ ],
+ "notes": {
+  "reelsNote": {
+   "x": 1520,
+   "y": 3300,
+   "w": 320,
+   "text": "Reels: each tile shows a product tag under the video, so a viewer can add it to the bag without leaving the page.",
+   "fill": "pink"
+  },
+  "open_shop": {
+   "x": 0,
+   "y": -420,
+   "w": 560,
+   "text": "Placeholders in [brackets] need the client: ratings and reviews, Basic Kit items 6 and 7, Premium Kit contents, tax wording, delivery dates (Shiprocket fills these live), and photos for the wipes and the bath salt.",
+   "fill": "orange",
+   "page": "shop"
+  },
+  "open_checkout": {
+   "x": 0,
+   "y": -420,
+   "w": 560,
+   "text": "Checkout is Razorpay plus cash on delivery. Open: any COD fee, tax wording, dispatch time. Order numbers and names are sample data.",
+   "fill": "orange",
+   "page": "checkout"
+  },
+  "open_account": {
+   "x": 0,
+   "y": -420,
+   "w": 560,
+   "text": "Tracking steps and scan updates come from Shiprocket. Wishlist is saved on the device, then merged into the account at sign-in. Orders shown are sample data.",
+   "fill": "orange",
+   "page": "account"
+  },
+  "open_content": {
+   "x": 0,
+   "y": -420,
+   "w": 560,
+   "text": "Our story needs Namita's full story text. The sitz bath guide needs a named medical reviewer before it goes live. The policy page layout is shared by shipping, returns, privacy and terms.",
+   "fill": "orange",
+   "page": "content"
+  }
+ },
+ "designSystems": []
+}
