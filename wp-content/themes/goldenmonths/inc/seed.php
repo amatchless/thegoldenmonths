@@ -561,7 +561,7 @@ function gm_run_setup() {
 			array( 'Gift a mother', '/gift-a-mother/' ),
 			array( 'Hospital bag list', '/hospital-bag-list/' ),
 			array( 'Guides', '/guides/' ),
-			array( 'Moms community', '/community/' ),
+			array( 'Mom’s Community', '/community/' ),
 			array( 'Contact us', '/contact/' ),
 		),
 		$log
@@ -603,7 +603,7 @@ function gm_run_setup() {
  */
 function gm_seed_extra_pages( &$log ) {
 	gm_seed_page( 'contact', 'Contact us', gm_seed_block( 'contact' ), $log );
-	gm_seed_page( 'community', 'Moms community', gm_community_content(), $log );
+	gm_seed_page( 'community', 'Mom’s Community', gm_community_content(), $log );
 }
 
 /**
@@ -918,9 +918,22 @@ function gm_run_upgrade() {
 		wp_update_post( array( 'ID' => $community->ID, 'post_content' => wp_slash( gm_community_content() ) ) );
 		$log[] = 'Updated the Moms community page';
 	}
-	gm_menu_add_once( 'primary', 'Moms community', '/community/', $log );
+	gm_menu_add_once( 'primary', 'Mom’s Community', '/community/', $log );
 	gm_menu_add_once( 'primary', 'Contact us', '/contact/', $log );
-	gm_menu_add_once( 'footer_shop', 'Moms community', '/community/', $log );
+	gm_menu_add_once( 'footer_shop', 'Mom’s Community', '/community/', $log );
+	// 13. Menu label and page title: "Mom’s Community" (2026-12-15).
+	foreach ( get_nav_menu_locations() as $menu_id ) {
+		foreach ( (array) wp_get_nav_menu_items( $menu_id ) as $item ) {
+			if ( 'Moms community' === $item->title ) {
+				wp_update_post( array( 'ID' => $item->ID, 'post_title' => 'Mom’s Community' ) );
+				$log[] = 'Renamed a menu link to Mom’s Community';
+			}
+		}
+	}
+	$community = get_page_by_path( 'community' );
+	if ( $community && 'Moms community' === $community->post_title ) {
+		wp_update_post( array( 'ID' => $community->ID, 'post_title' => 'Mom’s Community' ) );
+	}
 	foreach ( array( 'contact' => 'Contact The Golden Months on WhatsApp, phone or email, Monday to Saturday, or send us a message.', 'community' => 'A free WhatsApp community for mothers to talk about themselves: healing, identity, feelings, wins and hard days. Private and safe.' ) as $slug => $desc ) {
 		$page = get_page_by_path( $slug );
 		if ( $page && ! get_post_meta( $page->ID, '_gm_seo_desc', true ) ) {
