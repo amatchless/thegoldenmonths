@@ -67,7 +67,7 @@ function gm_otp_field() {
 	}
 	?>
 	<p class="woocommerce-form-row woocommerce-form-row--wide form-row form-row-wide otp-row">
-		<label for="reg_otp"><?php esc_html_e( 'Email code', 'goldenmonths' ); ?>&nbsp;<span class="required" aria-hidden="true">*</span></label>
+		<label for="reg_otp"><?php esc_html_e( 'Email code', 'goldenmonths' ); ?>&nbsp;<span class="required" aria-hidden="true">*</span><span class="screen-reader-text"><?php esc_html_e( 'Required', 'woocommerce' ); ?></span></label>
 		<span class="otp-line">
 			<input type="text" class="woocommerce-Input input-text" name="gm_otp" id="reg_otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="<?php esc_attr_e( '6-digit code', 'goldenmonths' ); ?>" required aria-required="true" aria-describedby="otp-msg">
 			<button type="button" class="btn2 otp-send" data-otp-send><?php esc_html_e( 'Send code', 'goldenmonths' ); ?></button>
