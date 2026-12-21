@@ -54,6 +54,7 @@ function gm_option_defaults() {
 		'whatsapp_list_note'  => 'We’ll message you twice, then stop. Reply STOP any time.',
 		'checklist_pdf'       => '',
 		'free_ship_min'       => 999,
+		'ship_label'          => 'Standard delivery',
 		'bag_free_note'       => 'Your order ships free.',
 		'bag_progress_note'   => 'Add {amount} more for free delivery.',
 		'bag_pay_note'        => 'UPI, cards, netbanking, wallets or cash on delivery',

@@ -676,6 +676,34 @@ add_action(
 );
 
 /**
+ * Shows one delivery option: the cheapest courier, named "Standard delivery"
+ * (Customizer), with the courier's delivery date when Shiprocket gives one.
+ *
+ * @param WC_Shipping_Rate[] $rates Rates below the free-delivery amount.
+ * @return WC_Shipping_Rate[]
+ */
+function gm_cheapest_rate( $rates ) {
+	if ( ! $rates ) {
+		return $rates;
+	}
+	$keep = null;
+	foreach ( $rates as $id => $rate ) {
+		if ( null === $keep || (float) $rate->get_cost() < (float) $rates[ $keep ]->get_cost() ) {
+			$keep = $id;
+		}
+	}
+	$rate  = $rates[ $keep ];
+	$name  = trim( (string) gm_opt( 'ship_label' ) );
+	$label = '' !== $name ? $name : __( 'Delivery', 'goldenmonths' );
+	// Shiprocket labels read like "Delhivery Surface ( Delivery By Dec 23, 2026)".
+	if ( preg_match( '/Delivery By\s+([A-Za-z]{3,9})\s+(\d{1,2})/i', $rate->get_label(), $m ) ) {
+		$label = sprintf( /* translators: 1: option name, 2: day, 3: month */ __( '%1$s, by %2$s %3$s', 'goldenmonths' ), $label, $m[2], ucfirst( strtolower( substr( $m[1], 0, 3 ) ) ) );
+	}
+	$rate->set_label( $label );
+	return array( $keep => $rate );
+}
+
+/**
  * One short customer review for the bag, preferring products already in it.
  */
 function gm_bag_review() {
@@ -725,7 +753,7 @@ function gm_free_delivery_rates( $rates ) {
 	}
 	$sum = (float) WC()->cart->get_subtotal() - (float) WC()->cart->get_discount_total();
 	if ( $sum < $min ) {
-		return array_filter( $rates, fn( $r ) => 'free_shipping' !== $r->method_id );
+		return gm_cheapest_rate( array_filter( $rates, fn( $r ) => 'free_shipping' !== $r->method_id ) );
 	}
 	$free = array_filter( $rates, fn( $r ) => 'free_shipping' === $r->method_id );
 	if ( ! $free ) {
