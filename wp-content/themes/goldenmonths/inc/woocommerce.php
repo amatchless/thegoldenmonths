@@ -698,6 +698,9 @@ function gm_cheapest_rate( $rates ) {
 	// Shiprocket labels read like "Delhivery Surface ( Delivery By Dec 23, 2026)".
 	if ( preg_match( '/Delivery By\s+([A-Za-z]{3,9})\s+(\d{1,2})/i', $rate->get_label(), $m ) ) {
 		$label = sprintf( /* translators: 1: option name, 2: day, 3: month */ __( '%1$s, by %2$s %3$s', 'goldenmonths' ), $label, $m[2], ucfirst( strtolower( substr( $m[1], 0, 3 ) ) ) );
+	} elseif ( 0 === strpos( $rate->get_label(), $label ) ) {
+		// Already renamed by the earlier pass of gm_free_delivery_rates: keep its date.
+		$label = $rate->get_label();
 	}
 	$rate->set_label( $label );
 	return array( $keep => $rate );
