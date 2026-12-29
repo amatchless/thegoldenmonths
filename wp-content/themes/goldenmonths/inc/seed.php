@@ -940,6 +940,12 @@ function gm_run_upgrade() {
 			update_post_meta( $page->ID, '_gm_seo_desc', $desc );
 		}
 	}
+	// 14. A safety and allergies note on every product (2026-12-29); notes edited in wp-admin are kept.
+	foreach ( gm_import_disclaimers() as $line ) {
+		if ( 0 === strpos( $line, 'Added' ) ) {
+			$log[] = $line;
+		}
+	}
 
 	return $log;
 }

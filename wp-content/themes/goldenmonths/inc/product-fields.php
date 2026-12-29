@@ -23,6 +23,7 @@ function gm_product_fields() {
 		'_gm_inside_note'     => array( 'text', __( '"What\'s inside" panel: small print (e.g. Box size 28 × 20 × 10 cm)', 'goldenmonths' ) ),
 		'_gm_size_chart'      => array( 'image', __( '"Size chart" panel: image (for products with sizes)', 'goldenmonths' ) ),
 		'_gm_how_to_use'      => array( 'textarea', __( '"How to use it" panel', 'goldenmonths' ) ),
+		'_gm_disclaimer'      => array( 'textarea', __( 'Safety and allergies note, always shown under the panels (leave empty to use the shop-wide note in Appearance > Customize > The Golden Months > Product pages)', 'goldenmonths' ) ),
 		'_gm_detail_eyebrow'  => array( 'text', __( 'Detail section: small label', 'goldenmonths' ) ),
 		'_gm_detail_heading'  => array( 'text', __( 'Detail section: heading', 'goldenmonths' ) ),
 		'_gm_detail_text'     => array( 'textarea', __( 'Detail section: text', 'goldenmonths' ) ),

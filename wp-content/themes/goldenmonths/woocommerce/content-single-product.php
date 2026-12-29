@@ -156,6 +156,16 @@ $gm_price   = (float) wc_get_price_to_display( $product );
 							<details class="acc"><summary><?php echo esc_html( gm_opt( 'delivery_title' ) ); ?></summary><div class="acc-body"><?php echo wp_kses_post( wpautop( gm_opt( 'delivery_text' ) ) ); ?></div></details>
 						<?php endif; ?>
 					</div>
+					<?php
+					$gm_safety = trim( (string) get_post_meta( $gm_id, '_gm_disclaimer', true ) );
+					$gm_safety = '' !== $gm_safety ? $gm_safety : trim( (string) gm_opt( 'safety_text' ) );
+					if ( '' !== $gm_safety ) :
+						?>
+						<aside class="safety-note" aria-labelledby="gm-safety-title">
+							<p class="safety-title" id="gm-safety-title"><?php echo esc_html( gm_opt( 'safety_title' ) ); ?></p>
+							<?php echo wp_kses_post( wpautop( esc_html( $gm_safety ) ) ); ?>
+						</aside>
+					<?php endif; ?>
 					<?php do_action( 'woocommerce_single_product_summary' ); ?>
 				</div>
 			</div>

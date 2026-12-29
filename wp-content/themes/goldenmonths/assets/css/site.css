@@ -234,6 +234,10 @@ details.acc[open] summary::after { content: "\2212"; }
 details.acc .acc-body { padding: 0 0 20px; font-size: 15px; line-height: 1.65; color: var(--cocoa-2); }
 .acc-body p { margin: 0 0 8px; }
 .acc-body ul { margin: 0; padding-left: 18px; line-height: 1.9; }
+.safety-note { margin-top: 24px; padding: 16px 20px; border: 1px solid var(--line); border-radius: 12px; background: #fff; font-size: 14px; line-height: 1.6; color: var(--cocoa-2); }
+.safety-note p { margin: 0 0 8px; }
+.safety-note p:last-child { margin-bottom: 0; }
+.safety-note .safety-title { font: 500 15px var(--sans); color: var(--cocoa); }
 
 /* Home hero */
 .hero-media { position: relative; }

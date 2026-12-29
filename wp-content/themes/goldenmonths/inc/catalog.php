@@ -308,7 +308,42 @@ function gm_import_policies() {
 	return $log;
 }
 
+/**
+ * Fills the "Safety and allergies" note of each product from inc/seed/disclaimers.json.
+ * A note already written in wp-admin is kept unless $overwrite is true.
+ *
+ * @param bool $overwrite Replace notes that are already filled in.
+ * @return string[] Log lines.
+ */
+function gm_import_disclaimers( $overwrite = false ) {
+	$data = json_decode( file_get_contents( GM_DIR . '/inc/seed/disclaimers.json' ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+	$log  = array();
+	foreach ( (array) $data as $slug => $text ) {
+		$post = get_page_by_path( $slug, OBJECT, 'product' );
+		if ( ! $post ) {
+			$log[] = 'No product with the address ' . $slug;
+			continue;
+		}
+		if ( ! $overwrite && '' !== trim( (string) get_post_meta( $post->ID, '_gm_disclaimer', true ) ) ) {
+			$log[] = 'Kept the note already on ' . $post->post_title;
+			continue;
+		}
+		update_post_meta( $post->ID, '_gm_disclaimer', $text );
+		$log[] = 'Added the safety note to ' . $post->post_title;
+	}
+	return $log;
+}
+
 if ( defined( 'WP_CLI' ) && WP_CLI ) {
+	WP_CLI::add_command(
+		'gm import-disclaimers',
+		function ( $pos, $assoc ) {
+			foreach ( gm_import_disclaimers( ! empty( $assoc['overwrite'] ) ) as $line ) {
+				WP_CLI::log( $line );
+			}
+			WP_CLI::success( 'Safety notes imported.' );
+		}
+	);
 	WP_CLI::add_command(
 		'gm import-catalog',
 		function ( $pos, $assoc ) {

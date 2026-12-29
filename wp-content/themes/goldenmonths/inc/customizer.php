@@ -50,6 +50,8 @@ add_action(
 			'gm_product'  => array( __( 'Product pages', 'goldenmonths' ), array(
 				'trust_points'    => array( 'textarea', __( 'Reassurance points under Add to bag (one per line)', 'goldenmonths' ) ),
 				'tax_note'        => array( 'text', __( 'Line under the price', 'goldenmonths' ) ),
+				'safety_title'    => array( 'text', __( 'Safety and allergies note: heading', 'goldenmonths' ) ),
+				'safety_text'     => array( 'textarea', __( 'Safety and allergies note for products that have no note of their own (each product can have its own in "Product page sections")', 'goldenmonths' ) ),
 				'delivery_title'  => array( 'text', __( 'Delivery panel heading', 'goldenmonths' ) ),
 				'delivery_text'   => array( 'textarea', __( 'Delivery panel text (same on every product)', 'goldenmonths' ) ),
 				'pincode_title'   => array( 'text', __( 'Pincode checker label (leave empty to hide)', 'goldenmonths' ) ),

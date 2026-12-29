@@ -39,6 +39,8 @@ function gm_option_defaults() {
 		'gtm_id'              => '',
 		'trust_points'        => "Cash on delivery\n7-day returns or exchange\nGift-boxed with a note\nSecure payment by Razorpay",
 		'tax_note'            => 'Plus 18% GST, added at checkout',
+		'safety_title'        => 'Safety and allergies',
+		'safety_text'         => 'Please read the label and ingredient list on the pack before use. Some people are allergic or sensitive to natural ingredients, fragrances or fabrics. If you are pregnant, breastfeeding, have stitches or a wound, take medication or have a medical condition, ask your doctor first. Stop using it and seek medical advice if you notice redness, itching, a rash, swelling or difficulty breathing. Our products support self-care and are not a substitute for medical advice or treatment.',
 		'delivery_title'      => 'Delivery, COD and returns',
 		'delivery_text'       => 'Free delivery on orders over ₹999. Cash on delivery available on most pincodes. Return or exchange unopened items within 7 days.',
 		'pincode_title'       => 'Check delivery to your pincode',
