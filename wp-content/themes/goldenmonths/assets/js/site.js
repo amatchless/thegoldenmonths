@@ -319,6 +319,36 @@
 		});
 	});
 
+	/* Inside the box: item cards ------------------------------------------- */
+	$$('[data-kit-box]').forEach(function (box) {
+		var spots = $$('.kit-spot', box), hover = window.matchMedia('(hover: hover)').matches, timer;
+		function set(i, on) {
+			spots.forEach(function (s, j) {
+				var open = on && j === i;
+				s.classList.toggle('open', open);
+				$('.kit-dot', s).setAttribute('aria-expanded', open ? 'true' : 'false');
+			});
+		}
+		spots.forEach(function (s, i) {
+			var dot = $('.kit-dot', s);
+			dot.addEventListener('click', function (e) { e.stopPropagation(); set(i, !s.classList.contains('open')); });
+			if (hover) {
+				s.addEventListener('mouseenter', function () { clearTimeout(timer); set(i, true); });
+				s.addEventListener('mouseleave', function () { timer = setTimeout(function () { set(i, false); }, 200); });
+			}
+		});
+		$$('[data-kit-item]', box).forEach(function (b) {
+			var i = parseInt(b.dataset.kitItem, 10);
+			b.addEventListener('click', function (e) { e.stopPropagation(); set(i, true); $('.kit-dot', spots[i]).focus(); });
+			if (hover) {
+				b.addEventListener('mouseenter', function () { clearTimeout(timer); set(i, true); });
+				b.addEventListener('mouseleave', function () { timer = setTimeout(function () { set(i, false); }, 200); });
+			}
+		});
+		document.addEventListener('click', function (e) { if (!e.target.closest('.kit-card')) { set(-1, false); } });
+		document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { set(-1, false); } });
+	});
+
 	/* Quantity stepper ----------------------------------------------------- */
 	function stepper(root) {
 		$$('.quantity', root).forEach(function (q) {

@@ -21,6 +21,11 @@ function gm_product_fields() {
 		'_gm_bundle_with'     => array( 'products', __( '"Frequently bought together": up to 3 products offered with this one for the order discount (empty = Linked Products > Cross-sells; never shown on kits)', 'goldenmonths' ) ),
 		'_gm_inside_list'     => array( 'textarea', __( '"What\'s inside" panel: one item per line', 'goldenmonths' ) ),
 		'_gm_inside_note'     => array( 'text', __( '"What\'s inside" panel: small print (e.g. Box size 28 × 20 × 10 cm)', 'goldenmonths' ) ),
+		'_gm_box_image'       => array( 'image', __( '"Inside the box": photo of the open box (leave empty to hide the section)', 'goldenmonths' ) ),
+		'_gm_box_items'       => array( 'textarea', __( '"Inside the box": one item per line as Left % | Top % | Name | Details | Photo | Link. Click the photo preview to add a line at that spot. Photo is a media ID, an image URL, or a product ID (uses that product\'s photo and page). Link is optional.', 'goldenmonths' ) ),
+		'_gm_box_eyebrow'     => array( 'text', __( '"Inside the box": small label', 'goldenmonths' ) ),
+		'_gm_box_heading'     => array( 'text', __( '"Inside the box": heading', 'goldenmonths' ) ),
+		'_gm_box_text'        => array( 'text', __( '"Inside the box": line under the heading', 'goldenmonths' ) ),
 		'_gm_size_chart'      => array( 'image', __( '"Size chart" panel: image (for products with sizes)', 'goldenmonths' ) ),
 		'_gm_how_to_use'      => array( 'textarea', __( '"How to use it" panel', 'goldenmonths' ) ),
 		'_gm_disclaimer'      => array( 'textarea', __( 'Safety and allergies note, always shown under the panels (leave empty to use the shop-wide note in Appearance > Customize > The Golden Months > Product pages)', 'goldenmonths' ) ),
@@ -45,6 +50,9 @@ function gm_product_field_default( $key ) {
 	$d = array(
 		'_gm_detail_eyebrow'  => __( 'What’s inside', 'goldenmonths' ),
 		'_gm_related_eyebrow' => __( 'Often bought with', 'goldenmonths' ),
+		'_gm_box_eyebrow'     => __( 'Inside the box', 'goldenmonths' ),
+		'_gm_box_heading'     => __( 'Meet everything in your kit', 'goldenmonths' ),
+		'_gm_box_text'        => __( 'Point to an item, or tap it on your phone, to see what it is.', 'goldenmonths' ),
 		'_gm_related_heading' => __( 'Add these to your recovery', 'goldenmonths' ),
 	);
 	return $d[ $key ] ?? '';
@@ -89,7 +97,7 @@ function gm_product_box( $post ) {
 				echo '<textarea class="large-text" rows="5" id="' . esc_attr( $id ) . '" name="' . esc_attr( $key ) . '" placeholder="' . esc_attr( gm_product_field_default( $key ) ) . '">' . esc_textarea( $value ) . '</textarea>';
 				break;
 			case 'image':
-				$src = $value ? wp_get_attachment_image_url( (int) $value, 'thumbnail' ) : '';
+				$src = $value ? wp_get_attachment_image_url( (int) $value, '_gm_box_image' === $key ? 'large' : 'thumbnail' ) : '';
 				echo '<div class="gm-image-field"><img src="' . esc_url( $src ) . '" alt="" style="max-width:120px;display:' . ( $src ? 'block' : 'none' ) . ';margin-bottom:8px;border-radius:8px">';
 				echo '<input type="hidden" id="' . esc_attr( $id ) . '" name="' . esc_attr( $key ) . '" value="' . esc_attr( $value ) . '">';
 				echo '<button type="button" class="button gm-pick">' . esc_html__( 'Choose photo', 'goldenmonths' ) . '</button> <button type="button" class="button-link gm-clear">' . esc_html__( 'Remove', 'goldenmonths' ) . '</button></div>';
@@ -125,6 +133,19 @@ function gm_product_box( $post ) {
 		});
 		box.querySelector('.gm-clear').addEventListener('click', function () { input.value = ''; img.style.display = 'none'; });
 	});
+	(function () {
+		var pic = document.querySelector('#gm-product-sections #gm_gm_box_image'), list = document.getElementById('gm_gm_box_items');
+		if (!pic || !list) { return; }
+		var img = pic.parentNode.querySelector('img');
+		img.style.maxWidth = '520px'; img.style.width = '100%'; img.style.cursor = 'crosshair';
+		img.title = 'Click an item to add a line for it';
+		img.addEventListener('click', function (e) {
+			var r = img.getBoundingClientRect();
+			var x = Math.round((e.clientX - r.left) / r.width * 1000) / 10, y = Math.round((e.clientY - r.top) / r.height * 1000) / 10;
+			list.value = (list.value.replace(/\s+$/, '') + (list.value.trim() ? '\n' : '') + x + ' | ' + y + ' | Name | Details | Photo ID | ').trim();
+			list.focus();
+		});
+	})();
 	</script>
 	<?php
 }

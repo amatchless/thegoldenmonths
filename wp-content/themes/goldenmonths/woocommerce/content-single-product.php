@@ -184,6 +184,8 @@ $gm_price   = (float) wc_get_price_to_display( $product );
 		</div>
 	</section>
 
+	<?php echo gm_kit_box( $gm_id ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+
 	<?php if ( $gm_items ) : ?>
 		<section class="sec bg-blush">
 			<div class="wrap split split-top">
