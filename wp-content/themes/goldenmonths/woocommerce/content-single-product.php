@@ -218,7 +218,7 @@ $gm_price   = (float) wc_get_price_to_display( $product );
 		<section class="sec">
 			<div class="wrap stack-28">
 				<?php echo gm_section_head( array( 'eyebrow' => gm_pmeta( $gm_id, '_gm_related_eyebrow' ), 'heading' => gm_pmeta( $gm_id, '_gm_related_heading' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
-				<div class="product-grid">
+				<div class="product-grid product-grid-fill">
 					<?php
 					foreach ( array_slice( $gm_up, 0, 4 ) as $gm_p ) {
 						echo gm_product_card( $gm_p, array( 'link_title' => true ) ); // phpcs:ignore WordPress.Security.EscapeOutput
