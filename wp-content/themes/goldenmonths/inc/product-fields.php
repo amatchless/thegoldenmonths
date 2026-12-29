@@ -45,7 +45,7 @@ function gm_product_field_default( $key ) {
 	$d = array(
 		'_gm_detail_eyebrow'  => __( 'What’s inside', 'goldenmonths' ),
 		'_gm_related_eyebrow' => __( 'Often bought with', 'goldenmonths' ),
-		'_gm_related_heading' => __( 'Add these for weeks two to six', 'goldenmonths' ),
+		'_gm_related_heading' => __( 'Add these to your recovery', 'goldenmonths' ),
 	);
 	return $d[ $key ] ?? '';
 }
