@@ -45,17 +45,29 @@ $gm_price   = (float) wc_get_price_to_display( $product );
 					<div class="gallery-main">
 						<?php
 						if ( $gm_images ) {
-							echo wp_get_attachment_image( reset( $gm_images ), 'woocommerce_single', false, array( 'class' => 'gallery-img', 'alt' => $product->get_name(), 'loading' => 'eager', 'fetchpriority' => 'high' ) );
+							echo wp_get_attachment_image( reset( $gm_images ), 'woocommerce_single', false, array( 'class' => 'gallery-img', 'alt' => $product->get_name(), 'loading' => 'eager', 'fetchpriority' => 'high', 'data-zoom' => wp_get_attachment_image_url( reset( $gm_images ), 'full' ) ) );
+							echo '<button type="button" class="zoom-btn" data-zoom-open aria-label="' . esc_attr__( 'Open a larger photo', 'goldenmonths' ) . '"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M11 8v6M8 11h6"/></svg></button>';
 						} else {
 							echo '<span class="gallery-img ph">' . esc_html__( 'Photo coming soon', 'goldenmonths' ) . '</span>';
 						}
 						?>
 						<?php if ( $gm_badge ) : ?><span class="tag tag-light gallery-badge"><?php echo esc_html( $gm_badge ); ?></span><?php endif; ?>
 					</div>
+					<?php if ( $gm_images ) : ?>
+						<dialog class="zoom-dlg" data-zoom-dlg aria-label="<?php echo esc_attr( $product->get_name() ); ?>">
+							<div class="zoom-stage" data-zoom-stage><img class="zoom-img" alt="<?php echo esc_attr( $product->get_name() ); ?>" data-zoom-img></div>
+							<button type="button" class="zoom-x" data-zoom-close aria-label="<?php esc_attr_e( 'Close', 'goldenmonths' ); ?>">&times;</button>
+							<?php if ( count( $gm_images ) > 1 ) : ?>
+								<button type="button" class="zoom-nav prev" data-zoom-step="-1" aria-label="<?php esc_attr_e( 'Previous photo', 'goldenmonths' ); ?>">&#8249;</button>
+								<button type="button" class="zoom-nav next" data-zoom-step="1" aria-label="<?php esc_attr_e( 'Next photo', 'goldenmonths' ); ?>">&#8250;</button>
+							<?php endif; ?>
+							<p class="zoom-hint small"><?php esc_html_e( 'Tap the photo to zoom in, then drag or scroll to move around', 'goldenmonths' ); ?></p>
+						</dialog>
+					<?php endif; ?>
 					<?php if ( count( $gm_images ) > 1 ) : ?>
 						<div class="thumbs">
 							<?php foreach ( array_values( $gm_images ) as $gm_i => $gm_img ) : ?>
-								<button type="button" class="thumb<?php echo 0 === $gm_i ? ' on' : ''; ?>" data-full="<?php echo esc_url( wp_get_attachment_image_url( $gm_img, 'woocommerce_single' ) ); ?>" data-srcset="<?php echo esc_attr( (string) wp_get_attachment_image_srcset( $gm_img, 'woocommerce_single' ) ); ?>" aria-label="<?php echo esc_attr( sprintf( /* translators: %d: number */ __( 'Show photo %d', 'goldenmonths' ), $gm_i + 1 ) ); ?>"<?php echo 0 === $gm_i ? ' aria-current="true"' : ''; ?>>
+								<button type="button" class="thumb<?php echo 0 === $gm_i ? ' on' : ''; ?>" data-full="<?php echo esc_url( wp_get_attachment_image_url( $gm_img, 'woocommerce_single' ) ); ?>" data-zoom="<?php echo esc_url( wp_get_attachment_image_url( $gm_img, 'full' ) ); ?>" data-srcset="<?php echo esc_attr( (string) wp_get_attachment_image_srcset( $gm_img, 'woocommerce_single' ) ); ?>" aria-label="<?php echo esc_attr( sprintf( /* translators: %d: number */ __( 'Show photo %d', 'goldenmonths' ), $gm_i + 1 ) ); ?>"<?php echo 0 === $gm_i ? ' aria-current="true"' : ''; ?>>
 									<?php echo wp_get_attachment_image( $gm_img, 'thumbnail', false, array( 'alt' => '' ) ); ?>
 								</button>
 							<?php endforeach; ?>

@@ -9,6 +9,21 @@
 .gallery-main { position: relative; border-radius: var(--r-xl); overflow: hidden; background: var(--blush); aspect-ratio: 1 / 1; }
 .gallery-img { width: 100%; height: 100%; object-fit: cover; }
 .gallery-badge { position: absolute; top: 16px; left: 16px; }
+.zoom-btn { position: absolute; right: 14px; bottom: 14px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255,255,255,.92); color: var(--cocoa); display: grid; place-items: center; cursor: pointer; box-shadow: 0 2px 10px rgba(75,48,48,.15); }
+.zoom-btn:hover { background: #fff; }
+.zoom-dlg { width: 100vw; height: 100vh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #fff; overflow: hidden; }
+.zoom-dlg::backdrop { background: rgba(0,0,0,.6); }
+.zoom-stage { position: absolute; inset: 0; overflow: auto; display: flex; touch-action: pan-x pan-y pinch-zoom; }
+.zoom-img { margin: auto; max-width: 100%; max-height: 100%; object-fit: contain; cursor: zoom-in; display: block; }
+.zoom-dlg.zoomed .zoom-img { max-width: none; max-height: none; width: max(100%, 2400px); height: auto; cursor: zoom-out; }
+@media (max-width: 700px) { .zoom-dlg.zoomed .zoom-img { width: 260%; } }
+.zoom-x, .zoom-nav { position: absolute; z-index: 2; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line); background: rgba(255,255,255,.95); color: var(--cocoa); font-size: 30px; line-height: 1; cursor: pointer; display: grid; place-items: center; }
+.zoom-x { top: 16px; right: 16px; }
+.zoom-nav { top: 50%; transform: translateY(-50%); }
+.zoom-nav.prev { left: 16px; }
+.zoom-nav.next { right: 16px; }
+.zoom-hint { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); margin: 0; padding: 6px 14px; border-radius: 999px; background: rgba(255,255,255,.92); color: var(--cocoa-2); white-space: nowrap; }
+.zoom-dlg.zoomed .zoom-hint, .zoom-dlg.zoomed .zoom-nav { display: none; }
 .thumbs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .thumb { padding: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--blush); height: 96px; cursor: pointer; min-width: 0; }
 .thumb img { width: 100%; height: 100%; object-fit: cover; }

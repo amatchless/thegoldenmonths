@@ -276,10 +276,46 @@
 				if (!main) { return; }
 				main.src = t.dataset.full;
 				if (t.dataset.srcset) { main.srcset = t.dataset.srcset; } else { main.removeAttribute('srcset'); }
+				if (t.dataset.zoom) { main.dataset.zoom = t.dataset.zoom; }
 				$$('.thumb', g).forEach(function (x) { x.classList.remove('on'); x.removeAttribute('aria-current'); });
 				t.classList.add('on');
 				t.setAttribute('aria-current', 'true');
 			});
+		});
+	});
+
+	/* Larger photo with zoom ---------------------------------------------- */
+	$$('[data-gallery]').forEach(function (g) {
+		var dlg = $('[data-zoom-dlg]', g), main = $('.gallery-img', g);
+		if (!dlg || !main || typeof dlg.showModal !== 'function') { return; }
+		var stage = $('[data-zoom-stage]', dlg), img = $('[data-zoom-img]', dlg);
+		var thumbs = $$('.thumb', g), urls = thumbs.length ? thumbs.map(function (t) { return t.dataset.zoom; }) : [main.dataset.zoom];
+		var idx = 0;
+		function show(i) {
+			idx = (i + urls.length) % urls.length;
+			dlg.classList.remove('zoomed');
+			img.src = urls[idx];
+		}
+		function open() {
+			var cur = urls.indexOf(main.dataset.zoom);
+			show(cur < 0 ? 0 : cur);
+			dlg.showModal();
+		}
+		main.addEventListener('click', open);
+		main.style.cursor = 'zoom-in';
+		$$('[data-zoom-open]', g).forEach(function (b) { b.addEventListener('click', open); });
+		$('[data-zoom-close]', dlg).addEventListener('click', function () { dlg.close(); });
+		$$('[data-zoom-step]', dlg).forEach(function (b) { b.addEventListener('click', function () { show(idx + parseInt(b.dataset.zoomStep, 10)); }); });
+		dlg.addEventListener('keydown', function (e) {
+			if (urls.length > 1 && e.key === 'ArrowRight') { show(idx + 1); }
+			if (urls.length > 1 && e.key === 'ArrowLeft') { show(idx - 1); }
+		});
+		img.addEventListener('click', function (e) {
+			if (dlg.classList.contains('zoomed')) { dlg.classList.remove('zoomed'); return; }
+			var r = img.getBoundingClientRect(), fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
+			dlg.classList.add('zoomed');
+			stage.scrollLeft = fx * stage.scrollWidth - stage.clientWidth / 2;
+			stage.scrollTop = fy * stage.scrollHeight - stage.clientHeight / 2;
 		});
 	});
 
