@@ -331,7 +331,7 @@
 		}
 		spots.forEach(function (s, i) {
 			var dot = $('.kit-dot', s);
-			dot.addEventListener('click', function (e) { e.stopPropagation(); set(i, !s.classList.contains('open')); });
+			dot.addEventListener('click', function (e) { e.stopPropagation(); set(i, hover ? true : !s.classList.contains('open')); });
 			if (hover) {
 				s.addEventListener('mouseenter', function () { clearTimeout(timer); set(i, true); });
 				s.addEventListener('mouseleave', function () { timer = setTimeout(function () { set(i, false); }, 200); });

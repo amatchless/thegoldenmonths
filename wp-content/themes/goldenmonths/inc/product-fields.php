@@ -127,7 +127,7 @@ function gm_product_box( $post ) {
 			var frame = wp.media({ title: 'Choose photo', library: { type: 'image' }, multiple: false });
 			frame.on('select', function () {
 				var a = frame.state().get('selection').first().toJSON();
-				input.value = a.id; img.src = (a.sizes && a.sizes.thumbnail ? a.sizes.thumbnail.url : a.url); img.style.display = 'block';
+				input.value = a.id; var sz = input.id === 'gm_gm_box_image' ? 'large' : 'thumbnail'; img.src = (a.sizes && a.sizes[sz] ? a.sizes[sz].url : a.url); img.style.display = 'block';
 			});
 			frame.open();
 		});
