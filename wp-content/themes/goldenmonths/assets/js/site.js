@@ -330,10 +330,19 @@
 			var pin = (input.value || '').replace(/\D/g, '');
 			if (!/^[1-9][0-9]{5}$/.test(pin)) { msg.textContent = S.pincode.bad; msg.className = 'pin-msg small err'; return; }
 			var blocked = (S.pincode.blocked || []).some(function (p) { return p && pin.indexOf(p.replace(/\D/g, '')) === 0; });
-			if (blocked) { msg.textContent = 'Sorry, we don’t deliver to ' + pin + ' yet. Message us on WhatsApp and we’ll try to help.'; msg.className = 'pin-msg small err'; return; }
-			msg.textContent = (S.pincode.ok || '').replace('{pincode}', pin);
-			msg.className = 'pin-msg small ok';
+			if (blocked) { msg.textContent = (S.pincode.no || '').replace('{pincode}', pin); msg.className = 'pin-msg small err'; return; }
 			try { localStorage.setItem(key, pin); } catch (err) {}
+			var fallback = function () { msg.textContent = (S.pincode.ok || '').replace('{pincode}', pin); msg.className = 'pin-msg small ok'; };
+			msg.textContent = S.pincode.wait || ''; msg.className = 'pin-msg small';
+			var body = new FormData();
+			body.append('action', 'gm_pincode'); body.append('nonce', S.nonce || ''); body.append('pin', pin); body.append('product', f.getAttribute('data-product') || '');
+			fetch(S.ajax, { method: 'POST', body: body, credentials: 'same-origin' })
+				.then(function (r) { return r.json(); })
+				.then(function (r) {
+					if (!r || !r.data || (r.success && !r.data.live)) { fallback(); return; }
+					msg.textContent = r.data.msg; msg.className = 'pin-msg small ' + (r.success && r.data.ok ? 'ok' : 'err');
+				})
+				.catch(fallback);
 		});
 	});
 

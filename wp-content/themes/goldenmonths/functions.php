@@ -30,4 +30,5 @@ if ( class_exists( 'WooCommerce' ) ) {
 	require GM_DIR . '/inc/catalog.php';
 	require GM_DIR . '/inc/google-login.php';
 	require GM_DIR . '/inc/signup-otp.php';
+	require GM_DIR . '/inc/pincode.php';
 }

@@ -94,6 +94,8 @@ add_action(
 					'ok'      => gm_opt( 'pincode_ok' ),
 					'bad'     => gm_opt( 'pincode_bad' ),
 					'blocked' => gm_lines( gm_opt( 'pincode_blocked' ) ),
+					'no'      => gm_opt( 'pincode_no' ),
+					'wait'    => __( 'Checking…', 'goldenmonths' ),
 				),
 				'i18n'      => array(
 					'added'      => __( 'Added to your bag', 'goldenmonths' ),

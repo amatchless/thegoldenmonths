@@ -104,7 +104,7 @@ $gm_price   = (float) wc_get_price_to_display( $product );
 					</div>
 
 					<?php if ( gm_opt( 'pincode_title' ) ) : ?>
-						<form class="card pincode" data-pincode novalidate>
+						<form class="card pincode" data-pincode data-product="<?php echo (int) $gm_id; ?>" novalidate>
 							<label class="field" for="gm-pin"><?php echo esc_html( gm_opt( 'pincode_title' ) ); ?></label>
 							<div class="pin-row">
 								<input id="gm-pin" class="input" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="postal-code" placeholder="<?php esc_attr_e( '6-digit pincode', 'goldenmonths' ); ?>">
