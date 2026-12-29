@@ -43,7 +43,7 @@ $boxes = array(
 			array( 79, 72, 'Bikini razor', 'For easy grooming before and after delivery.', 'in:48-bikini-razor-1-main.jpg' ),
 			array( 32.4, 25, 'Nua maternity pads', 'A pack of 8 extra long pads (400 mm) for postpartum bleeding.', 'kit:nua-pads.jpg' ),
 			array( 66.4, 27.5, 'Nua disposable panties', 'A pack of 5 soft disposable panties. Wear, use and throw away, with no laundry.', 'kit:nua-panties.jpg' ),
-			array( 64, 78, 'Cramp Relief Roll-On', 'A roll-on of natural oils for cramps and an aching back.', 'kit:roll-on-10ml.jpg' ),
+			array( 64, 78, 'Cramp Relief Roll-On, 10 ml', 'A small roll-on of natural oils for cramps and an aching back.', 'kit:roll-on-10ml.jpg' ),
 			array( 44, 75, 'Sanitization wipes', '10 wipes (15 × 20 cm) to freshen your hands and face wherever you are.', 'product:hand-facial-wipes' ),
 			array( 23.8, 72, 'Toilet seat sanitiser spray, 100 ml', 'Spray it on the seat before you sit, for extra hygiene at home or away.', 'in:58-toilet-sanitizer-spray-1-main.jpg' ),
 		),
