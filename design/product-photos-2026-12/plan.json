@@ -1,0 +1,36 @@
+{
+ "basic-maternity-kit": [
+  "basic-maternity-kit-1.jpg",
+  "basic-maternity-kit-2.jpg",
+  "basic-maternity-kit-3.jpg",
+  "basic-maternity-kit-4.jpg"
+ ],
+ "premium-maternity-kit": [
+  "premium-maternity-kit-1.jpg",
+  "premium-maternity-kit-2.jpg"
+ ],
+ "abdominal-pelvis-support-belt": [
+  "abdominal-pelvis-support-belt-1.jpg",
+  "abdominal-pelvis-support-belt-2.jpg",
+  "abdominal-pelvis-support-belt-3.jpg"
+ ],
+ "golden-brew-recovery-tea": [
+  "golden-brew-recovery-tea-1.jpg",
+  "golden-brew-recovery-tea-2.jpg"
+ ],
+ "heating-belt": [
+  "heating-belt-1.jpg"
+ ],
+ "sitz-bath-salt": [
+  "sitz-bath-salt-1.jpg"
+ ],
+ "epsom-bath-salt": [
+  "epsom-bath-salt-1.jpg",
+  "epsom-bath-salt-2.jpg"
+ ],
+ "cramp-relief-roll-on": [
+  "cramp-relief-roll-on-1.jpg",
+  "cramp-relief-roll-on-2.jpg",
+  "cramp-relief-roll-on-3.jpg"
+ ]
+}
