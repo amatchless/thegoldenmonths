@@ -562,7 +562,7 @@ function gm_block_definitions() {
 			'fields'      => array(
 				'heading'     => array( 'type' => 'text', 'label' => 'Page heading', 'default' => 'Shop by need' ),
 				'text'        => array( 'type' => 'textarea', 'label' => 'Intro', 'default' => 'Pick what’s bothering you and we’ll show what helps. Everything here is also in one of our two kits.' ),
-			) + gm_fields_link( 'btn', 'Compare the two kits', '/#kits', 'Button' ) + array(
+			) + gm_fields_link( 'btn', '', '/#kits', 'Button (leave the label empty to hide)' ) + array(
 				'filters'     => array( 'type' => 'toggle', 'label' => 'Show the need filter bar', 'default' => true ),
 				'all_grid'    => array( 'type' => 'toggle', 'label' => '"All products" shows one grid of every product (off: grouped by need)', 'default' => true ),
 				'all_heading' => array( 'type' => 'text', 'label' => '"All products" grid heading (leave empty to hide)', 'default' => 'All products' ),
@@ -572,7 +572,7 @@ function gm_block_definitions() {
 				'kit_label'   => array( 'type' => 'text', 'label' => 'Kit banner label', 'default' => 'Not sure where to start?' ),
 				'kit_heading' => array( 'type' => 'text', 'label' => 'Kit banner heading', 'default' => 'Get a kit. It covers every need on this page.' ),
 				'kit_text'    => array( 'type' => 'text', 'label' => 'Kit banner text', 'default' => 'Basic Kit from ₹2,999 · Premium Kit ₹4,499 · both gift-boxed' ),
-				'kit_btn'     => array( 'type' => 'text', 'label' => 'Kit banner button', 'default' => 'Compare kits' ),
+				'kit_btn'     => array( 'type' => 'text', 'label' => 'Kit banner button', 'default' => 'See both kits' ),
 				'kit_url'     => array( 'type' => 'url', 'label' => 'Kit banner link', 'default' => '/product-category/recovery-kits/' ),
 				'needs'       => array(
 					'type'    => 'repeater',
