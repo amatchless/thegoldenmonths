@@ -142,6 +142,9 @@ function gm_img_url( $img, $size = 'large' ) {
 	$url = is_array( $img ) ? ( $img['url'] ?? '' ) : (string) $img;
 	if ( 0 === strpos( $url, 'theme:' ) ) {
 		$file = substr( $url, 6 );
+		// Theme photos that were withdrawn: saved content that still names them shows the replacement.
+		$gone = array( 'gift-box.jpg' => 'kit-gift-note.jpg' );
+		$file = $gone[ $file ] ?? $file;
 		// A smaller WebP copy sits next to each theme photo.
 		$webp = preg_replace( '/\.(jpe?g|png)$/i', '.webp', $file );
 		if ( $webp !== $file && file_exists( GM_DIR . '/assets/img/' . $webp ) ) {

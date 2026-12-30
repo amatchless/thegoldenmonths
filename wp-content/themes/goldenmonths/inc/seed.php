@@ -416,7 +416,7 @@ function gm_run_setup() {
 	gm_seed_page(
 		'gift-a-mother',
 		'Gift a mother',
-		gm_seed_block( 'page-hero', array( 'eyebrow' => 'Gift a mother', 'heading' => 'The baby gets plenty of gifts. This one is for her.', 'text' => 'A recovery kit, gift-boxed with your note inside. For baby showers, hospital visits, or the week she gets home.', 'btn1_label' => 'Choose a gift kit', 'btn1_url' => '#kits', 'btn2_label' => 'How gifting works', 'btn2_url' => '#how', 'image' => gm_def_img( 'gift-box.jpg', 'The Golden Months gift box tied with a ribbon' ), 'shape' => 'arch' ) )
+		gm_seed_block( 'page-hero', array( 'eyebrow' => 'Gift a mother', 'heading' => 'The baby gets plenty of gifts. This one is for her.', 'text' => 'A recovery kit, gift-boxed with your note inside. For baby showers, hospital visits, or the week she gets home.', 'btn1_label' => 'Choose a gift kit', 'btn1_url' => '#kits', 'btn2_label' => 'How gifting works', 'btn2_url' => '#how', 'image' => gm_def_img( 'kit-gift-note.jpg', 'An open Golden Months kit with the note inside the lid' ), 'shape' => 'arch' ) )
 		. gm_seed_block( 'steps' )
 		. gm_seed_block( 'kits', array( 'eyebrow' => '', 'heading' => 'Two kits to choose from', 'text' => 'Both come in the blush and gold box with “You just did something Godly!” inside the lid.', 'align' => 'left', 'layout' => 'compact', 'items' => $kits_gift ) )
 		. gm_seed_block( 'note-faq' ),

@@ -44,8 +44,7 @@
    "images": [
     "basic-kit.jpg",
     "kit-open.jpg",
-    "kit-flatlay.jpg",
-    "gift-box.jpg"
+    "kit-flatlay.jpg"
    ],
    "sales": 40,
    "featured": true,
@@ -74,8 +73,7 @@
     "recovery-kits"
    ],
    "images": [
-    "premium-kit.jpg",
-    "gift-box.jpg"
+    "premium-kit.jpg"
    ],
    "sales": 25,
    "featured": true,
