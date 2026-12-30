@@ -450,3 +450,10 @@ ul.woocommerce-order-overview li strong { display: block; color: var(--cocoa); f
 .otp-send { flex: none; }
 .otp-msg { display: block; margin-top: 6px; }
 .otp-msg.is-err { color: var(--err); }
+/* Kit items without a dot on the photo. */
+.kit-extra-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+.kit-extra { background: #fff; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; scroll-margin-top: 120px; }
+.kit-extra:target { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,160,78,.35); }
+.kit-extra .kit-num, a.kit-list-btn { text-decoration: none; }
+@media (max-width: 600px) { .kit-extra-grid { grid-template-columns: 1fr 1fr; gap: 12px; } .kit-extra .kit-card-img { aspect-ratio: 4 / 3; } }
+.kit-extra b { display: flex; align-items: center; gap: 8px; }

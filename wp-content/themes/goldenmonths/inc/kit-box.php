@@ -15,6 +15,8 @@ defined( 'ABSPATH' ) || exit;
  * Parse the item lines.
  *
  * Each line: Left % | Top % | Name | Details | Photo | Link
+ * Leave Left and Top empty (or put -) for an item that can't be pointed to in the photo:
+ * it is listed and shown as a card under the photo instead of getting a dot.
  * Photo is a media library ID, an image URL, or a product ID (then the
  * product's photo, name and page are used when those columns are empty).
  *
@@ -25,12 +27,17 @@ function gm_box_items( $id ) {
 	$out = array();
 	foreach ( gm_lines( get_post_meta( $id, '_gm_box_items', true ) ) as $line ) {
 		$c = array_map( 'trim', explode( '|', $line ) );
-		if ( count( $c ) < 3 || ! is_numeric( $c[0] ) || ! is_numeric( $c[1] ) ) {
+		if ( count( $c ) < 3 || '' === $c[2] && empty( $c[4] ) ) {
+			continue;
+		}
+		$spot = is_numeric( $c[0] ) && is_numeric( $c[1] );
+		if ( ! $spot && ! in_array( $c[0], array( '', '-' ), true ) ) {
 			continue;
 		}
 		$item = array(
-			'x'    => max( 0, min( 100, (float) $c[0] ) ),
-			'y'    => max( 0, min( 100, (float) $c[1] ) ),
+			'spot' => $spot,
+			'x'    => $spot ? max( 0, min( 100, (float) $c[0] ) ) : 0,
+			'y'    => $spot ? max( 0, min( 100, (float) $c[1] ) ) : 0,
 			'name' => $c[2],
 			'text' => $c[3] ?? '',
 			'img'  => '',
@@ -65,7 +72,9 @@ function gm_box_items( $id ) {
  */
 function gm_kit_box( $id ) {
 	$img   = (int) get_post_meta( $id, '_gm_box_image', true );
-	$items = gm_box_items( $id );
+	$all   = gm_box_items( $id );
+	$items = array_values( array_filter( $all, fn( $it ) => $it['spot'] ) );
+	$extra = array_values( array_filter( $all, fn( $it ) => ! $it['spot'] ) );
 	if ( ! $img || ! $items ) {
 		return '';
 	}
@@ -102,6 +111,31 @@ function gm_kit_box( $id ) {
 	foreach ( $items as $i => $it ) {
 		$out .= '<li><button type="button" class="kit-list-btn" data-kit-item="' . (int) $i . '"><span class="kit-num">' . ( $i + 1 ) . '</span>' . esc_html( $it['name'] ) . '</button></li>';
 	}
-	$out .= '</ol></div></div></section>';
+	$base = count( $items );
+	foreach ( $extra as $i => $it ) {
+		$n    = $base + $i + 1;
+		$out .= '<li><a class="kit-list-btn" href="#kit-extra-' . $n . '"><span class="kit-num">' . $n . '</span>' . esc_html( $it['name'] ) . '</a></li>';
+	}
+	$out .= '</ol></div>';
+	if ( $extra ) {
+		$out .= '<div class="stack-16"><h3 class="h4">' . esc_html( gm_pmeta( $id, '_gm_box_extra_heading' ) ) . '</h3><div class="kit-extra-grid">';
+		foreach ( $extra as $i => $it ) {
+			$n    = $base + $i + 1;
+			$out .= '<div class="kit-extra" id="kit-extra-' . $n . '">';
+			if ( $it['img'] ) {
+				$out .= '<img class="kit-card-img" src="' . esc_url( $it['img'] ) . '" alt="" loading="lazy">';
+			}
+			$out .= '<div class="kit-card-body"><b><span class="kit-num">' . $n . '</span> ' . esc_html( $it['name'] ) . '</b>';
+			if ( $it['text'] ) {
+				$out .= '<span class="small">' . esc_html( $it['text'] ) . '</span>';
+			}
+			if ( $it['link'] ) {
+				$out .= '<a class="small kit-card-link" href="' . esc_url( $it['link'] ) . '">' . esc_html__( 'See this product', 'goldenmonths' ) . '</a>';
+			}
+			$out .= '</div></div>';
+		}
+		$out .= '</div></div>';
+	}
+	$out .= '</div></section>';
 	return $out;
 }

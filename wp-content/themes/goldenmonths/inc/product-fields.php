@@ -22,10 +22,11 @@ function gm_product_fields() {
 		'_gm_inside_list'     => array( 'textarea', __( '"What\'s inside" panel: one item per line', 'goldenmonths' ) ),
 		'_gm_inside_note'     => array( 'text', __( '"What\'s inside" panel: small print (e.g. Box size 28 × 20 × 10 cm)', 'goldenmonths' ) ),
 		'_gm_box_image'       => array( 'image', __( '"Inside the box": photo of the open box (leave empty to hide the section)', 'goldenmonths' ) ),
-		'_gm_box_items'       => array( 'textarea', __( '"Inside the box": one item per line as Left % | Top % | Name | Details | Photo | Link. Click the photo preview to add a line at that spot. Photo is a media ID, an image URL, or a product ID (uses that product\'s photo and page). Link is optional.', 'goldenmonths' ) ),
+		'_gm_box_items'       => array( 'textarea', __( '"Inside the box": one item per line as Left % | Top % | Name | Details | Photo | Link. Click the photo preview to add a line at that spot. Photo is a media ID, an image URL, or a product ID (uses that product\'s photo and page). Link is optional. Leave Left and Top empty (or -) for an item without a dot: it is shown as a card under the photo.', 'goldenmonths' ) ),
 		'_gm_box_eyebrow'     => array( 'text', __( '"Inside the box": small label', 'goldenmonths' ) ),
 		'_gm_box_heading'     => array( 'text', __( '"Inside the box": heading', 'goldenmonths' ) ),
 		'_gm_box_text'        => array( 'text', __( '"Inside the box": line under the heading', 'goldenmonths' ) ),
+		'_gm_box_extra_heading' => array( 'text', __( '"Inside the box": heading over items without a dot', 'goldenmonths' ) ),
 		'_gm_size_chart'      => array( 'image', __( '"Size chart" panel: image (for products with sizes)', 'goldenmonths' ) ),
 		'_gm_how_to_use'      => array( 'textarea', __( '"How to use it" panel', 'goldenmonths' ) ),
 		'_gm_disclaimer'      => array( 'textarea', __( 'Safety and allergies note, always shown under the panels (leave empty to use the shop-wide note in Appearance > Customize > The Golden Months > Product pages)', 'goldenmonths' ) ),
@@ -53,6 +54,7 @@ function gm_product_field_default( $key ) {
 		'_gm_box_eyebrow'     => __( 'Inside the box', 'goldenmonths' ),
 		'_gm_box_heading'     => __( 'Meet everything in your kit', 'goldenmonths' ),
 		'_gm_box_text'        => __( 'Point to an item, or tap it on your phone, to see what it is.', 'goldenmonths' ),
+		'_gm_box_extra_heading' => __( 'Also in the box', 'goldenmonths' ),
 		'_gm_related_heading' => __( 'Add these to your recovery', 'goldenmonths' ),
 	);
 	return $d[ $key ] ?? '';
