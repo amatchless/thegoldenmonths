@@ -345,7 +345,7 @@
 				b.addEventListener('mouseleave', function () { timer = setTimeout(function () { set(i, false); }, 200); });
 			}
 		});
-		document.addEventListener('click', function (e) { if (!e.target.closest('.kit-card')) { set(-1, false); } });
+		document.addEventListener('click', function (e) { if (!e.target.closest('.kit-pop')) { set(-1, false); } });
 		document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { set(-1, false); } });
 	});
 

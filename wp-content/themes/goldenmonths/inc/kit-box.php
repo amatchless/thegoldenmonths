@@ -93,17 +93,17 @@ function gm_kit_box( $id ) {
 		$side = $it['x'] > 60 ? ' at-left' : ( $it['x'] < 30 ? ' at-right' : '' );
 		$side .= $it['y'] > 55 ? ' at-top' : '';
 		$out .= '<div class="kit-spot' . $side . '" style="left:' . esc_attr( $it['x'] ) . '%;top:' . esc_attr( $it['y'] ) . '%">';
-		$out .= '<button type="button" class="kit-dot" aria-expanded="false" aria-controls="kit-card-' . $n . '" aria-label="' . esc_attr( $it['name'] ) . '">' . $n . '</button>';
-		$out .= '<div class="kit-card" id="kit-card-' . $n . '" role="dialog" aria-label="' . esc_attr( $it['name'] ) . '">';
+		$out .= '<button type="button" class="kit-dot" aria-expanded="false" aria-controls="kit-pop-' . $n . '" aria-label="' . esc_attr( $it['name'] ) . '">' . $n . '</button>';
+		$out .= '<div class="kit-pop" id="kit-pop-' . $n . '" role="dialog" aria-label="' . esc_attr( $it['name'] ) . '">';
 		if ( $it['img'] ) {
-			$out .= '<img class="kit-card-img" src="' . esc_url( $it['img'] ) . '" alt="" loading="lazy">';
+			$out .= '<img class="kit-pop-img" src="' . esc_url( $it['img'] ) . '" alt="" loading="lazy">';
 		}
-		$out .= '<div class="kit-card-body"><b>' . esc_html( $it['name'] ) . '</b>';
+		$out .= '<div class="kit-pop-body"><b>' . esc_html( $it['name'] ) . '</b>';
 		if ( $it['text'] ) {
 			$out .= '<span class="small">' . esc_html( $it['text'] ) . '</span>';
 		}
 		if ( $it['link'] ) {
-			$out .= '<a class="small kit-card-link" href="' . esc_url( $it['link'] ) . '">' . esc_html__( 'See this product', 'goldenmonths' ) . '</a>';
+			$out .= '<a class="small kit-pop-link" href="' . esc_url( $it['link'] ) . '">' . esc_html__( 'See this product', 'goldenmonths' ) . '</a>';
 		}
 		$out .= '</div></div></div>';
 	}
@@ -123,14 +123,14 @@ function gm_kit_box( $id ) {
 			$n    = $base + $i + 1;
 			$out .= '<div class="kit-extra" id="kit-extra-' . $n . '">';
 			if ( $it['img'] ) {
-				$out .= '<img class="kit-card-img" src="' . esc_url( $it['img'] ) . '" alt="" loading="lazy">';
+				$out .= '<img class="kit-pop-img" src="' . esc_url( $it['img'] ) . '" alt="" loading="lazy">';
 			}
-			$out .= '<div class="kit-card-body"><b><span class="kit-num">' . $n . '</span> ' . esc_html( $it['name'] ) . '</b>';
+			$out .= '<div class="kit-pop-body"><b><span class="kit-num">' . $n . '</span> ' . esc_html( $it['name'] ) . '</b>';
 			if ( $it['text'] ) {
 				$out .= '<span class="small">' . esc_html( $it['text'] ) . '</span>';
 			}
 			if ( $it['link'] ) {
-				$out .= '<a class="small kit-card-link" href="' . esc_url( $it['link'] ) . '">' . esc_html__( 'See this product', 'goldenmonths' ) . '</a>';
+				$out .= '<a class="small kit-pop-link" href="' . esc_url( $it['link'] ) . '">' . esc_html__( 'See this product', 'goldenmonths' ) . '</a>';
 			}
 			$out .= '</div></div>';
 		}
