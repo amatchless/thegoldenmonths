@@ -120,7 +120,7 @@ function gm_block_definitions() {
 							'image' => array( 'type' => 'image', 'label' => 'Photo (optional)', 'default' => array() ),
 						),
 						'default' => array(
-							array( 'title' => 'Bathroom visits', 'text' => 'Sitz bath salt, hand and face wipes, bed bath wipes', 'cta' => '3 products →', 'url' => '/product-category/bathroom-visits/', 'dark' => false, 'image' => gm_def_img( 'sitz-bath-salt.jpg', 'Sitz bath salt jar' ) ),
+							array( 'title' => 'Bathroom visits', 'text' => 'Sitz bath salt for sore, tender days', 'cta' => '1 product →', 'url' => '/product-category/bathroom-visits/', 'dark' => false, 'image' => gm_def_img( 'sitz-bath-salt.jpg', 'Sitz bath salt jar' ) ),
 							array( 'title' => 'Bleeding and pads', 'text' => 'Maternity pads, disposable panties', 'cta' => 'In every kit →', 'url' => '/product-category/recovery-kits/', 'dark' => false, 'image' => gm_def_img( 'mother-rest.jpg', 'A mother resting in bed' ) ),
 							array( 'title' => 'Cramps and back pain', 'text' => 'Heating belt, cramp relief roll-on, Epsom bath salt', 'cta' => '3 products →', 'url' => '/product-category/cramps-back-pain/', 'dark' => false, 'image' => gm_def_img( 'heating-belt.jpg', 'The Golden Months heating belt' ) ),
 							array( 'title' => 'Belly and core', 'text' => 'Postpartum belt', 'cta' => '1 product →', 'url' => '/product-category/belly-core/', 'dark' => false, 'image' => gm_def_img( 'mother-belt.jpg', 'A mother wearing the postpartum belt' ) ),
