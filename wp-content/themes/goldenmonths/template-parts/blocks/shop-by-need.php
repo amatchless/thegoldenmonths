@@ -81,7 +81,13 @@ $sort_q  = array(
 
 <section class="sec sec-shop">
 	<div class="wrap stack-56">
-		<?php if ( $a['kit_show'] && ! $current ) : ?>
+<?php
+$gm_kit_banner = $a['kit_show'] && ! $current;
+$gm_kit_first  = 'before' === ( $a['kit_pos'] ?? 'after' );
+$gm_all_grid   = ! $current && ! empty( $a['all_grid'] );
+if ( $gm_kit_first ) :
+?>
+		<?php if ( $gm_kit_banner ) : ?>
 			<a class="kit-banner" href="<?php echo esc_url( gm_url( $a['kit_url'] ) ); ?>">
 				<?php echo gm_img( $a['kit_image'], 'gm-wide', array( 'class' => 'kit-banner-img' ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 				<span class="kit-banner-body stack-16">
@@ -92,6 +98,49 @@ $sort_q  = array(
 				</span>
 			</a>
 		<?php endif; ?>
+<?php endif; ?>
+
+		<?php if ( $gm_all_grid ) : ?>
+			<?php
+			$gm_all = wc_get_products(
+				array(
+					'status'     => 'publish',
+					'limit'      => 100,
+					'orderby'    => 'popularity' === $sort_q['orderby'] ? 'total_sales' : 'price',
+					'order'      => $sort_q['order'],
+					'visibility' => 'catalog',
+				)
+			);
+			if ( 'popularity' === $sort_q['orderby'] ) {
+				$gm_all = gm_sort_by_sales( $gm_all );
+			}
+			?>
+			<?php if ( $gm_all ) : ?>
+				<section class="need-section stack-24" id="all-products">
+					<?php if ( $a['all_heading'] ) : ?>
+						<div class="head-row head-row-line">
+							<h2 class="h3"><?php echo esc_html( $a['all_heading'] ); ?></h2>
+							<span class="body"><?php echo esc_html( sprintf( /* translators: %d: count */ _n( '%d product', '%d products', count( $gm_all ), 'goldenmonths' ), count( $gm_all ) ) ); ?></span>
+						</div>
+					<?php endif; ?>
+					<div class="product-grid product-grid-fill">
+						<?php
+						foreach ( $gm_all as $product ) {
+							$gm_cat = '';
+							foreach ( (array) $product->get_category_ids() as $gm_cid ) {
+								$gm_t = get_term( $gm_cid, 'product_cat' );
+								if ( $gm_t && ! is_wp_error( $gm_t ) && 'uncategorized' !== $gm_t->slug ) {
+									$gm_cat = $gm_t->name;
+									break;
+								}
+							}
+							echo gm_product_card( $product, array( 'category' => $gm_cat, 'link_title' => true ) ); // phpcs:ignore WordPress.Security.EscapeOutput
+						}
+						?>
+					</div>
+				</section>
+			<?php endif; ?>
+		<?php else : ?>
 
 		<?php
 		foreach ( $needs as $n ) :
@@ -133,5 +182,20 @@ $sort_q  = array(
 				</div>
 			</section>
 		<?php endforeach; ?>
+		<?php endif; ?>
+
+<?php if ( ! $gm_kit_first ) : ?>
+		<?php if ( $gm_kit_banner ) : ?>
+			<a class="kit-banner" href="<?php echo esc_url( gm_url( $a['kit_url'] ) ); ?>">
+				<?php echo gm_img( $a['kit_image'], 'gm-wide', array( 'class' => 'kit-banner-img' ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+				<span class="kit-banner-body stack-16">
+					<span class="eyebrow"><?php echo esc_html( $a['kit_label'] ); ?></span>
+					<span class="h3-lg"><?php echo esc_html( $a['kit_heading'] ); ?></span>
+					<span class="intro"><?php echo esc_html( $a['kit_text'] ); ?></span>
+					<?php if ( $a['kit_btn'] ) : ?><span class="btn self-start"><?php echo esc_html( $a['kit_btn'] ); ?></span><?php endif; ?>
+				</span>
+			</a>
+		<?php endif; ?>
+<?php endif; ?>
 	</div>
 </section>

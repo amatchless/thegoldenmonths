@@ -566,7 +566,10 @@ function gm_block_definitions() {
 				'text'        => array( 'type' => 'textarea', 'label' => 'Intro', 'default' => 'Pick what’s bothering you and we’ll show what helps. Everything here is also in one of our two kits.' ),
 			) + gm_fields_link( 'btn', 'Compare the two kits', '/#kits', 'Button' ) + array(
 				'filters'     => array( 'type' => 'toggle', 'label' => 'Show the need filter bar', 'default' => true ),
+				'all_grid'    => array( 'type' => 'toggle', 'label' => '"All products" shows one grid of every product (off: grouped by need)', 'default' => true ),
+				'all_heading' => array( 'type' => 'text', 'label' => '"All products" grid heading (leave empty to hide)', 'default' => 'All products' ),
 				'kit_show'    => array( 'type' => 'toggle', 'label' => 'Show the kit banner', 'default' => true ),
+				'kit_pos'     => array( 'type' => 'select', 'label' => 'Kit banner position', 'default' => 'after', 'options' => array( 'after' => 'Below the products', 'before' => 'Above the products' ) ),
 				'kit_image'   => array( 'type' => 'image', 'label' => 'Kit banner photo', 'default' => gm_def_img( 'kit-open.jpg', 'Basic Kit open, with the gift note inside the lid' ) ),
 				'kit_label'   => array( 'type' => 'text', 'label' => 'Kit banner label', 'default' => 'Not sure where to start?' ),
 				'kit_heading' => array( 'type' => 'text', 'label' => 'Kit banner heading', 'default' => 'Get a kit. It covers every need on this page.' ),
