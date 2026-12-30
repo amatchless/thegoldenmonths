@@ -120,11 +120,9 @@ function gm_block_definitions() {
 							'image' => array( 'type' => 'image', 'label' => 'Photo (optional)', 'default' => array() ),
 						),
 						'default' => array(
-							array( 'title' => 'Bathroom visits', 'text' => 'Sitz bath salt for sore, tender days', 'cta' => '1 product →', 'url' => '/product-category/bathroom-visits/', 'dark' => false, 'image' => gm_def_img( 'sitz-bath-salt.jpg', 'Sitz bath salt jar' ) ),
+							array( 'title' => 'Pain and support', 'text' => 'Heating belt, cramp relief roll-on, postpartum belt', 'cta' => '3 products →', 'url' => '/product-category/pain-and-support/', 'dark' => false, 'image' => gm_def_img( 'heating-belt.jpg', 'The Golden Months heating belt' ) ),
+							array( 'title' => 'Soak and soothe', 'text' => 'Sitz bath salt, Epsom bath salt, recovery tea', 'cta' => '3 products →', 'url' => '/product-category/soak-and-soothe/', 'dark' => false, 'image' => gm_def_img( 'sitz-bath-salt.jpg', 'Sitz bath salt jar' ) ),
 							array( 'title' => 'Bleeding and pads', 'text' => 'Maternity pads, disposable panties', 'cta' => 'In every kit →', 'url' => '/product-category/recovery-kits/', 'dark' => false, 'image' => gm_def_img( 'mother-rest.jpg', 'A mother resting in bed' ) ),
-							array( 'title' => 'Cramps and back pain', 'text' => 'Heating belt, cramp relief roll-on, Epsom bath salt', 'cta' => '3 products →', 'url' => '/product-category/cramps-back-pain/', 'dark' => false, 'image' => gm_def_img( 'heating-belt.jpg', 'The Golden Months heating belt' ) ),
-							array( 'title' => 'Belly and core', 'text' => 'Postpartum belt', 'cta' => '1 product →', 'url' => '/product-category/belly-core/', 'dark' => false, 'image' => gm_def_img( 'mother-belt.jpg', 'A mother wearing the postpartum belt' ) ),
-							array( 'title' => 'Rest and healing', 'text' => 'The Golden Brew recovery tea', 'cta' => '1 product →', 'url' => '/product-category/rest-healing/', 'dark' => false, 'image' => gm_def_img( 'golden-brew-tea.jpg', 'The Golden Brew recovery tea' ) ),
 							array( 'title' => 'Not sure? Start with a kit', 'text' => 'Everything above, packed for you', 'cta' => 'Compare kits →', 'url' => '/#kits', 'dark' => true, 'image' => gm_def_img( 'gift-box.jpg', 'A Golden Months kit, gift-boxed' ) ),
 						),
 					),

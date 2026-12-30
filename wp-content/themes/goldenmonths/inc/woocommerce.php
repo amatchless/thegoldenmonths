@@ -854,3 +854,35 @@ add_action(
 	},
 	5
 );
+
+/**
+ * Old category links keep working after categories are merged or renamed.
+ * The map (old slug => new slug) is the option gm_cat_moves, set by the deploy script.
+ * Handles /product-category/<old>/ and the Shop page's ?need=<old>.
+ */
+add_action(
+	'template_redirect',
+	function () {
+		$moves = (array) get_option( 'gm_cat_moves', array() );
+		if ( ! $moves ) {
+			return;
+		}
+		$need = isset( $_GET['need'] ) ? sanitize_title( wp_unslash( $_GET['need'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
+		if ( $need && isset( $moves[ $need ] ) ) {
+			wp_safe_redirect( add_query_arg( 'need', $moves[ $need ] ), 301 );
+			exit;
+		}
+		$path = trim( (string) wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '', PHP_URL_PATH ), '/' ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+		if ( preg_match( '#(?:^|/)product-category/([^/]+)/?$#', $path, $m ) ) {
+			$old = sanitize_title( $m[1] );
+			if ( isset( $moves[ $old ] ) ) {
+				$term = get_term_by( 'slug', $moves[ $old ], 'product_cat' );
+				if ( $term ) {
+					wp_safe_redirect( get_term_link( $term ), 301 );
+					exit;
+				}
+			}
+		}
+	},
+	1
+);

@@ -586,3 +586,5 @@ a.herocard:hover { color: var(--cocoa); box-shadow: 0 10px 28px rgba(75,48,48,.1
 	.wheel-svg { max-width: 160px; }
 	.prize-body { padding: 20px 20px 24px; }
 }
+/* Need tabs wrap onto more lines on phones, so none are hidden off screen. */
+@media (max-width: 760px) { .filter-bar .pill-row { flex-wrap: wrap; overflow: visible; } }
