@@ -1,0 +1,8 @@
+# Used only if you deploy from cPanel > Git Version Control ("Deploy HEAD Commit").
+# The usual route is automatic: .github/workflows/deploy.yml runs deploy/deploy.sh on every push to main.
+---
+deployment:
+  tasks:
+    - export SITE=$HOME/public_html/thegoldenmonths
+    - mkdir -p $SITE/wp-content/themes/goldenmonths
+    - /bin/rsync -a --delete wp-content/themes/goldenmonths/ $SITE/wp-content/themes/goldenmonths/
