@@ -43,6 +43,15 @@ $sort_q  = array(
 	'price'      => array( 'orderby' => 'price', 'order' => 'ASC' ),
 	'price-desc' => array( 'orderby' => 'price', 'order' => 'DESC' ),
 )[ $orderby ] ?? array( 'orderby' => 'popularity', 'order' => 'DESC' );
+// WooCommerce ignores orderby=price in wc_get_products, so sort after loading.
+$gm_sort = function ( $list ) use ( $sort_q ) {
+	if ( 'popularity' === $sort_q['orderby'] ) {
+		return gm_sort_by_sales( $list );
+	}
+	$dir = 'DESC' === $sort_q['order'] ? -1 : 1;
+	usort( $list, fn( $x, $y ) => $dir * ( (float) $x->get_price() <=> (float) $y->get_price() ) );
+	return $list;
+};
 ?>
 <section class="sec sec-pagehero">
 	<div class="wrap stack-20">
@@ -111,9 +120,7 @@ if ( $gm_kit_first ) :
 					'visibility' => 'catalog',
 				)
 			);
-			if ( 'popularity' === $sort_q['orderby'] ) {
-				$gm_all = gm_sort_by_sales( $gm_all );
-			}
+			$gm_all = $gm_sort( $gm_all );
 			?>
 			<?php if ( $gm_all ) : ?>
 				<section class="need-section stack-24" id="all-products">
@@ -157,9 +164,7 @@ if ( $gm_kit_first ) :
 					'visibility' => 'catalog',
 				)
 			);
-			if ( 'popularity' === $sort_q['orderby'] ) {
-				$products = gm_sort_by_sales( $products );
-			}
+			$products = $gm_sort( $products );
 			if ( ! $products ) {
 				continue;
 			}
